@@ -76,10 +76,15 @@ pub fn heading(ui: &mut Ui, title: &str, text: &str) {
     explained_label(ui, RichText::new(title).strong(), text);
 }
 
-pub fn intro_text(tab_name: &str) -> &'static str {
-    match tab_name {
-        "Syscalls" => syscalls::INTRO,
-        _ => "",
+pub fn intro_text(tab: crate::nav::Tab) -> &'static str {
+    use crate::nav::Tab;
+    match tab {
+        Tab::HowItWorks => how::INTRO,
+        Tab::Syscalls => syscalls::INTRO,
+        Tab::Blocked => blocked::INTRO,
+        Tab::Profile => profile::INTRO,
+        Tab::Performance => perf::INTRO,
+        Tab::Metrics => metrics::INTRO,
     }
 }
 
@@ -144,6 +149,63 @@ pub mod syscalls {
     pub const UNTIMED: &str = "No timings in this trace, so the treemap uses call counts instead of time.";
 }
 
+pub mod how {
+    pub const INTRO: &str = "A map of the pieces of gVisor and the path one system call takes through them, drawn for the selected run's settings. Click a box to read what it does and jump to the data that shows it. Below, the app's own syscalls are compared with the host syscalls the Sentry made while serving them.";
+    pub const OVERVIEW: &str = "With runc, an app's system calls go straight to the host kernel. With gVisor (runsc), the platform catches each call before the host sees it and hands it to the Sentry, a Linux kernel written in Go that runs as an ordinary process. The Sentry does the work itself: files through the Gofer or directfs, networking through its own TCP/IP stack (netstack). It calls the host kernel only for a small set of syscalls that its own seccomp filter allows. A bug in an app-facing syscall then hits the Sentry, not the host kernel. That extra layer is also where the overhead comes from.";
+    pub const APP: &str = "The container's program. It is a normal Linux binary and makes normal Linux system calls; it does not know it runs in gVisor. Its calls are in the Syscalls tab.";
+    pub const PLATFORM: &str = "The platform is how gVisor stops the app's syscalls from reaching the host. systrap (the default) installs a seccomp filter that turns every syscall into a trap the Sentry handles; it works on any Linux host, including VMs, but each trap costs a context switch. kvm runs the app inside a lightweight virtual machine and is usually faster for syscall-heavy apps, but needs /dev/kvm (nested virtualisation in a VM).";
+    pub const SENTRY: &str = "gVisor's kernel: a large Go program that implements Linux system calls, memory management, signals, /proc and /sys, pipes, and (with netstack) TCP/IP. Each syscall the app makes runs here, so the Sentry's CPU profile shows where sandboxing costs time.";
+    pub const NETSTACK: &str = "gVisor's own TCP/IP stack, running inside the Sentry. The host only sees raw packets on the container's interface, so bugs in TCP handling cannot reach the host kernel. It costs throughput and latency compared with the host stack. With --network=host the Sentry uses host sockets instead: faster, but a larger attack surface.";
+    pub const GOFER: &str = "The Gofer is a separate, restricted process that opens files on the host for the Sentry and serves them over a protocol (lisafs). With directfs (the default in recent releases) the Gofer hands the Sentry file descriptors for the container's root, and the Sentry then opens files itself with *at syscalls, which avoids a round trip per file operation. A rootfs overlay keeps changes to the root filesystem inside the sandbox (in memory or a host file) instead of writing them through to the host.";
+    pub const HOST: &str = "The real Linux kernel. Under gVisor the Sentry still needs it for threads (futex), memory (mmap), timers, and reading and writing the file descriptors the Gofer donated, but its seccomp filter allows only a short list of syscalls. Under runc, the app talks to it directly with every syscall Linux has.";
+    pub const RUNC: &str = "This run used runc: no sandbox, so everything above the host kernel is dimmed.";
+    pub const HEADLINE: &str = "App syscalls come from runsc --strace (what the app asked the Sentry for). Host syscalls come from strace -f on the Sentry process (what the Sentry asked the host for). The two traces were taken over different time windows, so compare the per-second rates. Many app calls (clock_gettime, getpid, most file metadata) never reach the host at all; others turn into several host calls.";
+    pub const FAMILIES: &str = "The same syscall families on both sides. A family with many app calls and few host calls is handled inside the Sentry; a family where the host count is high shows the Sentry's own work (Go runtime threads waking each other with futex, polling, memory management).";
+    pub const APP_CALLS: &str = "Syscalls the app made in this family, from runsc --strace.";
+    pub const HOST_CALLS: &str =
+        "Syscalls the Sentry process made to the host kernel in this family, from strace -f on the host.";
+    pub const HOST_TOP: &str = "The host syscalls the Sentry made most often. futex and epoll/ppoll come from the Go runtime scheduling the Sentry's goroutines; pread/pwrite and fstat are the Sentry doing file work on donated fds.";
+}
+
+pub mod blocked {
+    pub const INTRO: &str = "Everything that failed because the app ran in gVisor, gathered from three places: \"Unsupported syscall\" lines in runsc's debug log, syscalls in the strace that failed with telling errors (ENOSYS, EOPNOTSUPP, EPERM, ENODEV ...), and the compatibility probe, which tries features gVisor is known to restrict and is run under runc too for comparison. Select a row to see why gVisor behaves this way and what apps usually do about it.";
+    pub const NAME: &str = "The syscall or feature that failed.";
+    pub const CATEGORY: &str = "What kind of feature: a syscall, a socket type, a /proc or /sys file, an ioctl, a namespace, or other.";
+    pub const SUPPORT: &str =
+        "gVisor's own support level for the syscall (blank for features that are not a single syscall).";
+    pub const SOURCES: &str = "Where this failure was seen: the debug log (Unsupported syscall lines), the strace (a call that failed), or the probe.";
+    pub const ERRNO: &str = "The error the app got back.";
+    pub const CALLS: &str = "How many failing calls the strace recorded.";
+    pub const RUNC: &str = "The same probe under plain runc. \"works\" means this failure is caused by gVisor; \"fails too\" means the container would not allow it anyway (Docker's default capabilities or seccomp profile).";
+    pub const ONLY_GVISOR: &str = "Show only failures that do not happen under runc.";
+}
+
+pub mod profile {
+    pub const INTRO: &str = "Where the Sentry spent CPU while the traced workload ran, from runsc debug --profile-cpu (Go's pprof). Each bar is a function; its width is the CPU time spent in it and everything it called. Bars are coloured by gVisor subsystem, worked out from the Go package path. Click a bar to zoom into it; click the top bar or Reset to zoom out.";
+    pub const SUBSYSTEMS: &str = "CPU time grouped by subsystem (self time: time in that subsystem's own functions, not in what they call). Go runtime time is scheduling, garbage collection and memory allocation inside the Sentry.";
+    pub const TOP: &str = "The functions with the most self time.";
+    pub const SELF: &str = "CPU time spent in the function itself.";
+    pub const TOTAL: &str = "CPU time in the function and everything it called.";
+}
+
+pub mod perf {
+    pub const INTRO: &str = "Benchmarks run under plain runc and under each runsc configuration. Overhead is relative to runc: +50% means 50% worse (slower, or less throughput). The matrix shows every workload against every configuration; the bars below compare one workload across configurations, with a short explanation of the biggest gaps.";
+    pub const MATRIX: &str = "Rows are measurements, columns are runtime configurations. Cell colour shows overhead against runc: green within 10%, yellow up to 2x, red beyond. Click a cell for details.";
+    pub const OVERHEAD: &str = "How much worse than runc: for throughput, (runc / value - 1); for times, (value / runc - 1). Negative means faster than runc, which happens within noise.";
+    pub const NO_BASELINE: &str = "No runc result for this measurement, so no overhead can be computed.";
+    pub const SKIPPED: &str = "This configuration could not run on the capture host.";
+}
+
+pub mod metrics {
+    pub const INTRO: &str = "gVisor's own counters and gauges for the run, exported in Prometheus format. They count things the Sentry does internally: syscalls, file opens through the Gofer, network packets, memory. Search by name or label; metrics with a short explanation are marked.";
+    pub const NAME: &str = "Metric name. gVisor's metrics start with meta_ (about the sandbox) or sentry_ / netstack_ / fs_ (subsystem counters).";
+    pub const KIND: &str =
+        "counter: only goes up. gauge: can go up and down. histogram: a distribution split into buckets.";
+    pub const VALUE: &str =
+        "The value; for metrics with several label combinations, the sum over all of them.";
+    pub const SERIES: &str = "How many label combinations (time series) this metric has.";
+}
+
 pub mod details {
     pub const NOTE: &str = "gVisor's note for this syscall, from its support table.";
     pub const DOCS: &str = "Open this syscall's entry in gVisor's compatibility reference.";
@@ -173,6 +235,79 @@ pub fn errno_text(name: &str) -> Option<&'static str> {
         "ETIMEDOUT" => "The wait timed out. Normal for futex and poll calls with a timeout.",
         _ => return None,
     })
+}
+
+pub struct Known {
+    pub reason: &'static str,
+    pub why: &'static str,
+    pub apps: &'static str,
+}
+
+pub fn known_blocked(name: &str) -> Option<Known> {
+    let k = |reason, why, apps| Some(Known { reason, why, apps });
+    match name {
+        "perf_event_open" => k(
+            "Security",
+            "Performance counters expose the host CPU and kernel (and have been used for side-channel attacks), and the Sentry has no access to hardware counters. gVisor returns ENODEV.",
+            "Profilers that need hardware counters (perf, some APM agents) stop working or fall back to timer-based sampling. In-process profilers such as Go's pprof or py-spy in the same container still work.",
+        ),
+        "io_uring_setup" | "io_uring_enter" | "io_uring_register" => k(
+            "Off by default",
+            "gVisor has a partial io_uring implementation, but it is disabled unless runsc is started with its io_uring flag, so the call returns ENOSYS. io_uring is also a frequent source of host kernel bugs, which is why many sandboxes and Docker's own seccomp profile block it.",
+            "Libraries probe for io_uring and fall back to epoll or a thread pool when it fails (libuv, liburing users, tokio-uring). Usually invisible apart from performance.",
+        ),
+        "bpf" => k(
+            "Security (mostly not implemented)",
+            "eBPF loads programs into the kernel and is one of the largest attack surfaces Linux has. gVisor implements only what container runtimes need for cgroup device programs, and those programs have no effect. Everything else fails; without CAP_BPF or CAP_SYS_ADMIN the call gets EPERM first. Classic seccomp filters (BPF through prctl/seccomp) do work.",
+            "eBPF-based tools (bpftrace, Cilium agents, some observability sidecars) cannot run inside the sandbox; run them on the host instead.",
+        ),
+        "userfaultfd" => k(
+            "Not implemented",
+            "Lets a process handle its own page faults. gVisor manages app memory itself and does not offer it.",
+            "Used by checkpoint/restore tools and some VMs or garbage collectors; they fall back or need a runc container.",
+        ),
+        "rseq" => k(
+            "Platform-dependent (harmless)",
+            "Restartable sequences speed up per-CPU data structures. gVisor supports them only on some platforms; on systrap the call fails. glibc 2.35+ registers one for every thread and quietly carries on when the kernel says no.",
+            "Nothing to do. gVisor's own log says it can safely be ignored.",
+        ),
+        "fanotify_init" | "fanotify_mark" => k(
+            "Not implemented",
+            "fanotify is a whole-filesystem notification API mostly used by antivirus and audit tools. gVisor implements inotify but not fanotify.",
+            "Use inotify, which most file watchers already do.",
+        ),
+        "process_madvise" | "memfd_secret" | "cachestat" | "statmount" | "listmount" | "futex_waitv" | "mseal" => k(
+            "Not implemented yet",
+            "A newer Linux syscall that gVisor does not implement yet. It returns ENOSYS, exactly as an older Linux kernel would.",
+            "Software that uses new syscalls checks for ENOSYS and falls back, because it has to run on older kernels anyway.",
+        ),
+        "kcmp" => k(
+            "Not implemented",
+            "Compares kernel objects of two processes. gVisor returns EPERM without CAP_SYS_PTRACE and ENOSYS otherwise. Rarely used outside checkpoint/restore tools.",
+            "Usually only seen in CRIU and debuggers.",
+        ),
+        "add_key" | "keyctl" | "request_key" | "keyring" => k(
+            "Mostly not implemented",
+            "The kernel keyring stores secrets in the kernel. gVisor supports only empty session keyrings: add_key returns EPERM and most keyctl operations fail.",
+            "Tools that cache credentials in the keyring (some Kerberos and filesystem encryption setups) need a file-based cache instead.",
+        ),
+        "AF_PACKET raw socket" | "raw socket" | "SOCK_RAW" | "AF_PACKET" | "raw ICMP socket" => k(
+            "Off by default",
+            "Raw and packet sockets let a program craft any packet. runsc disables them unless it is started with --net-raw, even if the container has CAP_NET_RAW.",
+            "ping and packet capture fail inside the sandbox. Enable --net-raw for the runtime if you need them.",
+        ),
+        "/proc/kcore" | "/sys/kernel/debug" | "debugfs" => k(
+            "Security (not emulated)",
+            "gVisor's /proc and /sys are synthetic: the Sentry builds them itself and leaves out files that expose the host kernel's memory or internals.",
+            "Kernel debugging tools do not work in the sandbox, which is the point.",
+        ),
+        _ if name.starts_with("sys_") => k(
+            "Not a syscall",
+            "This syscall number has no name for this architecture, in gVisor or in Linux. The call returns ENOSYS, as it would on Linux.",
+            "Programs that do this are probing for syscalls from newer kernels; they fall back.",
+        ),
+        _ => None,
+    }
 }
 
 pub const GLOSSARY: &[(&str, &str)] = &[

@@ -1,6 +1,10 @@
+pub mod blocked;
 pub mod details;
+pub mod how;
+pub mod metrics;
+pub mod perf;
+pub mod profile;
 pub mod syscalls;
-
 use egui::{RichText, Ui};
 
 pub fn col_header(ui: &mut Ui, title: &str, text: &str) {

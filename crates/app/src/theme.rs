@@ -71,3 +71,19 @@ pub fn family_color(f: gx_analysis::Family) -> Color32 {
     ];
     PALETTE[f.index() % PALETTE.len()]
 }
+
+pub fn subsystem_color(s: gx_pprof::Subsystem) -> Color32 {
+    use gx_pprof::Subsystem as S;
+    match s {
+        S::Syscalls => ACCENT,
+        S::Vfs => Color32::from_rgb(0x7e, 0x8e, 0xda),
+        S::Fsimpl => YELLOW,
+        S::Gofer => BRIGHT_YELLOW,
+        S::Netstack => BRIGHT_CYAN,
+        S::Platform => MAGENTA,
+        S::Memory => Color32::from_rgb(0xf7, 0x8c, 0x6c),
+        S::Kernel => CYAN,
+        S::GoRuntime => TEXT_DIM,
+        S::Other => TEXT_FAINT,
+    }
+}

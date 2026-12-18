@@ -1,19 +1,12 @@
 use std::collections::HashMap;
 
+pub use gx_model::Unsupported;
 use gx_model::{errno_code, errno_name, Errno, SyscallEvent, Trace};
 
 pub const MAX_EVENTS: usize = 2_000_000;
 pub const MAX_ARGS: usize = 400;
 pub const MAX_COMM: usize = 32;
 pub const MAX_UNSUPPORTED: usize = 100_000;
-
-#[derive(Debug, Clone, PartialEq)]
-pub struct Unsupported {
-    pub name: String,
-    pub args: String,
-    pub url: Option<String>,
-    pub time_ns: Option<u64>,
-}
 
 fn clip(s: &str, max: usize) -> String {
     if s.len() <= max {

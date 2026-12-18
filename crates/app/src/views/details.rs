@@ -5,6 +5,7 @@ use crate::format::{format_count, format_ns};
 use crate::help;
 use crate::nav::{Nav, Selection};
 use crate::theme;
+use crate::views::blocked::BlockedState;
 use crate::views::syscalls::SyscallsState;
 
 fn calls(n: u64) -> String {
@@ -21,14 +22,154 @@ fn kv(ui: &mut Ui, k: &str, v: impl Into<RichText>) {
     ui.end_row();
 }
 
-pub fn show(ui: &mut Ui, loaded: &Loaded, sys: &SyscallsState, nav: &mut Nav) {
+pub fn show(ui: &mut Ui, loaded: &Loaded, sys: &SyscallsState, blocked: &BlockedState, nav: &mut Nav) {
     egui::ScrollArea::vertical()
         .auto_shrink([false, false])
         .show(ui, |ui| match nav.selected.clone() {
             Some(Selection::Syscall(name)) => syscall(ui, loaded, sys, nav, &name),
             Some(Selection::Thread(tid)) => thread(ui, loaded, sys, nav, tid),
+            Some(Selection::Blocked(name)) => blocked_item(ui, loaded, blocked, nav, &name),
+            Some(Selection::Frame(path)) => frame(ui, loaded, nav, &path),
+            Some(Selection::Bench { run, workload, name }) => bench(ui, loaded, run, &workload, &name),
+            Some(Selection::Metric(name)) => crate::views::metrics::details(ui, loaded, &name),
             None => run(ui, loaded),
         });
+}
+
+fn blocked_item(ui: &mut Ui, loaded: &Loaded, blocked: &BlockedState, nav: &mut Nav, name: &str) {
+    let Some(it) = blocked.item(name) else {
+        ui.weak("Not blocked in this run.");
+        return;
+    };
+    ui.label(
+        RichText::new(crate::views::blocked::display_name(loaded, name))
+            .size(18.0)
+            .strong()
+            .monospace(),
+    );
+    ui.label(RichText::new(&it.category).color(theme::TEXT_DIM));
+    if !it.errnos.is_empty() {
+        ui.horizontal_wrapped(|ui| {
+            ui.label("Returns");
+            ui.label(RichText::new(it.errnos.join(", ")).color(theme::WARN));
+        });
+    }
+    let (runc, c) = crate::views::blocked::runc_text(it);
+    if !runc.is_empty() {
+        ui.horizontal(|ui| {
+            ui.label("Under runc:");
+            ui.label(RichText::new(runc).color(c));
+        });
+    }
+    ui.add_space(6.0);
+    match help::known_blocked(crate::views::blocked::real_name(loaded, name)) {
+        Some(k) => {
+            ui.label(RichText::new(k.reason).strong().color(theme::BRIGHT_YELLOW));
+            ui.add(egui::Label::new(k.why).wrap());
+            ui.add_space(4.0);
+            ui.strong("What apps do about it");
+            ui.add(egui::Label::new(k.apps).wrap());
+        }
+        None => {
+            ui.label(RichText::new(help::support::text(it.support)).color(theme::TEXT_DIM));
+            for e in &it.errnos {
+                if let Some(t) = help::errno_text(e) {
+                    ui.label(RichText::new(format!("{e}: {t}")).color(theme::TEXT_DIM));
+                }
+            }
+        }
+    }
+    if let Some(e) = loaded.bundle.support.get(name) {
+        if !e.note.is_empty() {
+            ui.add_space(4.0);
+            ui.horizontal_wrapped(|ui| {
+                help::heading(ui, "gVisor note", help::details::NOTE);
+                ui.label(&e.note);
+            });
+        }
+    }
+    if let Some(u) = &it.url {
+        ui.hyperlink_to("gVisor's page for this syscall", u);
+    } else if it.category == "syscall" {
+        ui.hyperlink_to(
+            "Compatibility reference on gvisor.dev",
+            help::syscall_doc_url(loaded.arch(), name),
+        );
+    }
+    if !it.detail.is_empty() {
+        ui.add_space(6.0);
+        help::heading(ui, "Seen as", help::details::ARGS);
+        ui.add(egui::Label::new(RichText::new(&it.detail).monospace().size(11.0)).wrap());
+    }
+    if it.sources.contains(&gx_analysis::blocked::Source::Strace)
+        && help::clickable(ui.link("Show it in the Syscalls tab")).clicked()
+    {
+        nav.selected = Some(Selection::Syscall(name.to_string()));
+        nav.goto = Some(crate::nav::Tab::Syscalls);
+    }
+}
+
+fn frame(ui: &mut Ui, loaded: &Loaded, nav: &mut Nav, path: &[String]) {
+    let prof = loaded
+        .extras()
+        .and_then(|x| x.profile.as_ref())
+        .or_else(|| loaded.extras.iter().find_map(|x| x.profile.as_ref()));
+    let Some(Ok(p)) = prof else {
+        ui.weak("No profile.");
+        return;
+    };
+    match crate::views::profile::find(&p.root, path) {
+        Some(f) => crate::views::profile::frame_details(ui, p, f, path, nav),
+        None => {
+            ui.weak("Frame not found.");
+        }
+    }
+}
+
+fn bench(ui: &mut Ui, loaded: &Loaded, run: usize, workload: &str, name: &str) {
+    use crate::views::perf;
+    let rows = perf::rows(loaded);
+    let Some(r) = rows
+        .iter()
+        .find(|r| r.workload.label() == workload && r.name == name)
+    else {
+        ui.weak("Measurement not found.");
+        return;
+    };
+    ui.label(RichText::new(name).size(18.0).strong());
+    ui.label(RichText::new(workload).color(theme::TEXT_DIM));
+    ui.label(RichText::new(loaded.run_label(run)).strong());
+    let baseline = loaded.baseline();
+    egui::Grid::new("bench-grid")
+        .num_columns(2)
+        .spacing([12.0, 4.0])
+        .show(ui, |ui| {
+            if let Some(v) = r.values.get(run).copied().flatten() {
+                kv(ui, "Value", perf::format_value(v, &r.unit));
+            }
+            if let Some(b) = baseline.and_then(|b| r.values.get(b).copied().flatten()) {
+                kv(ui, "runc", perf::format_value(b, &r.unit));
+            }
+            if let Some(p) = r.overhead(baseline, run).filter(|_| Some(run) != baseline) {
+                kv(
+                    ui,
+                    "Overhead",
+                    RichText::new(perf::format_pct(p)).color(perf::overhead_color(p)),
+                );
+            }
+            kv(ui, "Better", if r.higher_is_better { "higher" } else { "lower" });
+        });
+    if let Some(cfg) = loaded.bundle.runs.get(run).map(|r| &r.config) {
+        ui.add_space(6.0);
+        ui.strong("Why");
+        ui.add(egui::Label::new(perf::why(r.workload, cfg)).wrap());
+        if !cfg.flags.is_empty() {
+            ui.add_space(6.0);
+            for (k, v) in &cfg.flags {
+                ui.monospace(format!("--{k}={v}"));
+            }
+        }
+    }
 }
 
 fn syscall(ui: &mut Ui, loaded: &Loaded, sys: &SyscallsState, nav: &mut Nav, name: &str) {

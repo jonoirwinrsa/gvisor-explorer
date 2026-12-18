@@ -8,3 +8,6 @@ publish = false
 description = "Decodes gzipped pprof CPU profiles and folds stacks by gVisor subsystem"
 
 [dependencies]
+anyhow.workspace = true
+flate2 = "1"
+prost = "0.14"

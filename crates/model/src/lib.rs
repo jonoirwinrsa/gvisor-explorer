@@ -148,13 +148,25 @@ pub struct Trace {
     pub truncated: bool,
 }
 
+#[derive(Debug, Clone, PartialEq)]
+pub struct Unsupported {
+    pub name: String,
+    pub args: String,
+    pub url: Option<String>,
+    pub time_ns: Option<u64>,
+}
+
 #[derive(Debug, Clone, Default)]
 pub struct Run {
     pub id: String,
     pub config: RunConfig,
     pub strace: Option<Trace>,
     pub host_strace: Option<Trace>,
-    pub debug_log: Option<String>,
+    pub unsupported: Vec<Unsupported>,
+    pub bench: Vec<(String, Vec<u8>)>,
+    pub probe: Option<Vec<u8>>,
+    pub pprof: Option<Vec<u8>>,
+    pub metrics: Option<String>,
 }
 
 #[derive(Debug, Clone, Default)]

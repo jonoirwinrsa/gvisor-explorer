@@ -15,9 +15,18 @@ pub const CONFIG_CAP: u64 = 64 << 10;
 pub const SYSCALLS_CAP: u64 = 16 << 20;
 pub const LOG_CAP: u64 = 256 << 20;
 pub const DEBUG_LOG_CAP: u64 = 64 << 20;
+pub const BENCH_CAP: u64 = 32 << 20;
+pub const PPROF_CAP: u64 = 64 << 20;
+pub const METRICS_CAP: u64 = 32 << 20;
+pub const MAX_BENCH_FILES: usize = 64;
 
 pub trait Source {
     fn read(&self, rel: &str, cap: u64) -> Result<Option<Vec<u8>>>;
+    fn list(&self, dir: &str) -> Vec<String>;
+}
+
+pub fn valid_file_name(name: &str) -> bool {
+    valid_run_id(name) && name.len() <= 64
 }
 
 pub struct DirSource {
@@ -55,6 +64,20 @@ impl Source for DirSource {
         }
         Ok(Some(buf))
     }
+
+    fn list(&self, dir: &str) -> Vec<String> {
+        let Ok(rd) = std::fs::read_dir(self.root.join(dir)) else {
+            return Vec::new();
+        };
+        let mut out: Vec<String> = rd
+            .flatten()
+            .filter(|e| e.file_type().is_ok_and(|t| t.is_file()))
+            .filter_map(|e| e.file_name().to_str().map(str::to_string))
+            .take(1024)
+            .collect();
+        out.sort();
+        out
+    }
 }
 
 #[derive(Default)]
@@ -69,6 +92,16 @@ impl Source for MemSource {
             Some(b) => Ok(Some(b.clone())),
             None => Ok(None),
         }
+    }
+
+    fn list(&self, dir: &str) -> Vec<String> {
+        let prefix = format!("{dir}/");
+        self.files
+            .keys()
+            .filter_map(|k| k.strip_prefix(&prefix))
+            .filter(|rest| !rest.contains('/'))
+            .map(str::to_string)
+            .collect()
     }
 }
 
@@ -182,9 +215,53 @@ fn load_run(src: &dyn Source, id: &str, warnings: &mut Vec<String>) -> Result<Ru
             }
         }
     };
-    let strace = optional("strace.log", LOG_CAP).map(|t| gx_strace::parse_runsc(&t));
+    let strace_text = optional("strace.log", LOG_CAP);
+    let strace = strace_text.as_deref().map(gx_strace::parse_runsc);
     let host_strace = optional("host-strace.log", LOG_CAP).map(|t| gx_strace::parse_host(&t));
     let debug_log = optional("debug.log", DEBUG_LOG_CAP);
+    let mut unsupported = strace_text
+        .as_deref()
+        .map(gx_strace::parse_unsupported)
+        .unwrap_or_default();
+    if let Some(d) = &debug_log {
+        for u in gx_strace::parse_unsupported(d) {
+            if !unsupported.contains(&u) {
+                unsupported.push(u);
+            }
+        }
+    }
+    drop(strace_text);
+    let metrics = optional("metrics.txt", METRICS_CAP);
+    let probe = match src.read(&format!("{dir}/probe.json"), BENCH_CAP) {
+        Ok(b) => b,
+        Err(e) => {
+            warnings.push(format!("run {id}: {e:#}"));
+            None
+        }
+    };
+    let pprof = match src.read(&format!("{dir}/cpu.pprof"), PPROF_CAP) {
+        Ok(b) => b,
+        Err(e) => {
+            warnings.push(format!("run {id}: {e:#}"));
+            None
+        }
+    };
+    let mut bench = Vec::new();
+    for name in src
+        .list(&format!("{dir}/bench"))
+        .into_iter()
+        .filter(|n| n.ends_with(".json"))
+    {
+        if !valid_file_name(&name) || bench.len() >= MAX_BENCH_FILES {
+            warnings.push(format!("run {id}: skipped bench file {name:?}"));
+            continue;
+        }
+        match src.read(&format!("{dir}/bench/{name}"), BENCH_CAP) {
+            Ok(Some(b)) => bench.push((name, b)),
+            Ok(None) => {}
+            Err(e) => warnings.push(format!("run {id}: {e:#}")),
+        }
+    }
     for (file, t) in [("strace.log", &strace), ("host-strace.log", &host_strace)] {
         if let Some(t) = t {
             if t.truncated {
@@ -200,7 +277,11 @@ fn load_run(src: &dyn Source, id: &str, warnings: &mut Vec<String>) -> Result<Ru
         config,
         strace,
         host_strace,
-        debug_log,
+        unsupported,
+        bench,
+        probe,
+        pprof,
+        metrics,
     })
 }
 
@@ -283,6 +364,31 @@ mod tests {
         let dir = tempfile::tempdir().unwrap();
         std::os::unix::fs::symlink("/etc/hosts", dir.path().join("manifest.json")).unwrap();
         assert!(load_dir(dir.path()).is_err());
+    }
+
+    #[test]
+    fn reads_optional_run_files_and_lists_bench() {
+        let src = mem(&[
+            ("manifest.json", r#"{"version":1,"runs":["r"]}"#),
+            ("runs/r/config.json", r#"{"runtime":"runsc"}"#),
+            ("runs/r/bench/a.json", "{}"),
+            ("runs/r/bench/notes.txt", "x"),
+            ("runs/r/bench/deep/b.json", "{}"),
+            ("runs/r/probe.json", "{}"),
+            ("runs/r/metrics.txt", "m 1"),
+            (
+                "runs/r/strace.log",
+                "I1218 11:06:19.806696       1 compat.go:130] Unsupported syscall rseq(0x0). See https://gvisor.dev/c/linux/arm64/rseq for more information.",
+            ),
+        ]);
+        let b = load(&src, "x").unwrap();
+        let r = &b.runs[0];
+        assert_eq!(r.bench.len(), 1);
+        assert_eq!(r.bench[0].0, "a.json");
+        assert!(r.probe.is_some());
+        assert_eq!(r.metrics.as_deref(), Some("m 1"));
+        assert_eq!(r.unsupported.len(), 1);
+        assert_eq!(r.unsupported[0].name, "rseq");
     }
 
     #[test]

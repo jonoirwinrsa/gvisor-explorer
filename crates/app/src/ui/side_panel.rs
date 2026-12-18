@@ -3,6 +3,7 @@ use egui::{Frame, Margin, RichText, Ui};
 use crate::data::Loaded;
 use crate::nav::Nav;
 use crate::theme;
+use crate::views::blocked::BlockedState;
 use crate::views::details;
 use crate::views::syscalls::SyscallsState;
 
@@ -31,7 +32,14 @@ fn toggle_button(ui: &mut Ui, open: bool) -> bool {
     .inner
 }
 
-pub fn side_panel(ui: &mut Ui, open: &mut bool, loaded: &Loaded, sys: &SyscallsState, nav: &mut Nav) {
+pub fn side_panel(
+    ui: &mut Ui,
+    open: &mut bool,
+    loaded: &Loaded,
+    sys: &SyscallsState,
+    blocked: &BlockedState,
+    nav: &mut Nav,
+) {
     if !*open {
         egui::Panel::right("details-strip")
             .exact_size(22.0)
@@ -56,7 +64,7 @@ pub fn side_panel(ui: &mut Ui, open: &mut bool, loaded: &Loaded, sys: &SyscallsS
             if toggle_button(ui, true) {
                 *open = false;
             }
-            details::show(ui, loaded, sys, nav);
+            details::show(ui, loaded, sys, blocked, nav);
         });
 }
 
@@ -72,6 +80,7 @@ mod tests {
         open: bool,
         loaded: Loaded,
         sys: SyscallsState,
+        blocked: BlockedState,
         nav: Nav,
     }
 
@@ -83,13 +92,14 @@ mod tests {
             open: true,
             loaded,
             sys,
+            blocked: BlockedState::default(),
             nav: Nav::default(),
         };
         egui_kittest::Harness::new_ui_state(
             |ui, s: &mut S| {
                 style::apply(ui.ctx());
                 toggle_shortcut(&ui.ctx().clone(), &mut s.open);
-                side_panel(ui, &mut s.open, &s.loaded, &s.sys, &mut s.nav);
+                side_panel(ui, &mut s.open, &s.loaded, &s.sys, &s.blocked, &mut s.nav);
             },
             s,
         )

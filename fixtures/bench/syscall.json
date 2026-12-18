@@ -1,0 +1,1 @@
+{"tool":"gx-syscall","iterations":200000,"results":[{"name":"getpid","ns_per_call":1840.5},{"name":"clock_gettime","ns_per_call":96.2},{"name":"read_devzero","ns_per_call":2310.75}]}

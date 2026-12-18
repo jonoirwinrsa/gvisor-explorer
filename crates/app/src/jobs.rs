@@ -3,6 +3,8 @@ use std::sync::mpsc::{channel, Receiver};
 
 use gx_model::Bundle;
 
+use crate::data::RunExtras;
+
 use crate::worker;
 
 pub enum JobKind {
@@ -12,7 +14,7 @@ pub enum JobKind {
 
 pub enum Msg {
     Status(String),
-    Done(Result<Box<Bundle>, String>),
+    Done(Result<Box<(Bundle, Vec<RunExtras>)>, String>),
 }
 
 pub fn spawn(kind: JobKind, ctx: egui::Context) -> Receiver<Msg> {
@@ -29,7 +31,7 @@ pub fn spawn(kind: JobKind, ctx: egui::Context) -> Receiver<Msg> {
     rx
 }
 
-fn run(kind: JobKind, progress: &dyn Fn(String)) -> Result<Box<Bundle>, String> {
+fn run(kind: JobKind, progress: &dyn Fn(String)) -> Result<Box<(Bundle, Vec<RunExtras>)>, String> {
     let bundle = match kind {
         JobKind::Open(path) => {
             progress(format!("Reading {}…", path.display()));
@@ -40,5 +42,9 @@ fn run(kind: JobKind, progress: &dyn Fn(String)) -> Result<Box<Bundle>, String> 
             crate::demo::bundle()
         }
     };
-    bundle.map(Box::new).map_err(|e| format!("{e:#}"))
+    let mut bundle = bundle.map_err(|e| format!("{e:#}"))?;
+    progress("Reading benchmarks and profiles…".into());
+    let (extras, warnings) = crate::data::build_extras(&bundle);
+    bundle.warnings.extend(warnings);
+    Ok(Box::new((bundle, extras)))
 }

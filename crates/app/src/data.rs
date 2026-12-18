@@ -1,15 +1,77 @@
 use std::sync::Arc;
 
+use gx_analysis::blocked::ProbeRow;
+use gx_bench::{Measure, Metric};
 use gx_model::{Bundle, Run, Runtime, SyscallEvent};
+use gx_pprof::Profile;
+
+#[derive(Default)]
+pub struct RunExtras {
+    pub measures: Vec<Measure>,
+    pub probe: Vec<ProbeRow>,
+    pub profile: Option<Result<Profile, String>>,
+    pub metrics: Vec<Metric>,
+}
+
+pub fn build_extras(bundle: &Bundle) -> (Vec<RunExtras>, Vec<String>) {
+    let mut warnings = Vec::new();
+    let extras = bundle
+        .runs
+        .iter()
+        .map(|run| {
+            let mut x = RunExtras::default();
+            for (name, bytes) in &run.bench {
+                match gx_bench::parse_file(name, bytes) {
+                    Ok(m) => x.measures.extend(m),
+                    Err(e) => warnings.push(format!("run {}: bench/{name}: {e}", run.id)),
+                }
+            }
+            if let Some(p) = &run.probe {
+                match gx_bench::parse_probe(p) {
+                    Ok(rows) => {
+                        x.probe = rows
+                            .into_iter()
+                            .map(|r| ProbeRow {
+                                name: r.name,
+                                category: r.category,
+                                ok: r.ok,
+                                errno: r.errno,
+                                detail: r.detail,
+                            })
+                            .collect()
+                    }
+                    Err(e) => warnings.push(format!("run {}: probe.json: {e}", run.id)),
+                }
+            }
+            x.profile = run
+                .pprof
+                .as_ref()
+                .map(|b| gx_pprof::parse(b).map_err(|e| format!("{e:#}")));
+            if let Some(m) = &run.metrics {
+                x.metrics = gx_bench::parse_metrics(m);
+            }
+            x
+        })
+        .collect();
+    (extras, warnings)
+}
 
 pub struct Loaded {
     pub id: u64,
     pub bundle: Arc<Bundle>,
+    pub extras: Vec<RunExtras>,
     pub run: usize,
 }
 
 impl Loaded {
-    pub fn new(id: u64, bundle: Bundle) -> Self {
+    #[cfg(test)]
+    pub fn new(id: u64, mut bundle: Bundle) -> Self {
+        let (extras, warnings) = build_extras(&bundle);
+        bundle.warnings.extend(warnings);
+        Self::with_extras(id, bundle, extras)
+    }
+
+    pub fn with_extras(id: u64, bundle: Bundle, extras: Vec<RunExtras>) -> Self {
         let run = bundle
             .runs
             .iter()
@@ -24,12 +86,42 @@ impl Loaded {
         Self {
             id,
             bundle: Arc::new(bundle),
+            extras,
             run,
         }
     }
 
     pub fn run(&self) -> Option<&Run> {
         self.bundle.runs.get(self.run)
+    }
+
+    pub fn extras(&self) -> Option<&RunExtras> {
+        self.extras.get(self.run)
+    }
+
+    pub fn baseline(&self) -> Option<usize> {
+        self.bundle
+            .runs
+            .iter()
+            .position(|r| r.config.runtime == Runtime::Runc)
+    }
+
+    pub fn baseline_extras(&self) -> Option<&RunExtras> {
+        self.baseline().and_then(|i| self.extras.get(i))
+    }
+
+    pub fn run_label(&self, i: usize) -> String {
+        self.bundle
+            .runs
+            .get(i)
+            .map(|r| {
+                if r.config.label.is_empty() {
+                    r.id.clone()
+                } else {
+                    r.config.label.clone()
+                }
+            })
+            .unwrap_or_default()
     }
 
     pub fn events(&self) -> &[SyscallEvent] {

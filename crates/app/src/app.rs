@@ -5,22 +5,14 @@ use egui::{CornerRadius, Frame, Margin, RichText, Ui};
 use gx_model::Bundle;
 
 use crate::data::Loaded;
+use crate::data::RunExtras;
 use crate::help;
 use crate::jobs::{self, JobKind, Msg};
-use crate::nav::Nav;
+use crate::nav::{Nav, Tab};
 use crate::style;
 use crate::theme;
 use crate::ui::{side_panel, summary, topbar};
-use crate::views::syscalls;
-
-#[derive(Debug, Clone, Copy, PartialEq, Eq)]
-enum Tab {
-    Syscalls,
-}
-
-impl Tab {
-    const ALL: [(Tab, &'static str); 1] = [(Tab::Syscalls, "Syscalls")];
-}
+use crate::views::{blocked, how, metrics, perf, profile, syscalls};
 
 pub enum Startup {
     None,
@@ -39,6 +31,11 @@ pub struct ExplorerApp {
     nav: Nav,
     tab: Tab,
     syscalls: syscalls::SyscallsState,
+    how: how::HowState,
+    blocked: blocked::BlockedState,
+    perf: perf::PerfState,
+    profile: profile::ProfileState,
+    metrics: metrics::MetricsState,
     running: Option<Running>,
     error: Option<String>,
     next_id: u64,
@@ -57,8 +54,13 @@ impl ExplorerApp {
             top: topbar::TopBar::default(),
             loaded: None,
             nav: Nav::default(),
-            tab: Tab::Syscalls,
+            tab: Tab::HowItWorks,
             syscalls: syscalls::SyscallsState::default(),
+            how: how::HowState::default(),
+            blocked: blocked::BlockedState::default(),
+            perf: perf::PerfState::default(),
+            profile: profile::ProfileState::default(),
+            metrics: metrics::MetricsState::default(),
             running: None,
             error: None,
             next_id: 1,
@@ -82,12 +84,16 @@ impl ExplorerApp {
         });
     }
 
-    fn install(&mut self, bundle: Bundle) {
+    fn install(&mut self, bundle: Bundle, extras: Vec<RunExtras>) {
         let id = self.next_id;
         self.next_id += 1;
         self.nav = Nav::default();
         self.syscalls.reset();
-        self.loaded = Some(Loaded::new(id, bundle));
+        self.how = how::HowState::default();
+        self.blocked = blocked::BlockedState::default();
+        self.perf = perf::PerfState::default();
+        self.profile = profile::ProfileState::default();
+        self.loaded = Some(Loaded::with_extras(id, bundle, extras));
     }
 
     fn poll(&mut self, ctx: &egui::Context) {
@@ -110,7 +116,10 @@ impl ExplorerApp {
         if let Some(r) = done {
             self.running = None;
             match r {
-                Ok(b) => self.install(*b),
+                Ok(b) => {
+                    let (bundle, extras) = *b;
+                    self.install(bundle, extras)
+                }
                 Err(e) => self.error = Some(e),
             }
             ctx.request_repaint();
@@ -221,28 +230,47 @@ impl ExplorerApp {
         });
 
         self.syscalls.refresh(&loaded);
+        self.blocked.refresh(&loaded);
         side_panel::toggle_shortcut(&ctx, &mut self.details_open);
-        side_panel::side_panel(ui, &mut self.details_open, &loaded, &self.syscalls, &mut self.nav);
+        side_panel::side_panel(
+            ui,
+            &mut self.details_open,
+            &loaded,
+            &self.syscalls,
+            &self.blocked,
+            &mut self.nav,
+        );
 
         egui::CentralPanel::default().show(ui, |ui| {
             self.error_banner(ui);
             ui.horizontal(|ui| {
-                let mut intro = "";
-                for (t, name) in Tab::ALL {
-                    ui.selectable_value(&mut self.tab, t, name);
-                    if t == self.tab {
-                        intro = help::intro_text(name);
-                    }
+                for t in Tab::ALL {
+                    ui.selectable_value(&mut self.tab, t, t.label());
                 }
+                let intro = help::intro_text(self.tab);
                 ui.with_layout(egui::Layout::right_to_left(egui::Align::Center), |ui| {
                     help::info_sized(ui, intro, 460.0);
                 });
             });
             ui.separator();
             match self.tab {
+                Tab::HowItWorks => how::show(ui, &loaded, &mut self.how, &mut self.nav),
                 Tab::Syscalls => syscalls::show(ui, &loaded, &mut self.syscalls, &mut self.nav),
+                Tab::Blocked => blocked::show(ui, &loaded, &mut self.blocked, &mut self.nav),
+                Tab::Profile => profile::show(ui, &loaded, &mut self.profile, &mut self.nav),
+                Tab::Performance => perf::show(ui, &loaded, &mut self.perf, &mut self.nav),
+                Tab::Metrics => metrics::show(ui, &loaded, &mut self.metrics, &mut self.nav),
             }
         });
+        let mut loaded = loaded;
+        if let Some(t) = self.nav.goto.take() {
+            self.tab = t;
+        }
+        if let Some(r) = self.nav.goto_run.take() {
+            if r < loaded.bundle.runs.len() {
+                loaded.run = r;
+            }
+        }
         self.loaded = Some(loaded);
     }
 }
@@ -255,7 +283,9 @@ mod tests {
 
     fn demo_app(ctx: &egui::Context) -> ExplorerApp {
         let mut app = ExplorerApp::create(ctx, Startup::None);
-        app.install(crate::demo::bundle().unwrap());
+        let b = crate::demo::bundle().unwrap();
+        let (extras, _) = crate::data::build_extras(&b);
+        app.install(b, extras);
         app
     }
 
@@ -272,6 +302,8 @@ mod tests {
     #[test]
     fn demo_shows_syscalls_and_selecting_a_row_fills_details() {
         let mut h = harness(egui::vec2(1400.0, 900.0));
+        h.run();
+        h.state_mut().as_mut().unwrap().tab = Tab::Syscalls;
         h.run();
         h.get_by_label("Syscalls");
         h.state_mut().as_mut().unwrap().syscalls.search = "perf".into();
@@ -306,12 +338,76 @@ mod tests {
                 None,
             );
         h.run();
-        h.render().unwrap().save(dir.join("syscalls.png")).unwrap();
-        h.state_mut().as_mut().unwrap().nav.selected = Some(crate::nav::Selection::Syscall("openat".into()));
-        h.run();
-        h.render()
+        let shots: Vec<(Tab, Option<crate::nav::Selection>, &str)> = vec![
+            (Tab::HowItWorks, None, "how"),
+            (
+                Tab::Syscalls,
+                Some(crate::nav::Selection::Syscall("openat".into())),
+                "syscalls",
+            ),
+            (
+                Tab::Blocked,
+                Some(crate::nav::Selection::Blocked("perf_event_open".into())),
+                "blocked",
+            ),
+            (Tab::Profile, None, "profile"),
+            (Tab::Performance, None, "performance"),
+            (Tab::Metrics, None, "metrics"),
+        ];
+        for (tab, sel, name) in shots {
+            let app = h.state_mut().as_mut().unwrap();
+            app.tab = tab;
+            app.nav.selected = sel;
+            h.run();
+            h.run();
+            h.render().unwrap().save(dir.join(format!("{name}.png"))).unwrap();
+        }
+    }
+}
+
+#[cfg(test)]
+mod tab_tests {
+    use super::*;
+    use egui_kittest::Harness;
+
+    #[test]
+    fn every_tab_renders_the_demo_without_panicking() {
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(1400.0, 900.0))
+            .build_ui_state(
+                |ui, app: &mut Option<ExplorerApp>| {
+                    let ctx = ui.ctx().clone();
+                    app.get_or_insert_with(|| {
+                        let mut a = ExplorerApp::create(&ctx, Startup::None);
+                        let b = crate::demo::bundle().unwrap();
+                        let (x, _) = crate::data::build_extras(&b);
+                        a.install(b, x);
+                        a
+                    })
+                    .frame_ui(ui);
+                },
+                None,
+            );
+        for t in Tab::ALL {
+            h.state_mut().as_mut().unwrap().tab = t;
+            h.run();
+        }
+        for r in 0..h
+            .state()
+            .as_ref()
             .unwrap()
-            .save(dir.join("syscalls-selected.png"))
-            .unwrap();
+            .loaded
+            .as_ref()
+            .unwrap()
+            .bundle
+            .runs
+            .len()
+        {
+            h.state_mut().as_mut().unwrap().loaded.as_mut().unwrap().run = r;
+            for t in Tab::ALL {
+                h.state_mut().as_mut().unwrap().tab = t;
+                h.run();
+            }
+        }
     }
 }
