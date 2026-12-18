@@ -352,7 +352,11 @@ mod tests {
             ),
             (Tab::Profile, None, "profile"),
             (Tab::Performance, None, "performance"),
-            (Tab::Metrics, None, "metrics"),
+            (
+                Tab::Metrics,
+                Some(crate::nav::Selection::Metric("runsc_fs_opens".into())),
+                "metrics",
+            ),
         ];
         for (tab, sel, name) in shots {
             let app = h.state_mut().as_mut().unwrap();
@@ -412,6 +416,97 @@ mod tab_tests {
                 h.run();
             }
         }
+    }
+}
+
+#[cfg(test)]
+mod timeline_tests {
+    use super::*;
+    use egui_kittest::kittest::Queryable;
+    use egui_kittest::Harness;
+
+    #[test]
+    fn reset_zoom_button_restores_full_span() {
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(1400.0, 900.0))
+            .build_ui_state(
+                |ui, app: &mut Option<ExplorerApp>| {
+                    let ctx = ui.ctx().clone();
+                    app.get_or_insert_with(|| {
+                        let mut a = ExplorerApp::create(&ctx, Startup::None);
+                        let b = crate::demo::bundle().unwrap();
+                        let (x, _) = crate::data::build_extras(&b);
+                        a.install(b, x);
+                        a.tab = Tab::Syscalls;
+                        a
+                    })
+                    .frame_ui(ui);
+                },
+                None,
+            );
+        h.run();
+        let r = h.get_by_label("Reset zoom").rect();
+        h.hover_at(egui::pos2(r.center().x + 300.0, r.max.y + 60.0));
+        h.event(egui::Event::MouseWheel {
+            unit: egui::MouseWheelUnit::Point,
+            delta: egui::vec2(0.0, 400.0),
+            phase: egui::TouchPhase::Move,
+            modifiers: egui::Modifiers::NONE,
+        });
+        for _ in 0..30 {
+            h.step();
+        }
+        let tl = |h: &Harness<'static, Option<ExplorerApp>>| {
+            let t = &h.state().as_ref().unwrap().syscalls.timeline;
+            (t.view(), t.span())
+        };
+        let (view, span) = tl(&h);
+        assert!(
+            view.1 - view.0 < span * 0.5,
+            "zoom did not apply: {view:?} of {span}"
+        );
+        h.get_by_label("Reset zoom").click();
+        h.run();
+        let (view, span) = tl(&h);
+        assert_eq!(view, (0.0, span));
+    }
+}
+
+#[cfg(test)]
+mod metric_graph_tests {
+    use super::*;
+    use egui_kittest::kittest::Queryable;
+    use egui_kittest::Harness;
+
+    #[test]
+    fn clicking_a_counter_shows_rate_and_total_graphs() {
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(1400.0, 900.0))
+            .build_ui_state(
+                |ui, app: &mut Option<ExplorerApp>| {
+                    let ctx = ui.ctx().clone();
+                    app.get_or_insert_with(|| {
+                        let mut a = ExplorerApp::create(&ctx, Startup::None);
+                        let b = crate::demo::bundle().unwrap();
+                        let (x, _) = crate::data::build_extras(&b);
+                        a.install(b, x);
+                        a.tab = Tab::Metrics;
+                        a
+                    })
+                    .frame_ui(ui);
+                },
+                None,
+            );
+        h.run();
+        h.get_by_label("runsc_fs_opens").click();
+        h.run();
+        h.run();
+        assert!(matches!(
+            &h.state().as_ref().unwrap().nav.selected,
+            Some(crate::nav::Selection::Metric(n)) if n == "runsc_fs_opens"
+        ));
+        h.get_by_label("Per second");
+        h.get_by_label("Running total");
     }
 }
 

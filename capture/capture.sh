@@ -26,6 +26,8 @@ META_FILES=5000
 SYSCALL_ITERS=2000000
 TRACE_SECS=5
 WORKLOAD_SECS=30
+METRICS_INTERVAL=0.5
+METRICS_MAX_SAMPLES=600
 STRACE_MAX_BYTES=$((8 * 1024 * 1024))
 
 log() { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
@@ -282,6 +284,15 @@ rm -f "${LOGDIR:?}"/*
 TRACE_RUN="docker run -d --name gvx-trace --runtime=runsc-trace --security-opt seccomp=unconfined -v workloads:/work:ro -e GX_DURATION=$WORKLOAD_SECS $PY_IMG python3 /work/realistic.py"
 docker run -d --name gvx-trace --runtime=runsc-trace --security-opt seccomp=unconfined -v "$SCRIPT_DIR/workloads:/work:ro" -e GX_DURATION="$WORKLOAD_SECS" "$PY_IMG" python3 /work/realistic.py >/dev/null
 CID="$(docker inspect -f '{{.Id}}' gvx-trace)"
+: >"$TRACE_DIR/metrics-series.txt"
+(
+	n=0
+	while [ "$n" -lt "$METRICS_MAX_SAMPLES" ] && "$RUNSC" --root "$DOCKER_RUNSC_ROOT" export-metrics "$CID" >>"$TRACE_DIR/metrics-series.txt" 2>/dev/null; do
+		n=$((n + 1))
+		sleep "$METRICS_INTERVAL"
+	done
+) &
+SAMPLER_PID=$!
 sleep 6
 SENTRY_PID="$(ps -eLo pid=,comm= | awk '$2 ~ /^(gvisor_sentry|runsc-sandbox|runsc)$/ {c[$1]++} END {for (p in c) print c[p], p}' | sort -rn | head -1 | awk '{print $2}')"
 [ -n "$SENTRY_PID" ] || SENTRY_PID="$(docker inspect -f '{{.State.Pid}}' gvx-trace)"
@@ -319,6 +330,8 @@ METRICS_CMD="runsc --root $DOCKER_RUNSC_ROOT export-metrics <container-id>"
 
 log "  waiting for the workload to finish"
 docker wait gvx-trace >/dev/null
+wait "$SAMPLER_PID" || true
+[ -s "$TRACE_DIR/metrics-series.txt" ] || rm -f "$TRACE_DIR/metrics-series.txt"
 docker logs gvx-trace 2>&1 | tail -3 | sed 's/^/    /' >&2 || true
 docker rm -f gvx-trace >/dev/null
 
@@ -345,7 +358,8 @@ add_command "trace-run" "$TRACE_RUN"
 add_command "cpu-profile" "$PROFILE_CMD"
 add_command "host-strace" "$HOST_STRACE_CMD"
 add_command "metrics" "$METRICS_CMD"
-add_note "strace.log, host-strace.log, cpu.pprof, metrics.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover ${TRACE_SECS}s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run."
+add_command "metrics-series" "while running: $METRICS_CMD >> metrics-series.txt; sleep $METRICS_INTERVAL"
+add_note "strace.log, host-strace.log, cpu.pprof, metrics.txt, metrics-series.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover ${TRACE_SECS}s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run."
 
 log "syscalls.json"
 "$RUNSC" help syscalls --format=json >"$OUT/syscalls.json"
@@ -383,6 +397,7 @@ while IFS= read -r f; do
 	if [ -n "$HOSTNAME_NOW" ] && [ "$HOSTNAME_NOW" != localhost ]; then
 		sed -i "s/\b${HOSTNAME_NOW//./\\.}\b/host/g" "$f"
 	fi
+	sed -i "s|$SCRIPT_DIR/|/capture/|g" "$f"
 	if [ -n "$SCRUB_USER" ] && [ "$SCRUB_USER" != root ]; then sed -i "s/\b$SCRUB_USER\b/user/g" "$f"; fi
 	sed -i -E '/"(local_host|remote_host|host)"/ s/\b([0-9]{1,3}\.){3}[0-9]{1,3}\b/192.0.2.1/g' "$f"
 done < <(grep -rIl . "$OUT" || true)

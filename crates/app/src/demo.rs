@@ -117,6 +117,10 @@ const FILES: &[(&str, &[u8])] = &[
         include_bytes!("../../../demo/runs/runsc-default/host-strace.log"),
     ),
     (
+        "runs/runsc-default/metrics-series.txt",
+        include_bytes!("../../../demo/runs/runsc-default/metrics-series.txt"),
+    ),
+    (
         "runs/runsc-default/metrics.txt",
         include_bytes!("../../../demo/runs/runsc-default/metrics.txt"),
     ),

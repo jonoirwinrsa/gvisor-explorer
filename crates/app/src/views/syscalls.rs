@@ -106,9 +106,22 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut SyscallsState, nav: &mut N
                 });
             ui.horizontal(|ui| {
                 help::heading(ui, "Timeline", help::syscalls::TIMELINE);
-                if ui.small_button("Reset zoom").clicked() {
+                let z = state.timeline.zoom_factor();
+                let zoomed = z > 1.001;
+                let b = ui
+                    .add_enabled(zoomed, egui::Button::new("Reset zoom").small())
+                    .on_disabled_hover_text(help::syscalls::ZOOM_HINT);
+                if b.clicked() {
                     state.timeline.reset_zoom();
                 }
+                ui.label(
+                    RichText::new(if zoomed {
+                        format!("{z:.1}x")
+                    } else {
+                        help::syscalls::ZOOM_HINT.to_string()
+                    })
+                    .color(theme::TEXT_FAINT),
+                );
             });
             timeline::show(
                 ui,

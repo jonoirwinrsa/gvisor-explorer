@@ -47,7 +47,7 @@ pub fn build_extras(bundle: &Bundle) -> (Vec<RunExtras>, Vec<String>) {
                 .pprof
                 .as_ref()
                 .map(|b| gx_pprof::parse(b).map_err(|e| format!("{e:#}")));
-            if let Some(m) = &run.metrics {
+            if let Some(m) = run.metrics_series.as_ref().or(run.metrics.as_ref()) {
                 x.metrics = gx_bench::parse_metrics(m);
             }
             x

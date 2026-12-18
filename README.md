@@ -19,7 +19,7 @@ gVisor only runs on Linux, so the app never runs it. A capture script runs the w
 - **Blocked**: unsupported syscalls from the debug log, calls that failed with telling errors, and probe results compared with runc.
 - **Profile**: the Sentry's CPU profile (`runsc debug --profile-cpu`) as a flame graph, coloured by gVisor subsystem (syscalls, VFS, filesystems, Gofer, netstack, platform, memory, Go runtime).
 - **Performance**: a matrix of every measurement against every runtime configuration, coloured by overhead against runc, and bars for one measurement with the reason for the largest gap.
-- **Metrics**: gVisor's own Prometheus metrics for the run, searchable, with explanations for the useful ones.
+- **Metrics**: gVisor's own Prometheus metrics for the run, searchable, with explanations for the useful ones. Click one to graph it over the run (rate and running total for counters).
 
 Every column header, number and component has a tooltip; each view has an (i) at the top right that explains it, and **? Help** opens a glossary.
 

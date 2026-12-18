@@ -1,128 +1,128 @@
-# Command-line export for sandbox b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-# Writing data from snapshot containing 35 data points taken at 2026-12-18 11:47:07.57485709 -0500 EST.
+# Command-line export for sandbox 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+# Writing data from snapshot containing 35 data points taken at 2026-12-18 12:15:14.94094374 -0500 EST.
 
 
 # HELP runsc_fs_opens Number of file opens.
 # TYPE runsc_fs_opens counter
-runsc_fs_opens{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2788 1797612427574
+runsc_fs_opens{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 2334 1797614114940
 
 # HELP runsc_fs_reads Number of file reads.
 # TYPE runsc_fs_reads counter
-runsc_fs_reads{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2220 1797612427574
+runsc_fs_reads{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1917 1797614114940
 
 # HELP runsc_gofer_opens_host Number of times a file was opened from a gofer and did have a host file descriptor.
 # TYPE runsc_gofer_opens_host counter
-runsc_gofer_opens_host{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 183 1797612427574
+runsc_gofer_opens_host{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 183 1797614114940
 
 # HELP runsc_gofer_reads_host Number of host file reads from a gofer.
 # TYPE runsc_gofer_reads_host counter
-runsc_gofer_reads_host{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 405 1797612427574
+runsc_gofer_reads_host{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 405 1797614114940
 
 # HELP runsc_in_memory_file_opens_w Number of times an in-memory file was opened in write mode.
 # TYPE runsc_in_memory_file_opens_w counter
-runsc_in_memory_file_opens_w{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1497 1797612427574
+runsc_in_memory_file_opens_w{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1194 1797614114940
 
 # HELP runsc_in_memory_file_reads Number of in-memory file reads.
 # TYPE runsc_in_memory_file_reads counter
-runsc_in_memory_file_reads{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1412 1797612427574
+runsc_in_memory_file_reads{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1109 1797614114940
 
 # HELP runsc_netstack_arp_outgoing_replies_sent Number of ARP replies sent.
 # TYPE runsc_netstack_arp_outgoing_replies_sent counter
-runsc_netstack_arp_outgoing_replies_sent{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2 1797612427574
+runsc_netstack_arp_outgoing_replies_sent{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 2 1797614114940
 
 # HELP runsc_netstack_arp_packets_received Number of ARP packets received from the link layer.
 # TYPE runsc_netstack_arp_packets_received counter
-runsc_netstack_arp_packets_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2 1797612427574
+runsc_netstack_arp_packets_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 2 1797614114940
 
 # HELP runsc_netstack_arp_requests_received Number of ARP requests received.
 # TYPE runsc_netstack_arp_requests_received counter
-runsc_netstack_arp_requests_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2 1797612427574
+runsc_netstack_arp_requests_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 2 1797614114940
 
 # HELP runsc_netstack_ip_invalid_addresses_received Number of IP packets received with an unknown or invalid destination address.
 # TYPE runsc_netstack_ip_invalid_addresses_received counter
-runsc_netstack_ip_invalid_addresses_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 7 1797612427574
+runsc_netstack_ip_invalid_addresses_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 8 1797614114940
 
 # HELP runsc_netstack_ip_packets_delivered Number of incoming IP packets that are successfully delivered to the transport layer via HandlePacket.
 # TYPE runsc_netstack_ip_packets_delivered counter
-runsc_netstack_ip_packets_delivered{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182852 1797612427574
+runsc_netstack_ip_packets_delivered{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143346 1797614114940
 
 # HELP runsc_netstack_ip_packets_received Number of IP packets received from the link layer in nic.DeliverNetworkPacket.
 # TYPE runsc_netstack_ip_packets_received counter
-runsc_netstack_ip_packets_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182859 1797612427574
+runsc_netstack_ip_packets_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143354 1797614114940
 
 # HELP runsc_netstack_ip_packets_sent Number of IP packets sent via WritePacket.
 # TYPE runsc_netstack_ip_packets_sent counter
-runsc_netstack_ip_packets_sent{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182852 1797612427574
+runsc_netstack_ip_packets_sent{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143346 1797614114940
 
 # HELP runsc_netstack_nic_rx_bytes Number of bytes received.
 # TYPE runsc_netstack_nic_rx_bytes counter
-runsc_netstack_nic_rx_bytes{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 14241036 1797612427574
+runsc_netstack_nic_rx_bytes{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 11161674 1797614114940
 
 # HELP runsc_netstack_nic_rx_packets Number of packets received.
 # TYPE runsc_netstack_nic_rx_packets counter
-runsc_netstack_nic_rx_packets{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182861 1797612427574
+runsc_netstack_nic_rx_packets{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143356 1797614114940
 
 # HELP runsc_netstack_nic_tx_bytes Number of bytes transmitted.
 # TYPE runsc_netstack_nic_tx_bytes counter
-runsc_netstack_nic_tx_bytes{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 16800524 1797612427574
+runsc_netstack_nic_tx_bytes{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 13167982 1797614114940
 
 # HELP runsc_netstack_nic_tx_packets Number of packets transmitted.
 # TYPE runsc_netstack_nic_tx_packets counter
-runsc_netstack_nic_tx_packets{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182854 1797612427574
+runsc_netstack_nic_tx_packets{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143348 1797614114940
 
 # HELP runsc_netstack_tcp_active_connection_openings Number of connections opened successfully via Connect.
 # TYPE runsc_netstack_tcp_active_connection_openings counter
-runsc_netstack_tcp_active_connection_openings{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 14079 1797612427574
+runsc_netstack_tcp_active_connection_openings{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 11043 1797614114940
 
 # HELP runsc_netstack_tcp_current_established Number of connections in ESTABLISHED state now.
 # TYPE runsc_netstack_tcp_current_established gauge
-runsc_netstack_tcp_current_established{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 2 1797612427574
+runsc_netstack_tcp_current_established{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 2 1797614114940
 
 # HELP runsc_netstack_tcp_current_open Number of connections that are in connected state.
 # TYPE runsc_netstack_tcp_current_open gauge
-runsc_netstack_tcp_current_open{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 12418 1797612427574
+runsc_netstack_tcp_current_open{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 10071 1797614114940
 
 # HELP runsc_netstack_tcp_established_closed Number of times established TCP connections made a transition to CLOSED state.
 # TYPE runsc_netstack_tcp_established_closed counter
-runsc_netstack_tcp_established_closed{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 15738 1797612427574
+runsc_netstack_tcp_established_closed{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 12013 1797614114940
 
 # HELP runsc_netstack_tcp_failed_connection_attempts Number of calls to Connect or Listen (active and passive openings, respectively) that end in an error.
 # TYPE runsc_netstack_tcp_failed_connection_attempts counter
-runsc_netstack_tcp_failed_connection_attempts{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1 1797612427574
+runsc_netstack_tcp_failed_connection_attempts{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1 1797614114940
 
 # HELP runsc_netstack_tcp_passive_connection_openings Number of connections opened successfully via Listen.
 # TYPE runsc_netstack_tcp_passive_connection_openings counter
-runsc_netstack_tcp_passive_connection_openings{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 14078 1797612427574
+runsc_netstack_tcp_passive_connection_openings{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 11042 1797614114940
 
 # HELP runsc_netstack_tcp_resets_received Number of TCP resets received.
 # TYPE runsc_netstack_tcp_resets_received counter
-runsc_netstack_tcp_resets_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1 1797612427574
+runsc_netstack_tcp_resets_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1 1797614114940
 
 # HELP runsc_netstack_tcp_resets_sent Number of TCP resets sent.
 # TYPE runsc_netstack_tcp_resets_sent counter
-runsc_netstack_tcp_resets_sent{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1 1797612427574
+runsc_netstack_tcp_resets_sent{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1 1797614114940
 
 # HELP runsc_netstack_tcp_segments_sent Number of TCP segments sent.
 # TYPE runsc_netstack_tcp_segments_sent counter
-runsc_netstack_tcp_segments_sent{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182852 1797612427574
+runsc_netstack_tcp_segments_sent{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143346 1797614114940
 
 # HELP runsc_netstack_tcp_valid_segments_received Number of TCP segments received that the transport layer successfully parsed.
 # TYPE runsc_netstack_tcp_valid_segments_received counter
-runsc_netstack_tcp_valid_segments_received{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 182851 1797612427574
+runsc_netstack_tcp_valid_segments_received{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 143345 1797614114940
 
 # HELP runsc_sentry_entry_point The method that was used to create the sentry process.
 # TYPE runsc_sentry_entry_point counter
-runsc_sentry_entry_point{entry_point_type="runsc",iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"} 1 1797612427574
+runsc_sentry_entry_point{entry_point_type="runsc",iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"} 1 1797614114940
 
 # HELP runsc_unimplemented_syscalls Number of times the application tried to call an unimplemented syscall, broken down by syscall number
 # TYPE runsc_unimplemented_syscalls counter
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="241"} 1 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="262"} 1 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="282"} 1 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="293"} 2 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="440"} 1 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="447"} 1 1797612427574
-runsc_unimplemented_syscalls{iteration="pph6g824lwa4",sandbox="b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",sysno="-1"} 1 1797612427574
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="241"} 1 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="262"} 1 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="282"} 1 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="293"} 2 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="440"} 1 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="447"} 1 1797614114940
+runsc_unimplemented_syscalls{iteration="3c9ezihxu0qv",sandbox="873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",sysno="-1"} 1 1797614114940
 
 # End of metric data.
 Wrote 9709 bytes of Prometheus metric data to stdout

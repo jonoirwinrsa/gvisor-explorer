@@ -14,15 +14,6 @@ pub struct MetricsState {
     pub explained_only: bool,
 }
 
-pub fn total(m: &Metric) -> f64 {
-    let base: Vec<&gx_bench::Sample> = m
-        .samples
-        .iter()
-        .filter(|s| !s.labels.iter().any(|(k, _)| k == "le" || k == "quantile"))
-        .collect();
-    base.iter().map(|s| s.value).filter(|v| v.is_finite()).sum()
-}
-
 pub fn format_value(v: f64) -> String {
     if v.fract() == 0.0 && v.abs() < 1e15 {
         crate::format::format_count(v.abs() as u64).to_string() + if v < 0.0 { " (neg)" } else { "" }
@@ -126,8 +117,8 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut MetricsState, nav: &mut Na
                 row.col(|ui| {
                     ui.label(RichText::new(&m.kind).color(theme::TEXT_DIM));
                 });
-                row.col(|ui| super::right(ui, m.samples.len().to_string()));
-                row.col(|ui| super::right(ui, format_value(total(m))));
+                row.col(|ui| super::right(ui, m.latest().len().to_string()));
+                row.col(|ui| super::right(ui, format_value(m.total())));
                 row.col(|ui| {
                     let d = explained.unwrap_or(m.help.as_str());
                     ui.label(RichText::new(d).color(theme::TEXT_DIM));
@@ -162,11 +153,29 @@ pub fn details(ui: &mut Ui, loaded: &Loaded, name: &str) {
         ui.label(RichText::new(format!("gVisor: {}", m.help)).color(theme::TEXT_DIM));
     }
     ui.separator();
-    for s in m.samples.iter().take(300) {
+    let series = m.series();
+    if series.len() >= 2 {
+        let span = series.last().map(|p| p.0).unwrap_or(0.0);
+        help::heading(
+            ui,
+            &format!("Over the run ({span:.0} s, {} snapshots)", series.len()),
+            help::metrics::GRAPH,
+        );
+        if m.kind == "counter" {
+            ui.label(RichText::new("Per second").color(theme::TEXT_DIM));
+            crate::chart::line(ui, &gx_bench::rate(&series), 120.0, theme::BRIGHT_CYAN);
+            ui.add_space(6.0);
+            ui.label(RichText::new("Running total").color(theme::TEXT_DIM));
+        }
+        crate::chart::line(ui, &series, 120.0, theme::ACCENT);
+    } else {
+        ui.label(RichText::new(help::metrics::NO_GRAPH).color(theme::TEXT_FAINT));
+    }
+    ui.separator();
+    for s in m.latest().into_iter().take(300) {
         let labels: Vec<String> = s.labels.iter().map(|(k, v)| format!("{k}={v}")).collect();
-        ui.horizontal_wrapped(|ui| {
-            ui.label(RichText::new(format_value(s.value)).strong());
-            ui.label(RichText::new(labels.join(" ")).size(11.0).color(theme::TEXT_DIM));
-        });
+        ui.label(RichText::new(format_value(s.value)).strong());
+        ui.add(egui::Label::new(RichText::new(labels.join("\n")).size(11.0).color(theme::TEXT_DIM)).wrap());
+        ui.add_space(4.0);
     }
 }

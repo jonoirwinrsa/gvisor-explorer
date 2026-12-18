@@ -11,6 +11,16 @@ const MAX_HELP_LEN: usize = 4096;
 pub struct Sample {
     pub labels: Vec<(String, String)>,
     pub value: f64,
+    pub timestamp_ms: Option<i64>,
+}
+
+impl Sample {
+    fn counts_toward_total(&self) -> bool {
+        !self
+            .labels
+            .iter()
+            .any(|(k, v)| k == "le" || k == "quantile" || (k == "__series" && (v == "bucket" || v == "sum")))
+    }
 }
 
 #[derive(Debug, Clone, PartialEq)]
@@ -19,6 +29,52 @@ pub struct Metric {
     pub help: String,
     pub kind: String,
     pub samples: Vec<Sample>,
+}
+
+impl Metric {
+    pub fn latest(&self) -> Vec<&Sample> {
+        match self.samples.iter().filter_map(|s| s.timestamp_ms).max() {
+            Some(t) => self
+                .samples
+                .iter()
+                .filter(|s| s.timestamp_ms == Some(t))
+                .collect(),
+            None => self.samples.iter().collect(),
+        }
+    }
+
+    pub fn total(&self) -> f64 {
+        self.latest()
+            .into_iter()
+            .filter(|s| s.counts_toward_total())
+            .map(|s| s.value)
+            .sum()
+    }
+
+    pub fn series(&self) -> Vec<(f64, f64)> {
+        let mut by: std::collections::BTreeMap<i64, f64> = Default::default();
+        for s in self.samples.iter().filter(|s| s.counts_toward_total()) {
+            if let Some(t) = s.timestamp_ms {
+                *by.entry(t).or_default() += s.value;
+            }
+        }
+        let Some(&t0) = by.keys().next() else {
+            return Vec::new();
+        };
+        by.into_iter()
+            .map(|(t, v)| (t.saturating_sub(t0) as f64 / 1000.0, v))
+            .collect()
+    }
+}
+
+pub fn rate(points: &[(f64, f64)]) -> Vec<(f64, f64)> {
+    points
+        .windows(2)
+        .filter_map(|w| {
+            let (dt, dv) = (w[1].0 - w[0].0, w[1].1 - w[0].1);
+            (dt > 0.0 && dv >= 0.0).then(|| (w[1].0, dv / dt))
+        })
+        .collect()
 }
 
 #[derive(Default)]
@@ -85,7 +141,7 @@ impl Parser {
     }
 
     fn sample(&mut self, line: &str) {
-        let Some((name, labels, value)) = parse_sample_line(line) else {
+        let Some((name, labels, value, timestamp_ms)) = parse_sample_line(line) else {
             return;
         };
         let (target, series) = self.resolve(name);
@@ -94,7 +150,11 @@ impl Parser {
             labels.insert(0, ("__series".to_string(), series.to_string()));
         }
         let Some(i) = self.entry(&target) else { return };
-        self.metrics[i].samples.push(Sample { labels, value });
+        self.metrics[i].samples.push(Sample {
+            labels,
+            value,
+            timestamp_ms,
+        });
         self.sample_count += 1;
     }
 
@@ -151,7 +211,7 @@ fn unescape_help(s: &str) -> String {
 
 type Labels = Vec<(String, String)>;
 
-fn parse_sample_line(line: &str) -> Option<(&str, Labels, f64)> {
+fn parse_sample_line(line: &str) -> Option<(&str, Labels, f64, Option<i64>)> {
     let name_end = line
         .find(|c: char| c == '{' || c.is_whitespace())
         .unwrap_or(line.len());
@@ -166,9 +226,16 @@ fn parse_sample_line(line: &str) -> Option<(&str, Labels, f64)> {
         labels = parsed;
         rest = after;
     }
-    let value_tok = rest.split_whitespace().next()?;
-    let value: f64 = value_tok.parse().ok().filter(|v: &f64| v.is_finite())?;
-    Some((name, labels, value))
+    let mut toks = rest.split_whitespace();
+    let value: f64 = toks.next()?.parse().ok().filter(|v: &f64| v.is_finite())?;
+    let timestamp_ms = match toks.next() {
+        Some(t) => Some(t.parse().ok()?),
+        None => None,
+    };
+    if toks.next().is_some() {
+        return None;
+    }
+    Some((name, labels, value, timestamp_ms))
 }
 
 fn parse_labels(s: &str) -> Option<(Labels, &str)> {
@@ -297,7 +364,7 @@ mod tests {
 
     #[test]
     fn malformed_lines_skipped() {
-        let text = "good 1\nbad{a=\"x\" 2\nbad2{a=x} 2\n{} 3\nnoval\nnan_m NaN\ninf_m +Inf\nbad name 1\n9x 1\nalso_good{a=\"b\"} 2.5e1\n";
+        let text = "good 1\nWrote 2411 bytes of Prometheus metric data to stdout\nx 1 2 3\nbad{a=\"x\" 2\nbad2{a=x} 2\n{} 3\nnoval\nnan_m NaN\ninf_m +Inf\nbad name 1\n9x 1\nalso_good{a=\"b\"} 2.5e1\n";
         let ms = parse_metrics(text);
         let names: Vec<_> = ms.iter().map(|m| m.name.as_str()).collect();
         assert_eq!(names, ["good", "also_good"]);
@@ -319,6 +386,39 @@ mod tests {
         let long = "x".repeat(10_000);
         let ms = parse_metrics(&format!("m{{a=\"{long}\"}} 1\n"));
         assert_eq!(ms[0].samples[0].labels[0].1.len(), MAX_LABEL_LEN);
+    }
+
+    #[test]
+    fn series_groups_by_timestamp() {
+        let text = "# TYPE c counter\nc{a=\"x\"} 1 1000\nc{a=\"y\"} 2 1000\nc{a=\"x\"} 5 1500\nc{a=\"y\"} 4 1500\nc{a=\"x\"} 9 2500\nc{a=\"y\"} 9 2500\n";
+        let ms = parse_metrics(text);
+        assert_eq!(ms.len(), 1);
+        let m = &ms[0];
+        assert_eq!(m.samples[0].timestamp_ms, Some(1000));
+        assert_eq!(m.series(), [(0.0, 3.0), (0.5, 9.0), (1.5, 18.0)]);
+        assert_eq!(m.latest().len(), 2);
+        assert_eq!(m.total(), 18.0);
+        assert_eq!(rate(&m.series()), [(0.5, 12.0), (1.5, 9.0)]);
+    }
+
+    #[test]
+    fn single_snapshot_has_no_series_and_untimed_samples_count() {
+        let ms = parse_metrics("m{a=\"1\"} 2\nm{a=\"2\"} 3\n");
+        assert!(ms[0].series().is_empty());
+        assert_eq!(ms[0].latest().len(), 2);
+        assert_eq!(ms[0].total(), 5.0);
+        let one = parse_metrics("m 2 1000\n");
+        assert_eq!(one[0].series(), [(0.0, 2.0)]);
+    }
+
+    #[test]
+    fn total_skips_buckets_and_rate_skips_resets() {
+        let text = "# TYPE lat histogram\nlat_bucket{le=\"1\"} 7 10\nlat_sum 2 10\nlat_count 7 10\n";
+        assert_eq!(parse_metrics(text)[0].total(), 7.0);
+        assert_eq!(
+            rate(&[(0.0, 10.0), (1.0, 2.0), (2.0, 6.0), (2.0, 9.0)]),
+            [(2.0, 4.0)]
+        );
     }
 
     #[test]

@@ -1,347 +1,347 @@
-I1218 11:46:51.471838   56576 cli.go:282] **************** gVisor ****************
-I1218 11:46:51.471878   56576 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 56576, PPID 56575, UID 0, GID 0
-D1218 11:46:51.471886   56576 cli.go:284] Page size: 0x1000 (4096 bytes)
-I1218 11:46:51.471891   56576 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format json --systemd-cgroup create --bundle /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 --pid-file /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/init.pid b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:46:51.471914   56576 config.go:727] Platform: systrap
-I1218 11:46:51.471923   56576 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
-I1218 11:46:51.471925   56576 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
-I1218 11:46:51.471929   56576 config.go:730] Network: sandbox
-I1218 11:46:51.471932   56576 config.go:731] UseCPUNums: false
-I1218 11:46:51.471934   56576 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
-W1218 11:46:51.471937   56576 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
-D1218 11:46:51.471940   56576 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
-D1218 11:46:51.471943   56576 config.go:754] Config.Traceback (--traceback): system
-D1218 11:46:51.471945   56576 config.go:754] Config.Debug (--debug): true
-D1218 11:46:51.471948   56576 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json
-D1218 11:46:51.471950   56576 config.go:754] Config.LogFormat (--log-format): json
-D1218 11:46:51.471952   56576 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
-D1218 11:46:51.471954   56576 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
-D1218 11:46:51.471955   56576 config.go:754] Config.DebugCommand (--debug-command): (empty)
-D1218 11:46:51.471957   56576 config.go:754] Config.PanicLog (--panic-log): (empty)
-D1218 11:46:51.471959   56576 config.go:754] Config.CoverageReport (--coverage-report): (empty)
-D1218 11:46:51.471960   56576 config.go:754] Config.DebugLogFormat (--debug-log-format): text
-D1218 11:46:51.471962   56576 config.go:754] Config.FileAccess (--file-access): exclusive
-D1218 11:46:51.471964   56576 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
-D1218 11:46:51.471965   56576 config.go:754] Config.Overlay (--overlay): false
-D1218 11:46:51.471967   56576 config.go:754] Config.Overlay2 (--overlay2): root:self
-D1218 11:46:51.471977   56576 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
-D1218 11:46:51.471981   56576 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
-D1218 11:46:51.471986   56576 config.go:754] Config.HostUDS (--host-uds): none
-D1218 11:46:51.471989   56576 config.go:754] Config.HostFifo (--host-fifo): none
-D1218 11:46:51.471991   56576 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
-D1218 11:46:51.471993   56576 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
-D1218 11:46:51.471995   56576 config.go:754] Config.HostSettings (--host-settings): check
-D1218 11:46:51.471997   56576 config.go:754] Config.Network (--network): sandbox
-D1218 11:46:51.471998   56576 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
-D1218 11:46:51.472000   56576 config.go:754] Config.EnableRaw (--net-raw): false
-D1218 11:46:51.472002   56576 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
-D1218 11:46:51.472006   56576 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
-D1218 11:46:51.472008   56576 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
-D1218 11:46:51.472010   56576 config.go:754] Config.HostGSO (--gso): true
-D1218 11:46:51.472012   56576 config.go:754] Config.GVisorGSO (--software-gso): true
-D1218 11:46:51.472014   56576 config.go:754] Config.GVisorGRO (--gvisor-gro): false
-D1218 11:46:51.472015   56576 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
-D1218 11:46:51.472017   56576 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
-D1218 11:46:51.472019   56576 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
-D1218 11:46:51.472020   56576 config.go:754] Config.QDisc (--qdisc): fifo
-D1218 11:46:51.472022   56576 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
-D1218 11:46:51.472024   56576 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
-D1218 11:46:51.472026   56576 config.go:754] Config.LogPackets (--log-packets): false
-D1218 11:46:51.472027   56576 config.go:754] Config.PCAP (--pcap-log): (empty)
-D1218 11:46:51.472029   56576 config.go:754] Config.Netgofer (--netgofer): off
-D1218 11:46:51.472031   56576 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
-D1218 11:46:51.472032   56576 config.go:754] Config.PasstBinary (--passt-binary): (empty)
-D1218 11:46:51.472034   56576 config.go:754] Config.Platform (--platform): systrap
-D1218 11:46:51.472035   56576 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
-D1218 11:46:51.472037   56576 config.go:754] Config.MetricServer (--metric-server): (empty)
-D1218 11:46:51.472038   56576 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
-D1218 11:46:51.472041   56576 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
-D1218 11:46:51.472043   56576 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
-D1218 11:46:51.472046   56576 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
-D1218 11:46:51.472048   56576 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
-D1218 11:46:51.472061   56576 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
-D1218 11:46:51.472063   56576 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
-D1218 11:46:51.472065   56576 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
-D1218 11:46:51.472067   56576 config.go:754] Config.Strace (--strace): true
-D1218 11:46:51.472068   56576 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
-D1218 11:46:51.472070   56576 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
-D1218 11:46:51.472071   56576 config.go:754] Config.StraceEvent (--strace-event): false
-D1218 11:46:51.472073   56576 config.go:756] Config.DisableSeccomp: false
-D1218 11:46:51.472076   56576 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
-D1218 11:46:51.472079   56576 config.go:754] Config.WatchdogAction (--watchdog-action): log
-D1218 11:46:51.472081   56576 config.go:754] Config.PanicSignal (--panic-signal): -1
-D1218 11:46:51.472083   56576 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
-D1218 11:46:51.472085   56576 config.go:754] Config.ProfileEnable (--profile): true
-D1218 11:46:51.472087   56576 config.go:754] Config.ProfileBlock (--profile-block): (empty)
-D1218 11:46:51.472088   56576 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
-D1218 11:46:51.472090   56576 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
-D1218 11:46:51.472093   56576 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
-D1218 11:46:51.472095   56576 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
-D1218 11:46:51.472097   56576 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
-D1218 11:46:51.472098   56576 config.go:754] Config.TraceFile (--trace): (empty)
-D1218 11:46:51.472101   56576 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
-D1218 11:46:51.472104   56576 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
-D1218 11:46:51.472105   56576 config.go:754] Config.Rootless (--rootless): false
-D1218 11:46:51.472107   56576 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
-D1218 11:46:51.472109   56576 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
-D1218 11:46:51.472111   56576 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
-D1218 11:46:51.472112   56576 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
-D1218 11:46:51.472114   56576 config.go:754] Config.OCISeccomp (--oci-seccomp): true
-D1218 11:46:51.472115   56576 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
-D1218 11:46:51.472117   56576 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
-D1218 11:46:51.472119   56576 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
-D1218 11:46:51.472121   56576 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
-D1218 11:46:51.472122   56576 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
-D1218 11:46:51.472125   56576 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
-D1218 11:46:51.472127   56576 config.go:754] Config.FDLimit (--fdlimit): -1
-D1218 11:46:51.472128   56576 config.go:754] Config.DCache (--dcache): -1
-D1218 11:46:51.472134   56576 config.go:754] Config.IOUring (--iouring): false
-D1218 11:46:51.472136   56576 config.go:754] Config.Landlock (--landlock): disabled
-D1218 11:46:51.472138   56576 config.go:754] Config.DirectFS (--directfs): true
-D1218 11:46:51.472140   56576 config.go:754] Config.AppHugePages (--app-huge-pages): true
-D1218 11:46:51.472141   56576 config.go:754] Config.NVProxy (--nvproxy): false
-D1218 11:46:51.472143   56576 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
-D1218 11:46:51.472144   56576 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
-D1218 11:46:51.472146   56576 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
-D1218 11:46:51.472152   56576 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
-D1218 11:46:51.472153   56576 config.go:754] Config.TPUProxy (--tpuproxy): false
-D1218 11:46:51.472155   56576 config.go:754] Config.RDMAProxy (--rdmaproxy): false
-D1218 11:46:51.472157   56576 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
-D1218 11:46:51.472158   56576 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
-D1218 11:46:51.472160   56576 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
-D1218 11:46:51.472162   56576 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
-D1218 11:46:51.472165   56576 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
-D1218 11:46:51.472167   56576 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
-D1218 11:46:51.472169   56576 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
-D1218 11:46:51.472171   56576 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
-D1218 11:46:51.472172   56576 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
-D1218 11:46:51.472174   56576 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
-D1218 11:46:51.472176   56576 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
-D1218 11:46:51.472178   56576 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
-D1218 11:46:51.472179   56576 config.go:754] Config.OverrideProcs (--override-procs): (empty)
-D1218 11:46:51.472181   56576 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
-D1218 11:46:51.472183   56576 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
-D1218 11:46:51.472185   56576 config.go:754] Config.Nftables (--TESTONLY-nftables): false
-D1218 11:46:51.472187   56576 config.go:754] Config.AllowSUID (--allow-suid): false
-D1218 11:46:51.472189   56576 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
-D1218 11:46:51.472191   56576 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
-D1218 11:46:51.472192   56576 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
-D1218 11:46:51.472194   56576 config.go:754] Config.StateEngine (--state-engine): graph
-D1218 11:46:51.472196   56576 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
-D1218 11:46:51.472198   56576 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
-D1218 11:46:51.472199   56576 config.go:754] Config.SharedRootDir (--shared-root): (empty)
-D1218 11:46:51.472202   56576 cli.go:291] runsc process spawned at 11:46:51.468956, Go started execution at 11:46:51.471316. Startup overhead: 2.360229ms
-I1218 11:46:51.472212   56576 cli.go:294] **************** gVisor ****************
-D1218 11:46:51.472221   56576 container.go:229] Create container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06, rootDir: "/var/run/docker/runtime-runc/moby"
-D1218 11:46:51.472251   56576 container.go:2730] Configuring container with a new userns with identity user mappings into current userns
-D1218 11:46:51.472282   56576 container.go:2811] UID Mappings:
-D1218 11:46:51.472296   56576 container.go:2813] 	Container ID: 0, Host ID: 0, Range Length: 4294967295
-D1218 11:46:51.472310   56576 container.go:2811] GID Mappings:
-D1218 11:46:51.472313   56576 container.go:2813] 	Container ID: 0, Host ID: 0, Range Length: 4294967295
-D1218 11:46:51.472329   56576 container.go:402] Creating new sandbox for container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:46:51.473135   56576 cgroup.go:544] New cgroup for pid: self, *cgroup.cgroupSystemd: &{cgroupV2:{Mountpoint:/sys/fs/cgroup Path:/system.slice/docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope Controllers:[cpuset cpu io memory pids] Own:[]} Name:b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 Parent:system.slice ScopePrefix:docker initialResources:<nil> properties:[] dbusConn:0x3dbd2de5c380}
-D1218 11:46:51.473164   56576 systemd.go:169] Installing systemd cgroup resource controller under system.slice
-W1218 11:46:51.473174   56576 cgroup.go:1235] PERF: Cannot clone children directly into cgroup "/sys/fs/cgroup/system.slice/docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope": CLONE_INTO_CGROUP cannot be used with systemd cgroup "docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope". Joining it instead. This slows down gVisor startup and checkpoint/restore.
-D1218 11:46:51.473177   56576 systemd.go:235] Joining systemd cgroup docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope
-I1218 11:46:51.474624   56576 hostsettings.go:88] Host setting "cgroup2 mount option nsdelegate" is optimal
-I1218 11:46:51.475261   56576 namespace.go:203] Mapping host uid 0 to container uid 0 (size=4294967295)
-I1218 11:46:51.475274   56576 namespace.go:211] Mapping host gid 0 to container gid 0 (size=4294967295)
-I1218 11:46:51.475291   56576 container.go:2151] Starting gofer with command: [runsc-gofer --strace=true --profile=true --systemd-cgroup=true --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-D1218 11:46:51.475318   56576 donation.go:31] Donating FD 3: "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json"
-D1218 11:46:51.475325   56576 donation.go:31] Donating FD 4: "/var/lib/gvx-capture/runsc-logs/runsc.log.20261218-114651.468956.gofer.txt"
-D1218 11:46:51.475335   56576 donation.go:31] Donating FD 5: "config.json"
-D1218 11:46:51.475342   56576 donation.go:31] Donating FD 6: "|1"
-D1218 11:46:51.475344   56576 donation.go:31] Donating FD 7: "gofer IO FD"
-D1218 11:46:51.475345   56576 donation.go:31] Donating FD 8: "gofer IO FD"
-D1218 11:46:51.475347   56576 donation.go:31] Donating FD 9: "gofer IO FD"
-D1218 11:46:51.475348   56576 donation.go:31] Donating FD 10: "gofer IO FD"
-D1218 11:46:51.475350   56576 donation.go:31] Donating FD 11: "gofer IO FD"
-D1218 11:46:51.475351   56576 donation.go:31] Donating FD 12: "chroot sync gofer FD"
-D1218 11:46:51.475353   56576 container.go:2156] Starting gofer: /proc/self/exe [runsc-gofer --strace=true --profile=true --systemd-cgroup=true --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:46:51.475405   56576 namespace.go:113] Applying namespace network at path "/proc/self/fd/29"
-I1218 11:46:51.476180   56576 namespace.go:134] Restoring namespace network
-I1218 11:46:51.476205   56576 container.go:2160] Gofer started, PID: 56583
-D1218 11:46:51.476323   56576 container.go:1540] Created filestore file ".gvisor.filestore.b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06" for mount source "/var/lib/docker/rootfs/overlayfs/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
-I1218 11:46:51.476398   56576 sandbox.go:1325] Sidecar "gvisor_sentry" found: booting sandbox with /usr/local/bin/gvisor-bin/gvisor_sentry
-I1218 11:46:51.476412   56576 sandbox.go:1337] Sidecar "gvisor-sentry-prewarmer" found: prepending Sentry boot command with /usr/local/bin/gvisor-bin/gvisor-sentry-prewarmer
-D1218 11:46:51.476482   56576 sandbox.go:104] Attempting to create socket file "/var/run/docker/runtime-runc/moby/runsc-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.sock"
-D1218 11:46:51.476512   56576 sandbox.go:107] Using socket file "/var/run/docker/runtime-runc/moby/runsc-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.sock"
-I1218 11:46:51.476515   56576 sandbox.go:1403] Control socket path: "/var/run/docker/runtime-runc/moby/runsc-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.sock"
-I1218 11:46:51.476528   56576 sandbox.go:1455] Sandbox will be started in new cgroup, mount, IPC, PID and UTS namespaces
-I1218 11:46:51.476536   56576 sandbox.go:1480] Sandbox will be started in new network namespace
-I1218 11:46:51.476552   56576 sandbox.go:1500] Sandbox will be started in container's user namespace: {Type:user Path:}
-I1218 11:46:51.476572   56576 namespace.go:203] Mapping host uid 0 to container uid 0 (size=4294967295)
-I1218 11:46:51.476577   56576 namespace.go:211] Mapping host gid 0 to container gid 0 (size=4294967295)
-I1218 11:46:51.476599   56576 sandbox.go:1542] Sandbox will be started in minimal chroot
-D1218 11:46:51.476627   56576 sandbox.go:3285] Changing "/dev/stdin" ownership to 0/0
-D1218 11:46:51.476641   56576 sandbox.go:3285] Changing "/dev/stdout" ownership to 0/0
-D1218 11:46:51.476644   56576 sandbox.go:3285] Changing "/dev/stderr" ownership to 0/0
-D1218 11:46:51.476751   56576 donation.go:31] Donating FD 3: "/usr/local/bin/gvisor-bin/gvisor_sentry"
-D1218 11:46:51.476757   56576 donation.go:31] Donating FD 4: "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json"
-D1218 11:46:51.476760   56576 donation.go:31] Donating FD 5: "/var/lib/gvx-capture/runsc-logs/runsc.log.20261218-114651.468956.boot.txt"
-D1218 11:46:51.476763   56576 donation.go:31] Donating FD 6: "sandbox IO FD"
-D1218 11:46:51.476764   56576 donation.go:31] Donating FD 7: "sandbox IO FD"
-D1218 11:46:51.476766   56576 donation.go:31] Donating FD 8: "sandbox IO FD"
-D1218 11:46:51.476768   56576 donation.go:31] Donating FD 9: "sandbox IO FD"
-D1218 11:46:51.476770   56576 donation.go:31] Donating FD 10: "sandbox IO FD"
-D1218 11:46:51.476772   56576 donation.go:31] Donating FD 11: ".gvisor.filestore.b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
-D1218 11:46:51.476773   56576 donation.go:31] Donating FD 12: "|0"
-D1218 11:46:51.476775   56576 donation.go:31] Donating FD 13: "control_server_socket"
-D1218 11:46:51.476776   56576 donation.go:31] Donating FD 14: "config.json"
-D1218 11:46:51.476778   56576 donation.go:31] Donating FD 15: "/usr/local/bin/gvisor-bin/gvisor-proc-umounter"
-D1218 11:46:51.476780   56576 donation.go:31] Donating FD 16: "/dev/stdin"
-D1218 11:46:51.476781   56576 donation.go:31] Donating FD 17: "/dev/stdout"
-D1218 11:46:51.476783   56576 donation.go:31] Donating FD 18: "/dev/stderr"
-D1218 11:46:51.476784   56576 sandbox.go:1764] Starting sandbox: /usr/local/bin/gvisor-bin/gvisor-sentry-prewarmer [runsc-sandbox --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --strace=true --profile=true --systemd-cgroup=true --root=/var/run/docker/runtime-runc/moby --log-fd=4 --debug-log-fd=5 boot --bundle=/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --apply-caps=true --setup-root --cpu-num 12 --cpu-period 100000 --total-memory 16818667520 --io-fds=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --dev-io-fd=-1 --gofer-filestore-fds=11 --mounts-fd=12 --controller-fd=13 --spec-fd=14 --proc-umounter-fd=15 --stdio-fds=16 --stdio-fds=17 --stdio-fds=18 b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-D1218 11:46:51.476799   56576 sandbox.go:1765] SysProcAttr: &{Chroot: Credential:0x3dbd2de825d0 Ptrace:false Setsid:true Setpgid:false Setctty:false Noctty:false Ctty:0 Foreground:false Pgid:0 Pdeathsig:signal 0 Cloneflags:0 Unshareflags:0 UidMappings:[{ContainerID:0 HostID:0 Size:4294967295}] GidMappings:[{ContainerID:0 HostID:0 Size:4294967295}] GidMappingsEnableSetgroups:false AmbientCaps:[] UseCgroupFD:false CgroupFD:0 PidFD:<nil>}
-I1218 11:46:51.477454   56576 sandbox.go:1798] Sandbox started, PID: 56588
-D1218 11:46:51.477499   56576 cgroup_v2.go:223] Deleting cgroup "/sys/fs/cgroup/system.slice/docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope"
-D1218 11:46:51.477509   56576 container.go:1578] Save container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-I1218 11:46:51.477754   56576 cli.go:323] Exiting with status: 0
-I1218 11:46:51.476758       1 cli.go:282] **************** gVisor ****************
-I1218 11:46:51.476775       1 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 1, PPID 0, UID 0, GID 0
-D1218 11:46:51.476782       1 cli.go:284] Page size: 0x1000 (4096 bytes)
-I1218 11:46:51.476788       1 cli.go:285] Args: [runsc-gofer --strace=true --profile=true --systemd-cgroup=true --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:46:51.476797       1 config.go:727] Platform: systrap
-I1218 11:46:51.476801       1 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
-I1218 11:46:51.476803       1 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
-I1218 11:46:51.476806       1 config.go:730] Network: sandbox
-I1218 11:46:51.476809       1 config.go:731] UseCPUNums: false
-I1218 11:46:51.476811       1 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
-W1218 11:46:51.476813       1 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
-D1218 11:46:51.476816       1 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
-D1218 11:46:51.476819       1 config.go:754] Config.Traceback (--traceback): system
-D1218 11:46:51.476822       1 config.go:754] Config.Debug (--debug): true
-D1218 11:46:51.476824       1 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json
-D1218 11:46:51.476827       1 config.go:754] Config.LogFormat (--log-format): json
-D1218 11:46:51.476829       1 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
-D1218 11:46:51.476831       1 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
-D1218 11:46:51.476833       1 config.go:754] Config.DebugCommand (--debug-command): (empty)
-D1218 11:46:51.476835       1 config.go:754] Config.PanicLog (--panic-log): (empty)
-D1218 11:46:51.476836       1 config.go:754] Config.CoverageReport (--coverage-report): (empty)
-D1218 11:46:51.476838       1 config.go:754] Config.DebugLogFormat (--debug-log-format): text
-D1218 11:46:51.476840       1 config.go:754] Config.FileAccess (--file-access): exclusive
-D1218 11:46:51.476841       1 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
-D1218 11:46:51.476843       1 config.go:754] Config.Overlay (--overlay): false
-D1218 11:46:51.476845       1 config.go:754] Config.Overlay2 (--overlay2): root:self
-D1218 11:46:51.476846       1 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
-D1218 11:46:51.476853       1 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
-D1218 11:46:51.476855       1 config.go:754] Config.HostUDS (--host-uds): none
-D1218 11:46:51.476857       1 config.go:754] Config.HostFifo (--host-fifo): none
-D1218 11:46:51.476859       1 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
-D1218 11:46:51.476861       1 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
-D1218 11:46:51.476863       1 config.go:754] Config.HostSettings (--host-settings): check
-D1218 11:46:51.476865       1 config.go:754] Config.Network (--network): sandbox
-D1218 11:46:51.476866       1 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
-D1218 11:46:51.476868       1 config.go:754] Config.EnableRaw (--net-raw): false
-D1218 11:46:51.476870       1 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
-D1218 11:46:51.476873       1 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
-D1218 11:46:51.476876       1 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
-D1218 11:46:51.476878       1 config.go:754] Config.HostGSO (--gso): true
-D1218 11:46:51.476879       1 config.go:754] Config.GVisorGSO (--software-gso): true
-D1218 11:46:51.476881       1 config.go:754] Config.GVisorGRO (--gvisor-gro): false
-D1218 11:46:51.476882       1 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
-D1218 11:46:51.476884       1 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
-D1218 11:46:51.476886       1 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
-D1218 11:46:51.476887       1 config.go:754] Config.QDisc (--qdisc): fifo
-D1218 11:46:51.476889       1 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
-D1218 11:46:51.476891       1 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
-D1218 11:46:51.476892       1 config.go:754] Config.LogPackets (--log-packets): false
-D1218 11:46:51.476894       1 config.go:754] Config.PCAP (--pcap-log): (empty)
-D1218 11:46:51.476897       1 config.go:754] Config.Netgofer (--netgofer): off
-D1218 11:46:51.476901       1 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
-D1218 11:46:51.476902       1 config.go:754] Config.PasstBinary (--passt-binary): (empty)
-D1218 11:46:51.476904       1 config.go:754] Config.Platform (--platform): systrap
-D1218 11:46:51.476905       1 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
-D1218 11:46:51.476907       1 config.go:754] Config.MetricServer (--metric-server): (empty)
-D1218 11:46:51.476908       1 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
-D1218 11:46:51.476911       1 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
-D1218 11:46:51.476913       1 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
-D1218 11:46:51.476915       1 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
-D1218 11:46:51.476919       1 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
-D1218 11:46:51.476920       1 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
-D1218 11:46:51.476922       1 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
-D1218 11:46:51.476925       1 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
-D1218 11:46:51.476926       1 config.go:754] Config.Strace (--strace): true
-D1218 11:46:51.476928       1 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
-D1218 11:46:51.476929       1 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
-D1218 11:46:51.476931       1 config.go:754] Config.StraceEvent (--strace-event): false
-D1218 11:46:51.476933       1 config.go:756] Config.DisableSeccomp: false
-D1218 11:46:51.476936       1 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
-D1218 11:46:51.476938       1 config.go:754] Config.WatchdogAction (--watchdog-action): log
-D1218 11:46:51.476939       1 config.go:754] Config.PanicSignal (--panic-signal): -1
-D1218 11:46:51.476941       1 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
-D1218 11:46:51.476942       1 config.go:754] Config.ProfileEnable (--profile): true
-D1218 11:46:51.476944       1 config.go:754] Config.ProfileBlock (--profile-block): (empty)
-D1218 11:46:51.476945       1 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
-D1218 11:46:51.476947       1 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
-D1218 11:46:51.476949       1 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
-D1218 11:46:51.476951       1 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
-D1218 11:46:51.476952       1 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
-D1218 11:46:51.476955       1 config.go:754] Config.TraceFile (--trace): (empty)
-D1218 11:46:51.476958       1 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
-D1218 11:46:51.476959       1 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
-D1218 11:46:51.476961       1 config.go:754] Config.Rootless (--rootless): false
-D1218 11:46:51.476962       1 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
-D1218 11:46:51.476964       1 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
-D1218 11:46:51.476966       1 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
-D1218 11:46:51.476967       1 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
-D1218 11:46:51.476969       1 config.go:754] Config.OCISeccomp (--oci-seccomp): true
-D1218 11:46:51.476970       1 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
-D1218 11:46:51.476972       1 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
-D1218 11:46:51.476974       1 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
-D1218 11:46:51.476980       1 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
-D1218 11:46:51.476983       1 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
-D1218 11:46:51.476985       1 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
-D1218 11:46:51.476987       1 config.go:754] Config.FDLimit (--fdlimit): -1
-D1218 11:46:51.476989       1 config.go:754] Config.DCache (--dcache): -1
-D1218 11:46:51.476990       1 config.go:754] Config.IOUring (--iouring): false
-D1218 11:46:51.476992       1 config.go:754] Config.Landlock (--landlock): disabled
-D1218 11:46:51.476993       1 config.go:754] Config.DirectFS (--directfs): true
-D1218 11:46:51.476995       1 config.go:754] Config.AppHugePages (--app-huge-pages): true
-D1218 11:46:51.476996       1 config.go:754] Config.NVProxy (--nvproxy): false
-D1218 11:46:51.476998       1 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
-D1218 11:46:51.476999       1 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
-D1218 11:46:51.477001       1 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
-D1218 11:46:51.477002       1 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
-D1218 11:46:51.477004       1 config.go:754] Config.TPUProxy (--tpuproxy): false
-D1218 11:46:51.477005       1 config.go:754] Config.RDMAProxy (--rdmaproxy): false
-D1218 11:46:51.477007       1 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
-D1218 11:46:51.477009       1 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
-D1218 11:46:51.477010       1 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
-D1218 11:46:51.477012       1 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
-D1218 11:46:51.477014       1 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
-D1218 11:46:51.477017       1 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
-D1218 11:46:51.477019       1 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
-D1218 11:46:51.477021       1 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
-D1218 11:46:51.477023       1 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
-D1218 11:46:51.477025       1 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
-D1218 11:46:51.477027       1 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
-D1218 11:46:51.477029       1 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
-D1218 11:46:51.477030       1 config.go:754] Config.OverrideProcs (--override-procs): (empty)
-D1218 11:46:51.477032       1 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
-D1218 11:46:51.477035       1 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
-D1218 11:46:51.477037       1 config.go:754] Config.Nftables (--TESTONLY-nftables): false
-D1218 11:46:51.477038       1 config.go:754] Config.AllowSUID (--allow-suid): false
-D1218 11:46:51.477040       1 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
-D1218 11:46:51.477042       1 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
-D1218 11:46:51.477043       1 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
-D1218 11:46:51.477045       1 config.go:754] Config.StateEngine (--state-engine): graph
-D1218 11:46:51.477047       1 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
-D1218 11:46:51.477048       1 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
-D1218 11:46:51.477051       1 config.go:754] Config.SharedRootDir (--shared-root): (empty)
-D1218 11:46:51.477053       1 cli.go:291] runsc process spawned at 11:46:51.474956, Go started execution at 11:46:51.476613. Startup overhead: 1.657056ms
-I1218 11:46:51.477059       1 cli.go:294] **************** gVisor ****************
-I1218 11:46:51.477410       1 gofer_mount.go:455] Mounting src: "/root/gvx-src/workloads", dst: "/proc/fs/root/work", flags: 0x5000, idMapped: false
-I1218 11:46:51.477472       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/resolv.conf", dst: "/proc/fs/root/etc/resolv.conf", flags: 0x5000, idMapped: false
-I1218 11:46:51.477500       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/hostname", dst: "/proc/fs/root/etc/hostname", flags: 0x5000, idMapped: false
-I1218 11:46:51.477516       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/hosts", dst: "/proc/fs/root/etc/hosts", flags: 0x5000, idMapped: false
-I1218 11:46:51.477532       1 gofer_mount.go:287] Remounting root as readonly: "/proc/fs/root"
-D1218 11:46:51.477678       1 fs.go:152] Mount "/root/work" is on filesystem type 0x9123683e
-D1218 11:46:51.477686       1 fs.go:152] Mount "/root/etc/resolv.conf" is on filesystem type 0x9123683e
-D1218 11:46:51.477690       1 fs.go:152] Mount "/root/etc/hostname" is on filesystem type 0x9123683e
-D1218 11:46:51.477694       1 fs.go:152] Mount "/root/etc/hosts" is on filesystem type 0x9123683e
-D1218 11:46:51.477753       1 specutils.go:146] Spec:
+I1218 12:14:58.801762   59118 cli.go:282] **************** gVisor ****************
+I1218 12:14:58.801795   59118 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 59118, PPID 59117, UID 0, GID 0
+D1218 12:14:58.801803   59118 cli.go:284] Page size: 0x1000 (4096 bytes)
+I1218 12:14:58.801809   59118 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format json --systemd-cgroup create --bundle /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 --pid-file /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/init.pid 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:14:58.801820   59118 config.go:727] Platform: systrap
+I1218 12:14:58.801833   59118 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
+I1218 12:14:58.801835   59118 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
+I1218 12:14:58.801839   59118 config.go:730] Network: sandbox
+I1218 12:14:58.801842   59118 config.go:731] UseCPUNums: false
+I1218 12:14:58.801844   59118 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
+W1218 12:14:58.801848   59118 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+D1218 12:14:58.801852   59118 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
+D1218 12:14:58.801855   59118 config.go:754] Config.Traceback (--traceback): system
+D1218 12:14:58.801857   59118 config.go:754] Config.Debug (--debug): true
+D1218 12:14:58.801860   59118 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json
+D1218 12:14:58.801866   59118 config.go:754] Config.LogFormat (--log-format): json
+D1218 12:14:58.801868   59118 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
+D1218 12:14:58.801870   59118 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
+D1218 12:14:58.801872   59118 config.go:754] Config.DebugCommand (--debug-command): (empty)
+D1218 12:14:58.801874   59118 config.go:754] Config.PanicLog (--panic-log): (empty)
+D1218 12:14:58.801875   59118 config.go:754] Config.CoverageReport (--coverage-report): (empty)
+D1218 12:14:58.801877   59118 config.go:754] Config.DebugLogFormat (--debug-log-format): text
+D1218 12:14:58.801879   59118 config.go:754] Config.FileAccess (--file-access): exclusive
+D1218 12:14:58.801881   59118 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
+D1218 12:14:58.801882   59118 config.go:754] Config.Overlay (--overlay): false
+D1218 12:14:58.801884   59118 config.go:754] Config.Overlay2 (--overlay2): root:self
+D1218 12:14:58.801887   59118 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
+D1218 12:14:58.801890   59118 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
+D1218 12:14:58.801892   59118 config.go:754] Config.HostUDS (--host-uds): none
+D1218 12:14:58.801894   59118 config.go:754] Config.HostFifo (--host-fifo): none
+D1218 12:14:58.801896   59118 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
+D1218 12:14:58.801899   59118 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
+D1218 12:14:58.801900   59118 config.go:754] Config.HostSettings (--host-settings): check
+D1218 12:14:58.801906   59118 config.go:754] Config.Network (--network): sandbox
+D1218 12:14:58.801908   59118 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
+D1218 12:14:58.801910   59118 config.go:754] Config.EnableRaw (--net-raw): false
+D1218 12:14:58.801912   59118 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
+D1218 12:14:58.801916   59118 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
+D1218 12:14:58.801919   59118 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
+D1218 12:14:58.801921   59118 config.go:754] Config.HostGSO (--gso): true
+D1218 12:14:58.801923   59118 config.go:754] Config.GVisorGSO (--software-gso): true
+D1218 12:14:58.801925   59118 config.go:754] Config.GVisorGRO (--gvisor-gro): false
+D1218 12:14:58.801926   59118 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
+D1218 12:14:58.801928   59118 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
+D1218 12:14:58.801930   59118 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
+D1218 12:14:58.801932   59118 config.go:754] Config.QDisc (--qdisc): fifo
+D1218 12:14:58.801934   59118 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
+D1218 12:14:58.801936   59118 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
+D1218 12:14:58.801937   59118 config.go:754] Config.LogPackets (--log-packets): false
+D1218 12:14:58.801939   59118 config.go:754] Config.PCAP (--pcap-log): (empty)
+D1218 12:14:58.801940   59118 config.go:754] Config.Netgofer (--netgofer): off
+D1218 12:14:58.801942   59118 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
+D1218 12:14:58.801944   59118 config.go:754] Config.PasstBinary (--passt-binary): (empty)
+D1218 12:14:58.801946   59118 config.go:754] Config.Platform (--platform): systrap
+D1218 12:14:58.801947   59118 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
+D1218 12:14:58.801949   59118 config.go:754] Config.MetricServer (--metric-server): (empty)
+D1218 12:14:58.801950   59118 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
+D1218 12:14:58.801959   59118 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
+D1218 12:14:58.801961   59118 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
+D1218 12:14:58.801967   59118 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
+D1218 12:14:58.801969   59118 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
+D1218 12:14:58.801971   59118 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
+D1218 12:14:58.801973   59118 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
+D1218 12:14:58.801974   59118 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
+D1218 12:14:58.801976   59118 config.go:754] Config.Strace (--strace): true
+D1218 12:14:58.801978   59118 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
+D1218 12:14:58.801979   59118 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
+D1218 12:14:58.801981   59118 config.go:754] Config.StraceEvent (--strace-event): false
+D1218 12:14:58.801983   59118 config.go:756] Config.DisableSeccomp: false
+D1218 12:14:58.801986   59118 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
+D1218 12:14:58.801988   59118 config.go:754] Config.WatchdogAction (--watchdog-action): log
+D1218 12:14:58.801991   59118 config.go:754] Config.PanicSignal (--panic-signal): -1
+D1218 12:14:58.801993   59118 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
+D1218 12:14:58.802005   59118 config.go:754] Config.ProfileEnable (--profile): true
+D1218 12:14:58.802007   59118 config.go:754] Config.ProfileBlock (--profile-block): (empty)
+D1218 12:14:58.802008   59118 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
+D1218 12:14:58.802010   59118 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
+D1218 12:14:58.802014   59118 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
+D1218 12:14:58.802016   59118 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
+D1218 12:14:58.802017   59118 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
+D1218 12:14:58.802019   59118 config.go:754] Config.TraceFile (--trace): (empty)
+D1218 12:14:58.802022   59118 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
+D1218 12:14:58.802024   59118 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
+D1218 12:14:58.802026   59118 config.go:754] Config.Rootless (--rootless): false
+D1218 12:14:58.802027   59118 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
+D1218 12:14:58.802029   59118 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
+D1218 12:14:58.802031   59118 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
+D1218 12:14:58.802033   59118 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
+D1218 12:14:58.802034   59118 config.go:754] Config.OCISeccomp (--oci-seccomp): true
+D1218 12:14:58.802036   59118 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
+D1218 12:14:58.802037   59118 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
+D1218 12:14:58.802039   59118 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
+D1218 12:14:58.802045   59118 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
+D1218 12:14:58.802047   59118 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
+D1218 12:14:58.802050   59118 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
+D1218 12:14:58.802051   59118 config.go:754] Config.FDLimit (--fdlimit): -1
+D1218 12:14:58.802053   59118 config.go:754] Config.DCache (--dcache): -1
+D1218 12:14:58.802055   59118 config.go:754] Config.IOUring (--iouring): false
+D1218 12:14:58.802056   59118 config.go:754] Config.Landlock (--landlock): disabled
+D1218 12:14:58.802062   59118 config.go:754] Config.DirectFS (--directfs): true
+D1218 12:14:58.802064   59118 config.go:754] Config.AppHugePages (--app-huge-pages): true
+D1218 12:14:58.802066   59118 config.go:754] Config.NVProxy (--nvproxy): false
+D1218 12:14:58.802067   59118 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
+D1218 12:14:58.802069   59118 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
+D1218 12:14:58.802070   59118 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 12:14:58.802073   59118 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 12:14:58.802074   59118 config.go:754] Config.TPUProxy (--tpuproxy): false
+D1218 12:14:58.802076   59118 config.go:754] Config.RDMAProxy (--rdmaproxy): false
+D1218 12:14:58.802078   59118 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
+D1218 12:14:58.802079   59118 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
+D1218 12:14:58.802081   59118 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
+D1218 12:14:58.802083   59118 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
+D1218 12:14:58.802085   59118 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
+D1218 12:14:58.802087   59118 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
+D1218 12:14:58.802090   59118 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
+D1218 12:14:58.802091   59118 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
+D1218 12:14:58.802093   59118 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
+D1218 12:14:58.802095   59118 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
+D1218 12:14:58.802096   59118 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
+D1218 12:14:58.802098   59118 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
+D1218 12:14:58.802100   59118 config.go:754] Config.OverrideProcs (--override-procs): (empty)
+D1218 12:14:58.802102   59118 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
+D1218 12:14:58.802103   59118 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
+D1218 12:14:58.802106   59118 config.go:754] Config.Nftables (--TESTONLY-nftables): false
+D1218 12:14:58.802108   59118 config.go:754] Config.AllowSUID (--allow-suid): false
+D1218 12:14:58.802113   59118 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
+D1218 12:14:58.802115   59118 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
+D1218 12:14:58.802116   59118 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
+D1218 12:14:58.802118   59118 config.go:754] Config.StateEngine (--state-engine): graph
+D1218 12:14:58.802120   59118 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
+D1218 12:14:58.802122   59118 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
+D1218 12:14:58.802124   59118 config.go:754] Config.SharedRootDir (--shared-root): (empty)
+D1218 12:14:58.802127   59118 cli.go:291] runsc process spawned at 12:14:58.800392, Go started execution at 12:14:58.801096. Startup overhead: 704.128µs
+I1218 12:14:58.802132   59118 cli.go:294] **************** gVisor ****************
+D1218 12:14:58.802150   59118 container.go:229] Create container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71, rootDir: "/var/run/docker/runtime-runc/moby"
+D1218 12:14:58.802196   59118 container.go:2730] Configuring container with a new userns with identity user mappings into current userns
+D1218 12:14:58.802282   59118 container.go:2811] UID Mappings:
+D1218 12:14:58.802300   59118 container.go:2813] 	Container ID: 0, Host ID: 0, Range Length: 4294967295
+D1218 12:14:58.802322   59118 container.go:2811] GID Mappings:
+D1218 12:14:58.802325   59118 container.go:2813] 	Container ID: 0, Host ID: 0, Range Length: 4294967295
+D1218 12:14:58.802382   59118 container.go:402] Creating new sandbox for container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:14:58.803380   59118 cgroup.go:544] New cgroup for pid: self, *cgroup.cgroupSystemd: &{cgroupV2:{Mountpoint:/sys/fs/cgroup Path:/system.slice/docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope Controllers:[cpuset cpu io memory pids] Own:[]} Name:873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 Parent:system.slice ScopePrefix:docker initialResources:<nil> properties:[] dbusConn:0x4791238a800}
+D1218 12:14:58.803405   59118 systemd.go:169] Installing systemd cgroup resource controller under system.slice
+W1218 12:14:58.803422   59118 cgroup.go:1235] PERF: Cannot clone children directly into cgroup "/sys/fs/cgroup/system.slice/docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope": CLONE_INTO_CGROUP cannot be used with systemd cgroup "docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope". Joining it instead. This slows down gVisor startup and checkpoint/restore.
+D1218 12:14:58.803428   59118 systemd.go:235] Joining systemd cgroup docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope
+I1218 12:14:58.806597   59118 hostsettings.go:88] Host setting "cgroup2 mount option nsdelegate" is optimal
+I1218 12:14:58.807497   59118 namespace.go:203] Mapping host uid 0 to container uid 0 (size=4294967295)
+I1218 12:14:58.807506   59118 namespace.go:211] Mapping host gid 0 to container gid 0 (size=4294967295)
+I1218 12:14:58.807520   59118 container.go:2151] Starting gofer with command: [runsc-gofer --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --strace=true --profile=true --systemd-cgroup=true --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+D1218 12:14:58.807535   59118 donation.go:31] Donating FD 3: "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json"
+D1218 12:14:58.807541   59118 donation.go:31] Donating FD 4: "/var/lib/gvx-capture/runsc-logs/runsc.log.20261218-121458.800392.gofer.txt"
+D1218 12:14:58.807543   59118 donation.go:31] Donating FD 5: "config.json"
+D1218 12:14:58.807545   59118 donation.go:31] Donating FD 6: "|1"
+D1218 12:14:58.807547   59118 donation.go:31] Donating FD 7: "gofer IO FD"
+D1218 12:14:58.807548   59118 donation.go:31] Donating FD 8: "gofer IO FD"
+D1218 12:14:58.807550   59118 donation.go:31] Donating FD 9: "gofer IO FD"
+D1218 12:14:58.807551   59118 donation.go:31] Donating FD 10: "gofer IO FD"
+D1218 12:14:58.807553   59118 donation.go:31] Donating FD 11: "gofer IO FD"
+D1218 12:14:58.807554   59118 donation.go:31] Donating FD 12: "chroot sync gofer FD"
+D1218 12:14:58.807561   59118 container.go:2156] Starting gofer: /proc/self/exe [runsc-gofer --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --strace=true --profile=true --systemd-cgroup=true --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:14:58.807625   59118 namespace.go:113] Applying namespace network at path "/proc/self/fd/28"
+I1218 12:14:58.808880   59118 namespace.go:134] Restoring namespace network
+I1218 12:14:58.808907   59118 container.go:2160] Gofer started, PID: 59126
+D1218 12:14:58.809071   59118 container.go:1540] Created filestore file ".gvisor.filestore.873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71" for mount source "/var/lib/docker/rootfs/overlayfs/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
+I1218 12:14:58.809207   59118 sandbox.go:1325] Sidecar "gvisor_sentry" found: booting sandbox with /usr/local/bin/gvisor-bin/gvisor_sentry
+I1218 12:14:58.809239   59118 sandbox.go:1337] Sidecar "gvisor-sentry-prewarmer" found: prepending Sentry boot command with /usr/local/bin/gvisor-bin/gvisor-sentry-prewarmer
+D1218 12:14:58.809316   59118 sandbox.go:104] Attempting to create socket file "/var/run/docker/runtime-runc/moby/runsc-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.sock"
+D1218 12:14:58.809372   59118 sandbox.go:107] Using socket file "/var/run/docker/runtime-runc/moby/runsc-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.sock"
+I1218 12:14:58.809394   59118 sandbox.go:1403] Control socket path: "/var/run/docker/runtime-runc/moby/runsc-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.sock"
+I1218 12:14:58.809404   59118 sandbox.go:1455] Sandbox will be started in new cgroup, mount, IPC, PID and UTS namespaces
+I1218 12:14:58.809411   59118 sandbox.go:1480] Sandbox will be started in new network namespace
+I1218 12:14:58.809419   59118 sandbox.go:1500] Sandbox will be started in container's user namespace: {Type:user Path:}
+I1218 12:14:58.809435   59118 namespace.go:203] Mapping host uid 0 to container uid 0 (size=4294967295)
+I1218 12:14:58.809439   59118 namespace.go:211] Mapping host gid 0 to container gid 0 (size=4294967295)
+I1218 12:14:58.809462   59118 sandbox.go:1542] Sandbox will be started in minimal chroot
+D1218 12:14:58.809487   59118 sandbox.go:3285] Changing "/dev/stdin" ownership to 0/0
+D1218 12:14:58.809494   59118 sandbox.go:3285] Changing "/dev/stdout" ownership to 0/0
+D1218 12:14:58.809497   59118 sandbox.go:3285] Changing "/dev/stderr" ownership to 0/0
+D1218 12:14:58.809612   59118 donation.go:31] Donating FD 3: "/usr/local/bin/gvisor-bin/gvisor_sentry"
+D1218 12:14:58.809618   59118 donation.go:31] Donating FD 4: "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json"
+D1218 12:14:58.809621   59118 donation.go:31] Donating FD 5: "/var/lib/gvx-capture/runsc-logs/runsc.log.20261218-121458.800392.boot.txt"
+D1218 12:14:58.809623   59118 donation.go:31] Donating FD 6: "sandbox IO FD"
+D1218 12:14:58.809624   59118 donation.go:31] Donating FD 7: "sandbox IO FD"
+D1218 12:14:58.809626   59118 donation.go:31] Donating FD 8: "sandbox IO FD"
+D1218 12:14:58.809627   59118 donation.go:31] Donating FD 9: "sandbox IO FD"
+D1218 12:14:58.809629   59118 donation.go:31] Donating FD 10: "sandbox IO FD"
+D1218 12:14:58.809630   59118 donation.go:31] Donating FD 11: ".gvisor.filestore.873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
+D1218 12:14:58.809632   59118 donation.go:31] Donating FD 12: "|0"
+D1218 12:14:58.809636   59118 donation.go:31] Donating FD 13: "control_server_socket"
+D1218 12:14:58.809638   59118 donation.go:31] Donating FD 14: "config.json"
+D1218 12:14:58.809640   59118 donation.go:31] Donating FD 15: "/usr/local/bin/gvisor-bin/gvisor-proc-umounter"
+D1218 12:14:58.809644   59118 donation.go:31] Donating FD 16: "/dev/stdin"
+D1218 12:14:58.809645   59118 donation.go:31] Donating FD 17: "/dev/stdout"
+D1218 12:14:58.809647   59118 donation.go:31] Donating FD 18: "/dev/stderr"
+D1218 12:14:58.809648   59118 sandbox.go:1764] Starting sandbox: /usr/local/bin/gvisor-bin/gvisor-sentry-prewarmer [runsc-sandbox --systemd-cgroup=true --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --strace=true --profile=true --log-fd=4 --debug-log-fd=5 boot --bundle=/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --apply-caps=true --setup-root --cpu-num 12 --cpu-period 100000 --total-memory 16818667520 --io-fds=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --dev-io-fd=-1 --gofer-filestore-fds=11 --mounts-fd=12 --controller-fd=13 --spec-fd=14 --proc-umounter-fd=15 --stdio-fds=16 --stdio-fds=17 --stdio-fds=18 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+D1218 12:14:58.809663   59118 sandbox.go:1765] SysProcAttr: &{Chroot: Credential:0x47912322cf0 Ptrace:false Setsid:true Setpgid:false Setctty:false Noctty:false Ctty:0 Foreground:false Pgid:0 Pdeathsig:signal 0 Cloneflags:0 Unshareflags:0 UidMappings:[{ContainerID:0 HostID:0 Size:4294967295}] GidMappings:[{ContainerID:0 HostID:0 Size:4294967295}] GidMappingsEnableSetgroups:false AmbientCaps:[] UseCgroupFD:false CgroupFD:0 PidFD:<nil>}
+I1218 12:14:58.811051   59118 sandbox.go:1798] Sandbox started, PID: 59131
+D1218 12:14:58.811092   59118 cgroup_v2.go:223] Deleting cgroup "/sys/fs/cgroup/system.slice/docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope"
+D1218 12:14:58.811128   59118 container.go:1578] Save container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+I1218 12:14:58.811564   59118 cli.go:323] Exiting with status: 0
+I1218 12:14:58.809821       1 cli.go:282] **************** gVisor ****************
+I1218 12:14:58.809850       1 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 1, PPID 0, UID 0, GID 0
+D1218 12:14:58.809861       1 cli.go:284] Page size: 0x1000 (4096 bytes)
+I1218 12:14:58.809869       1 cli.go:285] Args: [runsc-gofer --root=/var/run/docker/runtime-runc/moby --debug=true --log=/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format=json --debug-log=/var/lib/gvx-capture/runsc-logs/ --strace=true --profile=true --systemd-cgroup=true --log-fd=3 --debug-log-fd=4 gofer --bundle /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 --gofer-mount-confs=lisafs:self,lisafs:none,lisafs:none,lisafs:none,lisafs:none --spec-fd=5 --mounts-fd=6 --io-fds=7 --io-fds=8 --io-fds=9 --io-fds=10 --io-fds=11 --sync-chroot-fd=12 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:14:58.809885       1 config.go:727] Platform: systrap
+I1218 12:14:58.809891       1 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
+I1218 12:14:58.809893       1 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
+I1218 12:14:58.809899       1 config.go:730] Network: sandbox
+I1218 12:14:58.809902       1 config.go:731] UseCPUNums: false
+I1218 12:14:58.809904       1 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
+W1218 12:14:58.809907       1 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+D1218 12:14:58.809910       1 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
+D1218 12:14:58.809913       1 config.go:754] Config.Traceback (--traceback): system
+D1218 12:14:58.809916       1 config.go:754] Config.Debug (--debug): true
+D1218 12:14:58.809918       1 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json
+D1218 12:14:58.809920       1 config.go:754] Config.LogFormat (--log-format): json
+D1218 12:14:58.809922       1 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
+D1218 12:14:58.809924       1 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
+D1218 12:14:58.809926       1 config.go:754] Config.DebugCommand (--debug-command): (empty)
+D1218 12:14:58.809927       1 config.go:754] Config.PanicLog (--panic-log): (empty)
+D1218 12:14:58.809929       1 config.go:754] Config.CoverageReport (--coverage-report): (empty)
+D1218 12:14:58.809931       1 config.go:754] Config.DebugLogFormat (--debug-log-format): text
+D1218 12:14:58.809932       1 config.go:754] Config.FileAccess (--file-access): exclusive
+D1218 12:14:58.809934       1 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
+D1218 12:14:58.809936       1 config.go:754] Config.Overlay (--overlay): false
+D1218 12:14:58.809938       1 config.go:754] Config.Overlay2 (--overlay2): root:self
+D1218 12:14:58.809949       1 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
+D1218 12:14:58.809954       1 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
+D1218 12:14:58.809956       1 config.go:754] Config.HostUDS (--host-uds): none
+D1218 12:14:58.809958       1 config.go:754] Config.HostFifo (--host-fifo): none
+D1218 12:14:58.809960       1 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
+D1218 12:14:58.809962       1 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
+D1218 12:14:58.809964       1 config.go:754] Config.HostSettings (--host-settings): check
+D1218 12:14:58.809966       1 config.go:754] Config.Network (--network): sandbox
+D1218 12:14:58.809968       1 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
+D1218 12:14:58.809970       1 config.go:754] Config.EnableRaw (--net-raw): false
+D1218 12:14:58.809972       1 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
+D1218 12:14:58.809976       1 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
+D1218 12:14:58.809980       1 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
+D1218 12:14:58.810007       1 config.go:754] Config.HostGSO (--gso): true
+D1218 12:14:58.810014       1 config.go:754] Config.GVisorGSO (--software-gso): true
+D1218 12:14:58.810017       1 config.go:754] Config.GVisorGRO (--gvisor-gro): false
+D1218 12:14:58.810019       1 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
+D1218 12:14:58.810023       1 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
+D1218 12:14:58.810024       1 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
+D1218 12:14:58.810026       1 config.go:754] Config.QDisc (--qdisc): fifo
+D1218 12:14:58.810028       1 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
+D1218 12:14:58.810030       1 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
+D1218 12:14:58.810032       1 config.go:754] Config.LogPackets (--log-packets): false
+D1218 12:14:58.810033       1 config.go:754] Config.PCAP (--pcap-log): (empty)
+D1218 12:14:58.810035       1 config.go:754] Config.Netgofer (--netgofer): off
+D1218 12:14:58.810038       1 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
+D1218 12:14:58.810039       1 config.go:754] Config.PasstBinary (--passt-binary): (empty)
+D1218 12:14:58.810041       1 config.go:754] Config.Platform (--platform): systrap
+D1218 12:14:58.810042       1 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
+D1218 12:14:58.810044       1 config.go:754] Config.MetricServer (--metric-server): (empty)
+D1218 12:14:58.810046       1 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
+D1218 12:14:58.810048       1 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
+D1218 12:14:58.810051       1 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
+D1218 12:14:58.810055       1 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
+D1218 12:14:58.810056       1 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
+D1218 12:14:58.810058       1 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
+D1218 12:14:58.810064       1 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
+D1218 12:14:58.810094       1 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
+D1218 12:14:58.810097       1 config.go:754] Config.Strace (--strace): true
+D1218 12:14:58.810100       1 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
+D1218 12:14:58.810102       1 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
+D1218 12:14:58.810103       1 config.go:754] Config.StraceEvent (--strace-event): false
+D1218 12:14:58.810105       1 config.go:756] Config.DisableSeccomp: false
+D1218 12:14:58.810111       1 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
+D1218 12:14:58.810114       1 config.go:754] Config.WatchdogAction (--watchdog-action): log
+D1218 12:14:58.810116       1 config.go:754] Config.PanicSignal (--panic-signal): -1
+D1218 12:14:58.810118       1 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
+D1218 12:14:58.810120       1 config.go:754] Config.ProfileEnable (--profile): true
+D1218 12:14:58.810121       1 config.go:754] Config.ProfileBlock (--profile-block): (empty)
+D1218 12:14:58.810123       1 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
+D1218 12:14:58.810125       1 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
+D1218 12:14:58.810129       1 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
+D1218 12:14:58.810132       1 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
+D1218 12:14:58.810134       1 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
+D1218 12:14:58.810139       1 config.go:754] Config.TraceFile (--trace): (empty)
+D1218 12:14:58.810147       1 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
+D1218 12:14:58.810149       1 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
+D1218 12:14:58.810151       1 config.go:754] Config.Rootless (--rootless): false
+D1218 12:14:58.810152       1 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
+D1218 12:14:58.810154       1 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
+D1218 12:14:58.810157       1 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
+D1218 12:14:58.810158       1 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
+D1218 12:14:58.810160       1 config.go:754] Config.OCISeccomp (--oci-seccomp): true
+D1218 12:14:58.810161       1 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
+D1218 12:14:58.810163       1 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
+D1218 12:14:58.810169       1 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
+D1218 12:14:58.810173       1 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
+D1218 12:14:58.810175       1 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
+D1218 12:14:58.810178       1 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
+D1218 12:14:58.810180       1 config.go:754] Config.FDLimit (--fdlimit): -1
+D1218 12:14:58.810182       1 config.go:754] Config.DCache (--dcache): -1
+D1218 12:14:58.810183       1 config.go:754] Config.IOUring (--iouring): false
+D1218 12:14:58.810185       1 config.go:754] Config.Landlock (--landlock): disabled
+D1218 12:14:58.810187       1 config.go:754] Config.DirectFS (--directfs): true
+D1218 12:14:58.810189       1 config.go:754] Config.AppHugePages (--app-huge-pages): true
+D1218 12:14:58.810190       1 config.go:754] Config.NVProxy (--nvproxy): false
+D1218 12:14:58.810192       1 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
+D1218 12:14:58.810194       1 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
+D1218 12:14:58.810195       1 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 12:14:58.810197       1 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 12:14:58.810199       1 config.go:754] Config.TPUProxy (--tpuproxy): false
+D1218 12:14:58.810200       1 config.go:754] Config.RDMAProxy (--rdmaproxy): false
+D1218 12:14:58.810202       1 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
+D1218 12:14:58.810204       1 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
+D1218 12:14:58.810205       1 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
+D1218 12:14:58.810207       1 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
+D1218 12:14:58.810210       1 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
+D1218 12:14:58.810212       1 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
+D1218 12:14:58.810214       1 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
+D1218 12:14:58.810217       1 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
+D1218 12:14:58.810219       1 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
+D1218 12:14:58.810221       1 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
+D1218 12:14:58.810223       1 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
+D1218 12:14:58.810227       1 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
+D1218 12:14:58.810230       1 config.go:754] Config.OverrideProcs (--override-procs): (empty)
+D1218 12:14:58.810232       1 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
+D1218 12:14:58.810235       1 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
+D1218 12:14:58.810238       1 config.go:754] Config.Nftables (--TESTONLY-nftables): false
+D1218 12:14:58.810240       1 config.go:754] Config.AllowSUID (--allow-suid): false
+D1218 12:14:58.810276       1 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
+D1218 12:14:58.810278       1 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
+D1218 12:14:58.810280       1 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
+D1218 12:14:58.810282       1 config.go:754] Config.StateEngine (--state-engine): graph
+D1218 12:14:58.810285       1 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
+D1218 12:14:58.810286       1 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
+D1218 12:14:58.810288       1 config.go:754] Config.SharedRootDir (--shared-root): (empty)
+D1218 12:14:58.810292       1 cli.go:291] runsc process spawned at 12:14:58.808392, Go started execution at 12:14:58.809621. Startup overhead: 1.228631ms
+I1218 12:14:58.810298       1 cli.go:294] **************** gVisor ****************
+I1218 12:14:58.810830       1 gofer_mount.go:455] Mounting src: "/root/gvx-src/workloads", dst: "/proc/fs/root/work", flags: 0x5000, idMapped: false
+I1218 12:14:58.811041       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/resolv.conf", dst: "/proc/fs/root/etc/resolv.conf", flags: 0x5000, idMapped: false
+I1218 12:14:58.811098       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/hostname", dst: "/proc/fs/root/etc/hostname", flags: 0x5000, idMapped: false
+I1218 12:14:58.811153       1 gofer_mount.go:455] Mounting src: "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/hosts", dst: "/proc/fs/root/etc/hosts", flags: 0x5000, idMapped: false
+I1218 12:14:58.811182       1 gofer_mount.go:287] Remounting root as readonly: "/proc/fs/root"
+D1218 12:14:58.812331       1 fs.go:152] Mount "/root/work" is on filesystem type 0x65735546
+D1218 12:14:58.812350       1 fs.go:152] Mount "/root/etc/resolv.conf" is on filesystem type 0x9123683e
+D1218 12:14:58.812356       1 fs.go:152] Mount "/root/etc/hostname" is on filesystem type 0x9123683e
+D1218 12:14:58.812362       1 fs.go:152] Mount "/root/etc/hosts" is on filesystem type 0x9123683e
+D1218 12:14:58.812509       1 specutils.go:146] Spec:
 {
   "ociVersion": "1.2.1",
   "process": {
@@ -410,14 +410,14 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     "oomScoreAdj": 0
   },
   "root": {
-    "path": "/var/lib/docker/rootfs/overlayfs/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
+    "path": "/var/lib/docker/rootfs/overlayfs/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
   },
-  "hostname": "b4c11a7b491b",
+  "hostname": "873f94e72db3",
   "mounts": [
     {
       "destination": "/proc",
       "type": "proc",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/proc",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/proc",
       "options": [
         "nosuid",
         "noexec",
@@ -427,7 +427,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/dev",
       "type": "tmpfs",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/tmpfs",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/tmpfs",
       "options": [
         "nosuid",
         "strictatime",
@@ -438,7 +438,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/dev/pts",
       "type": "devpts",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/devpts",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/devpts",
       "options": [
         "nosuid",
         "noexec",
@@ -451,7 +451,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/sys",
       "type": "sysfs",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/sysfs",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/sysfs",
       "options": [
         "nosuid",
         "noexec",
@@ -462,7 +462,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/sys/fs/cgroup",
       "type": "cgroup",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/cgroup",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/cgroup",
       "options": [
         "ro",
         "nosuid",
@@ -473,7 +473,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/dev/mqueue",
       "type": "mqueue",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/mqueue",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/mqueue",
       "options": [
         "nosuid",
         "noexec",
@@ -483,7 +483,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/dev/shm",
       "type": "tmpfs",
-      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/shm",
+      "source": "/run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/shm",
       "options": [
         "nosuid",
         "noexec",
@@ -499,13 +499,14 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
       "options": [
         "rbind",
         "rro",
-        "rprivate"
+        "rprivate",
+        "disable_file_handle_sharing"
       ]
     },
     {
       "destination": "/etc/resolv.conf",
       "type": "bind",
-      "source": "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/resolv.conf",
+      "source": "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/resolv.conf",
       "options": [
         "rbind",
         "rprivate"
@@ -514,7 +515,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/etc/hostname",
       "type": "bind",
-      "source": "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/hostname",
+      "source": "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/hostname",
       "options": [
         "rbind",
         "rprivate"
@@ -523,7 +524,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     {
       "destination": "/etc/hosts",
       "type": "bind",
-      "source": "/var/lib/docker/containers/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/hosts",
+      "source": "/var/lib/docker/containers/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/hosts",
       "options": [
         "rbind",
         "rprivate"
@@ -552,7 +553,7 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     "resources": {
       "blockIO": {}
     },
-    "cgroupsPath": "system.slice:docker:b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06",
+    "cgroupsPath": "system.slice:docker:873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71",
     "namespaces": [
       {
         "type": "mount"
@@ -578,470 +579,470 @@ D1218 11:46:51.477753       1 specutils.go:146] Spec:
     ]
   }
 }
-I1218 11:46:51.480828       1 caps_unsafe.go:162] Capabilities applied to all threads: bounding=0x4001f effective=0x4001f permitted=0x4001f inheritable=0x4001f ambient=0x4001f
-I1218 11:46:51.480847       1 gofer.go:354] Process chroot'd to "/root"
-D1218 11:46:51.480866       1 gofer.go:380] Process running as uid=0 euid=0 gid=0 egid=0 groups=[] canSetGroups=false
-I1218 11:46:51.480877       1 gofer.go:514] Serving "/" mapped to "/root" on FD 7 (ro: true)
-I1218 11:46:51.480884       1 gofer.go:547] Serving "/work" mapped on FD 8 (ro: true)
-I1218 11:46:51.480887       1 gofer.go:547] Serving "/etc/resolv.conf" mapped on FD 9 (ro: false)
-I1218 11:46:51.480889       1 gofer.go:547] Serving "/etc/hostname" mapped on FD 10 (ro: false)
-I1218 11:46:51.480891       1 gofer.go:547] Serving "/etc/hosts" mapped on FD 11 (ro: false)
-D1218 11:46:51.480901       1 filter.go:68] Loaded precompiled seccomp instructions for options GOARCH="arm64" UDSOpenEnabled=false UDSCreateEnabled=false ProfileEnabled=false HostFS=none Instrumentation=false CgoEnabled=false VendorSyscalls="" ExtraRules=false, using variables: map[self_pid_high32bits:0 self_pid_low32bits:1]
-D1218 11:47:22.472086       1 connection.go:165] sock read failed, closing connection: EOF
-D1218 11:47:22.472295       1 connection.go:165] sock read failed, closing connection: EOF
-D1218 11:47:22.472078       1 connection.go:165] sock read failed, closing connection: EOF
-D1218 11:47:22.472205       1 connection.go:165] sock read failed, closing connection: EOF
-D1218 11:47:22.473681       1 connection.go:165] sock read failed, closing connection: EOF
-I1218 11:47:22.473816       1 gofer.go:632] All lisafs servers exited.
-I1218 11:47:22.473855       1 cli.go:323] Exiting with status: 0
-I1218 11:46:51.503075   56606 cli.go:282] **************** gVisor ****************
-I1218 11:46:51.503096   56606 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 56606, PPID 56605, UID 0, GID 0
-D1218 11:46:51.503107   56606 cli.go:284] Page size: 0x1000 (4096 bytes)
-I1218 11:46:51.503111   56606 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format json --systemd-cgroup start b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:46:51.503119   56606 config.go:727] Platform: systrap
-I1218 11:46:51.503124   56606 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
-I1218 11:46:51.503126   56606 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
-I1218 11:46:51.503133   56606 config.go:730] Network: sandbox
-I1218 11:46:51.503135   56606 config.go:731] UseCPUNums: false
-I1218 11:46:51.503138   56606 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
-W1218 11:46:51.503140   56606 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
-D1218 11:46:51.503143   56606 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
-D1218 11:46:51.503146   56606 config.go:754] Config.Traceback (--traceback): system
-D1218 11:46:51.503149   56606 config.go:754] Config.Debug (--debug): true
-D1218 11:46:51.503150   56606 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json
-D1218 11:46:51.503160   56606 config.go:754] Config.LogFormat (--log-format): json
-D1218 11:46:51.503161   56606 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
-D1218 11:46:51.503163   56606 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
-D1218 11:46:51.503165   56606 config.go:754] Config.DebugCommand (--debug-command): (empty)
-D1218 11:46:51.503166   56606 config.go:754] Config.PanicLog (--panic-log): (empty)
-D1218 11:46:51.503168   56606 config.go:754] Config.CoverageReport (--coverage-report): (empty)
-D1218 11:46:51.503169   56606 config.go:754] Config.DebugLogFormat (--debug-log-format): text
-D1218 11:46:51.503171   56606 config.go:754] Config.FileAccess (--file-access): exclusive
-D1218 11:46:51.503172   56606 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
-D1218 11:46:51.503174   56606 config.go:754] Config.Overlay (--overlay): false
-D1218 11:46:51.503176   56606 config.go:754] Config.Overlay2 (--overlay2): root:self
-D1218 11:46:51.503179   56606 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
-D1218 11:46:51.503182   56606 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
-D1218 11:46:51.503183   56606 config.go:754] Config.HostUDS (--host-uds): none
-D1218 11:46:51.503185   56606 config.go:754] Config.HostFifo (--host-fifo): none
-D1218 11:46:51.503187   56606 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
-D1218 11:46:51.503189   56606 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
-D1218 11:46:51.503191   56606 config.go:754] Config.HostSettings (--host-settings): check
-D1218 11:46:51.503193   56606 config.go:754] Config.Network (--network): sandbox
-D1218 11:46:51.503194   56606 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
-D1218 11:46:51.503196   56606 config.go:754] Config.EnableRaw (--net-raw): false
-D1218 11:46:51.503198   56606 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
-D1218 11:46:51.503199   56606 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
-D1218 11:46:51.503201   56606 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
-D1218 11:46:51.503210   56606 config.go:754] Config.HostGSO (--gso): true
-D1218 11:46:51.503214   56606 config.go:754] Config.GVisorGSO (--software-gso): true
-D1218 11:46:51.503216   56606 config.go:754] Config.GVisorGRO (--gvisor-gro): false
-D1218 11:46:51.503218   56606 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
-D1218 11:46:51.503220   56606 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
-D1218 11:46:51.503222   56606 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
-D1218 11:46:51.503224   56606 config.go:754] Config.QDisc (--qdisc): fifo
-D1218 11:46:51.503226   56606 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
-D1218 11:46:51.503227   56606 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
-D1218 11:46:51.503229   56606 config.go:754] Config.LogPackets (--log-packets): false
-D1218 11:46:51.503230   56606 config.go:754] Config.PCAP (--pcap-log): (empty)
-D1218 11:46:51.503232   56606 config.go:754] Config.Netgofer (--netgofer): off
-D1218 11:46:51.503234   56606 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
-D1218 11:46:51.503235   56606 config.go:754] Config.PasstBinary (--passt-binary): (empty)
-D1218 11:46:51.503245   56606 config.go:754] Config.Platform (--platform): systrap
-D1218 11:46:51.503246   56606 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
-D1218 11:46:51.503248   56606 config.go:754] Config.MetricServer (--metric-server): (empty)
-D1218 11:46:51.503249   56606 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
-D1218 11:46:51.503253   56606 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
-D1218 11:46:51.503255   56606 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
-D1218 11:46:51.503257   56606 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
-D1218 11:46:51.503259   56606 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
-D1218 11:46:51.503260   56606 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
-D1218 11:46:51.503262   56606 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
-D1218 11:46:51.503263   56606 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
-D1218 11:46:51.503265   56606 config.go:754] Config.Strace (--strace): true
-D1218 11:46:51.503266   56606 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
-D1218 11:46:51.503268   56606 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
-D1218 11:46:51.503269   56606 config.go:754] Config.StraceEvent (--strace-event): false
-D1218 11:46:51.503271   56606 config.go:756] Config.DisableSeccomp: false
-D1218 11:46:51.503274   56606 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
-D1218 11:46:51.503276   56606 config.go:754] Config.WatchdogAction (--watchdog-action): log
-D1218 11:46:51.503278   56606 config.go:754] Config.PanicSignal (--panic-signal): -1
-D1218 11:46:51.503280   56606 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
-D1218 11:46:51.503282   56606 config.go:754] Config.ProfileEnable (--profile): true
-D1218 11:46:51.503283   56606 config.go:754] Config.ProfileBlock (--profile-block): (empty)
-D1218 11:46:51.503285   56606 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
-D1218 11:46:51.503286   56606 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
-D1218 11:46:51.503288   56606 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
-D1218 11:46:51.503290   56606 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
-D1218 11:46:51.503291   56606 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
-D1218 11:46:51.503293   56606 config.go:754] Config.TraceFile (--trace): (empty)
-D1218 11:46:51.503294   56606 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
-D1218 11:46:51.503296   56606 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
-D1218 11:46:51.503297   56606 config.go:754] Config.Rootless (--rootless): false
-D1218 11:46:51.503303   56606 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
-D1218 11:46:51.503305   56606 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
-D1218 11:46:51.503307   56606 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
-D1218 11:46:51.503309   56606 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
-D1218 11:46:51.503310   56606 config.go:754] Config.OCISeccomp (--oci-seccomp): true
-D1218 11:46:51.503312   56606 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
-D1218 11:46:51.503321   56606 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
-D1218 11:46:51.503323   56606 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
-D1218 11:46:51.503324   56606 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
-D1218 11:46:51.503326   56606 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
-D1218 11:46:51.503329   56606 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
-D1218 11:46:51.503330   56606 config.go:754] Config.FDLimit (--fdlimit): -1
-D1218 11:46:51.503332   56606 config.go:754] Config.DCache (--dcache): -1
-D1218 11:46:51.503333   56606 config.go:754] Config.IOUring (--iouring): false
-D1218 11:46:51.503335   56606 config.go:754] Config.Landlock (--landlock): disabled
-D1218 11:46:51.503337   56606 config.go:754] Config.DirectFS (--directfs): true
-D1218 11:46:51.503338   56606 config.go:754] Config.AppHugePages (--app-huge-pages): true
-D1218 11:46:51.503340   56606 config.go:754] Config.NVProxy (--nvproxy): false
-D1218 11:46:51.503341   56606 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
-D1218 11:46:51.503343   56606 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
-D1218 11:46:51.503344   56606 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
-D1218 11:46:51.503346   56606 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
-D1218 11:46:51.503347   56606 config.go:754] Config.TPUProxy (--tpuproxy): false
-D1218 11:46:51.503349   56606 config.go:754] Config.RDMAProxy (--rdmaproxy): false
-D1218 11:46:51.503350   56606 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
-D1218 11:46:51.503352   56606 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
-D1218 11:46:51.503353   56606 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
-D1218 11:46:51.503355   56606 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
-D1218 11:46:51.503358   56606 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
-D1218 11:46:51.503360   56606 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
-D1218 11:46:51.503362   56606 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
-D1218 11:46:51.503364   56606 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
-D1218 11:46:51.503366   56606 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
-D1218 11:46:51.503368   56606 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
-D1218 11:46:51.503369   56606 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
-D1218 11:46:51.503371   56606 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
-D1218 11:46:51.503373   56606 config.go:754] Config.OverrideProcs (--override-procs): (empty)
-D1218 11:46:51.503374   56606 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
-D1218 11:46:51.503376   56606 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
-D1218 11:46:51.503377   56606 config.go:754] Config.Nftables (--TESTONLY-nftables): false
-D1218 11:46:51.503379   56606 config.go:754] Config.AllowSUID (--allow-suid): false
-D1218 11:46:51.503388   56606 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
-D1218 11:46:51.503390   56606 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
-D1218 11:46:51.503392   56606 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
-D1218 11:46:51.503393   56606 config.go:754] Config.StateEngine (--state-engine): graph
-D1218 11:46:51.503395   56606 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
-D1218 11:46:51.503397   56606 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
-D1218 11:46:51.503399   56606 config.go:754] Config.SharedRootDir (--shared-root): (empty)
-D1218 11:46:51.503401   56606 cli.go:291] runsc process spawned at 11:46:51.500956, Go started execution at 11:46:51.502434. Startup overhead: 1.477929ms
-I1218 11:46:51.503406   56606 cli.go:294] **************** gVisor ****************
-D1218 11:46:51.503412   56606 container.go:556] Start container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:46:51.503430   56606 hostsettings.go:224] Checking host settings
-D1218 11:46:51.503437   56606 hostsettings.go:354] Checking host setting: /sys/kernel/mm/transparent_hugepage/shmem_enabled
-D1218 11:46:51.503446   56606 hostsettings.go:189] Host settings: Current value of "/sys/kernel/mm/transparent_hugepage/shmem_enabled": "always within_size advise [never] deny force"
-D1218 11:46:51.503457   56606 hostsettings.go:354] Checking host setting: /sys/kernel/mm/transparent_hugepage/defrag
-D1218 11:46:51.503463   56606 hostsettings.go:189] Host settings: Current value of "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise [madvise] never"
-D1218 11:46:51.503467   56606 hostsettings.go:354] Checking host setting: /proc/sys/vm/max_map_count
-D1218 11:46:51.503477   56606 hostsettings.go:189] Host settings: Current value of "/proc/sys/vm/max_map_count": "1048576"
-D1218 11:46:51.503479   56606 hostsettings.go:354] Checking host setting: /proc/sys/user/max_user_namespaces
-D1218 11:46:51.503485   56606 hostsettings.go:189] Host settings: Current value of "/proc/sys/user/max_user_namespaces": "64279"
-I1218 11:46:51.503487   56606 hostsettings.go:363] Host setting "/proc/sys/user/max_user_namespaces" is optimal
-D1218 11:46:51.503490   56606 hostsettings.go:354] Checking host setting: /proc/sys/kernel/unprivileged_userns_clone
-I1218 11:46:51.503497   56606 hostsettings.go:363] Host setting "/proc/sys/kernel/unprivileged_userns_clone" is optimal
-D1218 11:46:51.503499   56606 hostsettings.go:354] Checking host setting: /proc/sys/kernel/unprivileged_userns_apparmor_policy
-I1218 11:46:51.503502   56606 hostsettings.go:363] Host setting "/proc/sys/kernel/unprivileged_userns_apparmor_policy" is optimal
-W1218 11:46:51.503504   56606 hostsettings.go:46] PERF: Host setting "/sys/kernel/mm/transparent_hugepage/shmem_enabled" (currently: "always within_size advise [never] deny force") is not optimal (turning on transparent hugepages support in shmem increases memory allocation performance); it is recommended to change it to "advise"
-W1218 11:46:51.503508   56606 hostsettings.go:46] PERF: Host setting "/sys/kernel/mm/transparent_hugepage/defrag" (currently: "always defer defer+madvise [madvise] never") is not optimal (deferring compaction to kcompactd improves page fault latency when hugepages are not immediately available); it is recommended to change it to "defer"
-W1218 11:46:51.503511   56606 hostsettings.go:46] Host setting "/proc/sys/vm/max_map_count" (currently: "1048576") is not optimal (increasing max_map_count decreases the likelihood of host VMA exhaustion); it is recommended to change it to "4194304"
-D1218 11:46:51.503516   56606 sandbox.go:512] Start root sandbox "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06", PID: 56588
-D1218 11:46:51.503520   56606 sandbox.go:1103] Connecting to sandbox "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
-I1218 11:46:51.503543   56606 network.go:66] Setting up network
-I1218 11:46:51.503573   56606 namespace.go:113] Applying namespace network at path "/proc/56588/ns/net"
-D1218 11:46:51.503868   56606 network.go:652] Setting up network channels
-D1218 11:46:51.503874   56606 network.go:655] Creating Channel 0
-D1218 11:46:51.503892   56606 network.go:683] Setting up network, config: {FilePayload:{Files:[0x7d9442b62a98]} LoopbackLinks:[{Name:lo Multicast:false Addresses:[127.0.0.1/8 ::1/128] Routes:[{Destination:{IP:127.0.0.0 Mask:ff000000} Gateway:<nil> MTU:0} {Destination:{IP:::1 Mask:ffffffffffffffffffffffffffffffff} Gateway:<nil> MTU:0}] GVisorGRO:false}] FDBasedLinks:[{Name:eth0 InterfaceIndex:0 MTU:1500 Multicast:true Addresses:[172.17.0.4/16] Routes:[{Destination:{IP:0.0.0.0 Mask:00000000} Gateway:172.17.0.1 MTU:0} {Destination:{IP:172.17.0.0 Mask:ffff0000} Gateway:<nil> MTU:0}] GSOMaxSize:65536 GVisorGSOEnabled:false GVisorGRO:false TXChecksumOffload:false RXChecksumOffload:true LinkAddress:xx:xx:xx:xx:xx:xx QDisc:fifo TBFRate:0 TBFBurst:0 Neighbors:[] NumChannels:1 ProcessorsPerChannel:0 IsPacket:[] PreConfigured:false IsProxy:false}] XDPLinks:[] Defaultv4Gateway:{Route:{Destination:{IP:<nil> Mask:<nil>} Gateway:<nil> MTU:0} Name:} Defaultv6Gateway:{Route:{Destination:{IP:<nil> Mask:<nil>} Gateway:<nil> MTU:0} Name:} PCAP:false LogPackets:false NATBlob:false PauseExternalNetworking:false AllowConnectedOnSave:false AllowExternalLoopbackTraffic:false IsRestore:false}
-D1218 11:46:51.504305   56606 urpc.go:664] urpc: successfully marshalled 1338 bytes.
-D1218 11:46:51.504334   56606 urpc.go:743] urpc: unmarshal success.
-I1218 11:46:51.504339   56606 namespace.go:134] Restoring namespace network
-D1218 11:46:51.504355   56606 urpc.go:664] urpc: successfully marshalled 120 bytes.
-I1218 11:46:51.505845   56606 gvisorbinaries.go:354] sidecar "runsc-fd-parking": executing /usr/local/bin/gvisor-bin/runsc-fd-parking ([runsc-fd-parking 1])
-I1218 11:46:51.505959   56606 fdparking.go:153] FD parking sidecar started, PID: 56613, holding 1 files, predicates: []
-D1218 11:46:51.528037   56606 urpc.go:743] urpc: unmarshal success.
-D1218 11:46:51.528056   56606 container.go:1578] Save container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:46:51.528197   56606 container.go:1578] Save container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:46:51.528377   56606 state_file.go:62] Load container, rootDir: "/var/run/docker/runtime-runc/moby", id: {SandboxID:b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 ContainerID:b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06}, opts: {Exact:true SkipCheck:true ReadOnly:true RootContainer:false}
-I1218 11:46:51.528504   56606 cli.go:323] Exiting with status: 0
-W1218 11:47:22.605775   56693 maincli.go:44] Cannot find if container b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 exists, checking if sandbox b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 is running, err: getting container state (CID: "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"): connecting to control server at PID 56588: connection refused
-W1218 11:47:22.605784   56693 maincli.go:44] Sandbox isn't running anymore, marking container b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06 as stopped:
-I1218 11:47:22.605927   56693 cli.go:282] **************** gVisor ****************
-I1218 11:47:22.605980   56693 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 56693, PPID 56692, UID 0, GID 0
-D1218 11:47:22.605986   56693 cli.go:284] Page size: 0x1000 (4096 bytes)
-I1218 11:47:22.605991   56693 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format json --systemd-cgroup delete b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:47:22.605999   56693 config.go:727] Platform: systrap
-I1218 11:47:22.606057   56693 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
-I1218 11:47:22.606060   56693 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
-I1218 11:47:22.606064   56693 config.go:730] Network: sandbox
-I1218 11:47:22.606067   56693 config.go:731] UseCPUNums: false
-I1218 11:47:22.606070   56693 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
-W1218 11:47:22.606072   56693 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
-D1218 11:47:22.606075   56693 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
-D1218 11:47:22.606079   56693 config.go:754] Config.Traceback (--traceback): system
-D1218 11:47:22.606081   56693 config.go:754] Config.Debug (--debug): true
-D1218 11:47:22.606083   56693 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json
-D1218 11:47:22.606085   56693 config.go:754] Config.LogFormat (--log-format): json
-D1218 11:47:22.606087   56693 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
-D1218 11:47:22.606089   56693 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
-D1218 11:47:22.606090   56693 config.go:754] Config.DebugCommand (--debug-command): (empty)
-D1218 11:47:22.606092   56693 config.go:754] Config.PanicLog (--panic-log): (empty)
-D1218 11:47:22.606094   56693 config.go:754] Config.CoverageReport (--coverage-report): (empty)
-D1218 11:47:22.606095   56693 config.go:754] Config.DebugLogFormat (--debug-log-format): text
-D1218 11:47:22.606097   56693 config.go:754] Config.FileAccess (--file-access): exclusive
-D1218 11:47:22.606099   56693 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
-D1218 11:47:22.606106   56693 config.go:754] Config.Overlay (--overlay): false
-D1218 11:47:22.606107   56693 config.go:754] Config.Overlay2 (--overlay2): root:self
-D1218 11:47:22.606109   56693 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
-D1218 11:47:22.606113   56693 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
-D1218 11:47:22.606114   56693 config.go:754] Config.HostUDS (--host-uds): none
-D1218 11:47:22.606117   56693 config.go:754] Config.HostFifo (--host-fifo): none
-D1218 11:47:22.606119   56693 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
-D1218 11:47:22.606121   56693 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
-D1218 11:47:22.606123   56693 config.go:754] Config.HostSettings (--host-settings): check
-D1218 11:47:22.606125   56693 config.go:754] Config.Network (--network): sandbox
-D1218 11:47:22.606130   56693 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
-D1218 11:47:22.606145   56693 config.go:754] Config.EnableRaw (--net-raw): false
-D1218 11:47:22.606152   56693 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
-D1218 11:47:22.606155   56693 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
-D1218 11:47:22.606157   56693 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
-D1218 11:47:22.606160   56693 config.go:754] Config.HostGSO (--gso): true
-D1218 11:47:22.606162   56693 config.go:754] Config.GVisorGSO (--software-gso): true
-D1218 11:47:22.606163   56693 config.go:754] Config.GVisorGRO (--gvisor-gro): false
-D1218 11:47:22.606165   56693 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
-D1218 11:47:22.606168   56693 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
-D1218 11:47:22.606169   56693 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
-D1218 11:47:22.606171   56693 config.go:754] Config.QDisc (--qdisc): fifo
-D1218 11:47:22.606173   56693 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
-D1218 11:47:22.606175   56693 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
-D1218 11:47:22.606177   56693 config.go:754] Config.LogPackets (--log-packets): false
-D1218 11:47:22.606182   56693 config.go:754] Config.PCAP (--pcap-log): (empty)
-D1218 11:47:22.606184   56693 config.go:754] Config.Netgofer (--netgofer): off
-D1218 11:47:22.606188   56693 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
-D1218 11:47:22.606189   56693 config.go:754] Config.PasstBinary (--passt-binary): (empty)
-D1218 11:47:22.606191   56693 config.go:754] Config.Platform (--platform): systrap
-D1218 11:47:22.606193   56693 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
-D1218 11:47:22.606195   56693 config.go:754] Config.MetricServer (--metric-server): (empty)
-D1218 11:47:22.606197   56693 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
-D1218 11:47:22.606203   56693 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
-D1218 11:47:22.606206   56693 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
-D1218 11:47:22.606209   56693 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
-D1218 11:47:22.606211   56693 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
-D1218 11:47:22.606213   56693 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
-D1218 11:47:22.606215   56693 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
-D1218 11:47:22.606217   56693 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
-D1218 11:47:22.606219   56693 config.go:754] Config.Strace (--strace): true
-D1218 11:47:22.606221   56693 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
-D1218 11:47:22.606223   56693 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
-D1218 11:47:22.606225   56693 config.go:754] Config.StraceEvent (--strace-event): false
-D1218 11:47:22.606227   56693 config.go:756] Config.DisableSeccomp: false
-D1218 11:47:22.606231   56693 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
-D1218 11:47:22.606233   56693 config.go:754] Config.WatchdogAction (--watchdog-action): log
-D1218 11:47:22.606235   56693 config.go:754] Config.PanicSignal (--panic-signal): -1
-D1218 11:47:22.606238   56693 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
-D1218 11:47:22.606240   56693 config.go:754] Config.ProfileEnable (--profile): true
-D1218 11:47:22.606242   56693 config.go:754] Config.ProfileBlock (--profile-block): (empty)
-D1218 11:47:22.606243   56693 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
-D1218 11:47:22.606245   56693 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
-D1218 11:47:22.606248   56693 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
-D1218 11:47:22.606252   56693 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
-D1218 11:47:22.606256   56693 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
-D1218 11:47:22.606258   56693 config.go:754] Config.TraceFile (--trace): (empty)
-D1218 11:47:22.606259   56693 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
-D1218 11:47:22.606261   56693 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
-D1218 11:47:22.606263   56693 config.go:754] Config.Rootless (--rootless): false
-D1218 11:47:22.606264   56693 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
-D1218 11:47:22.606266   56693 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
-D1218 11:47:22.606268   56693 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
-D1218 11:47:22.606270   56693 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
-D1218 11:47:22.606272   56693 config.go:754] Config.OCISeccomp (--oci-seccomp): true
-D1218 11:47:22.606273   56693 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
-D1218 11:47:22.606278   56693 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
-D1218 11:47:22.606280   56693 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
-D1218 11:47:22.606282   56693 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
-D1218 11:47:22.606284   56693 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
-D1218 11:47:22.606287   56693 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
-D1218 11:47:22.606288   56693 config.go:754] Config.FDLimit (--fdlimit): -1
-D1218 11:47:22.606290   56693 config.go:754] Config.DCache (--dcache): -1
-D1218 11:47:22.606292   56693 config.go:754] Config.IOUring (--iouring): false
-D1218 11:47:22.606293   56693 config.go:754] Config.Landlock (--landlock): disabled
-D1218 11:47:22.606295   56693 config.go:754] Config.DirectFS (--directfs): true
-D1218 11:47:22.606297   56693 config.go:754] Config.AppHugePages (--app-huge-pages): true
-D1218 11:47:22.606300   56693 config.go:754] Config.NVProxy (--nvproxy): false
-D1218 11:47:22.606303   56693 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
-D1218 11:47:22.606305   56693 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
-D1218 11:47:22.606306   56693 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
-D1218 11:47:22.606308   56693 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
-D1218 11:47:22.606310   56693 config.go:754] Config.TPUProxy (--tpuproxy): false
-D1218 11:47:22.606312   56693 config.go:754] Config.RDMAProxy (--rdmaproxy): false
-D1218 11:47:22.606313   56693 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
-D1218 11:47:22.606315   56693 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
-D1218 11:47:22.606317   56693 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
-D1218 11:47:22.606318   56693 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
-D1218 11:47:22.606322   56693 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
-D1218 11:47:22.606323   56693 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
-D1218 11:47:22.606326   56693 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
-D1218 11:47:22.606368   56693 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
-D1218 11:47:22.606371   56693 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
-D1218 11:47:22.606373   56693 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
-D1218 11:47:22.606375   56693 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
-D1218 11:47:22.606377   56693 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
-D1218 11:47:22.606381   56693 config.go:754] Config.OverrideProcs (--override-procs): (empty)
-D1218 11:47:22.606384   56693 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
-D1218 11:47:22.606385   56693 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
-D1218 11:47:22.606388   56693 config.go:754] Config.Nftables (--TESTONLY-nftables): false
-D1218 11:47:22.606389   56693 config.go:754] Config.AllowSUID (--allow-suid): false
-D1218 11:47:22.606391   56693 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
-D1218 11:47:22.606393   56693 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
-D1218 11:47:22.606395   56693 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
-D1218 11:47:22.606396   56693 config.go:754] Config.StateEngine (--state-engine): graph
-D1218 11:47:22.606399   56693 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
-D1218 11:47:22.606401   56693 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
-D1218 11:47:22.606403   56693 config.go:754] Config.SharedRootDir (--shared-root): (empty)
-D1218 11:47:22.606406   56693 cli.go:291] runsc process spawned at 11:47:22.603242, Go started execution at 11:47:22.604843. Startup overhead: 1.60164ms
-I1218 11:47:22.606412   56693 cli.go:294] **************** gVisor ****************
-D1218 11:47:22.606424   56693 container.go:1210] Destroy container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:47:22.606450   56693 container.go:1656] Destroying container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:47:22.606455   56693 sandbox.go:3214] Destroying root container by destroying sandbox, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06
-D1218 11:47:22.606468   56693 sandbox.go:2045] Destroying sandbox "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
-D1218 11:47:22.606489   56693 sandbox.go:2060] Killing sandbox "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06"
-D1218 11:47:22.606495   56693 container.go:1670] Killing gofer for container, cid: b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06, PID: 56583
-D1218 11:47:22.606540   56693 cgroup_v2.go:223] Deleting cgroup "/sys/fs/cgroup/system.slice/docker-b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06.scope"
-I1218 11:47:22.606745   56693 cli.go:323] Exiting with status: 0
-I1218 11:47:22.611591   56707 cli.go:282] **************** gVisor ****************
-I1218 11:47:22.611622   56707 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 56707, PPID 56706, UID 0, GID 0
-D1218 11:47:22.611631   56707 cli.go:284] Page size: 0x1000 (4096 bytes)
-I1218 11:47:22.611636   56707 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json --log-format json delete --force b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06]
-I1218 11:47:22.611645   56707 config.go:727] Platform: systrap
-I1218 11:47:22.611650   56707 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
-I1218 11:47:22.611652   56707 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
-I1218 11:47:22.611656   56707 config.go:730] Network: sandbox
-I1218 11:47:22.611659   56707 config.go:731] UseCPUNums: false
-I1218 11:47:22.611661   56707 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
-W1218 11:47:22.611663   56707 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
-D1218 11:47:22.611666   56707 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
-D1218 11:47:22.611669   56707 config.go:754] Config.Traceback (--traceback): system
-D1218 11:47:22.611672   56707 config.go:754] Config.Debug (--debug): true
-D1218 11:47:22.611674   56707 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06/log.json
-D1218 11:47:22.611677   56707 config.go:754] Config.LogFormat (--log-format): json
-D1218 11:47:22.611679   56707 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
-D1218 11:47:22.611680   56707 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
-D1218 11:47:22.611682   56707 config.go:754] Config.DebugCommand (--debug-command): (empty)
-D1218 11:47:22.611683   56707 config.go:754] Config.PanicLog (--panic-log): (empty)
-D1218 11:47:22.611685   56707 config.go:754] Config.CoverageReport (--coverage-report): (empty)
-D1218 11:47:22.611686   56707 config.go:754] Config.DebugLogFormat (--debug-log-format): text
-D1218 11:47:22.611688   56707 config.go:754] Config.FileAccess (--file-access): exclusive
-D1218 11:47:22.611690   56707 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
-D1218 11:47:22.611691   56707 config.go:754] Config.Overlay (--overlay): false
-D1218 11:47:22.611693   56707 config.go:754] Config.Overlay2 (--overlay2): root:self
-D1218 11:47:22.611695   56707 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
-D1218 11:47:22.611697   56707 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
-D1218 11:47:22.611700   56707 config.go:754] Config.HostUDS (--host-uds): none
-D1218 11:47:22.611702   56707 config.go:754] Config.HostFifo (--host-fifo): none
-D1218 11:47:22.611704   56707 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
-D1218 11:47:22.611706   56707 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
-D1218 11:47:22.611707   56707 config.go:754] Config.HostSettings (--host-settings): check
-D1218 11:47:22.611709   56707 config.go:754] Config.Network (--network): sandbox
-D1218 11:47:22.611711   56707 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
-D1218 11:47:22.611713   56707 config.go:754] Config.EnableRaw (--net-raw): false
-D1218 11:47:22.611714   56707 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
-D1218 11:47:22.611716   56707 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
-D1218 11:47:22.611717   56707 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
-D1218 11:47:22.611719   56707 config.go:754] Config.HostGSO (--gso): true
-D1218 11:47:22.611723   56707 config.go:754] Config.GVisorGSO (--software-gso): true
-D1218 11:47:22.611726   56707 config.go:754] Config.GVisorGRO (--gvisor-gro): false
-D1218 11:47:22.611728   56707 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
-D1218 11:47:22.611731   56707 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
-D1218 11:47:22.611733   56707 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
-D1218 11:47:22.611735   56707 config.go:754] Config.QDisc (--qdisc): fifo
-D1218 11:47:22.611737   56707 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
-D1218 11:47:22.611740   56707 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
-D1218 11:47:22.611741   56707 config.go:754] Config.LogPackets (--log-packets): false
-D1218 11:47:22.611743   56707 config.go:754] Config.PCAP (--pcap-log): (empty)
-D1218 11:47:22.611750   56707 config.go:754] Config.Netgofer (--netgofer): off
-D1218 11:47:22.611753   56707 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
-D1218 11:47:22.611755   56707 config.go:754] Config.PasstBinary (--passt-binary): (empty)
-D1218 11:47:22.611756   56707 config.go:754] Config.Platform (--platform): systrap
-D1218 11:47:22.611758   56707 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
-D1218 11:47:22.611760   56707 config.go:754] Config.MetricServer (--metric-server): (empty)
-D1218 11:47:22.611761   56707 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
-D1218 11:47:22.611763   56707 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
-D1218 11:47:22.611766   56707 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
-D1218 11:47:22.611768   56707 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
-D1218 11:47:22.611769   56707 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
-D1218 11:47:22.611772   56707 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
-D1218 11:47:22.611774   56707 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
-D1218 11:47:22.611776   56707 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
-D1218 11:47:22.611777   56707 config.go:754] Config.Strace (--strace): true
-D1218 11:47:22.611779   56707 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
-D1218 11:47:22.611781   56707 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
-D1218 11:47:22.611782   56707 config.go:754] Config.StraceEvent (--strace-event): false
-D1218 11:47:22.611784   56707 config.go:756] Config.DisableSeccomp: false
-D1218 11:47:22.611787   56707 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
-D1218 11:47:22.611789   56707 config.go:754] Config.WatchdogAction (--watchdog-action): log
-D1218 11:47:22.611791   56707 config.go:754] Config.PanicSignal (--panic-signal): -1
-D1218 11:47:22.611793   56707 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
-D1218 11:47:22.611795   56707 config.go:754] Config.ProfileEnable (--profile): true
-D1218 11:47:22.611796   56707 config.go:754] Config.ProfileBlock (--profile-block): (empty)
-D1218 11:47:22.611798   56707 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
-D1218 11:47:22.611800   56707 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
-D1218 11:47:22.611802   56707 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
-D1218 11:47:22.611804   56707 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
-D1218 11:47:22.611806   56707 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
-D1218 11:47:22.611807   56707 config.go:754] Config.TraceFile (--trace): (empty)
-D1218 11:47:22.611809   56707 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
-D1218 11:47:22.611810   56707 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
-D1218 11:47:22.611812   56707 config.go:754] Config.Rootless (--rootless): false
-D1218 11:47:22.611814   56707 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
-D1218 11:47:22.611817   56707 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
-D1218 11:47:22.611818   56707 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
-D1218 11:47:22.611820   56707 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
-D1218 11:47:22.611822   56707 config.go:754] Config.OCISeccomp (--oci-seccomp): true
-D1218 11:47:22.611823   56707 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
-D1218 11:47:22.611825   56707 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
-D1218 11:47:22.611826   56707 config.go:754] Config.SystemdCgroup (--systemd-cgroup): false
-D1218 11:47:22.611828   56707 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
-D1218 11:47:22.611830   56707 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
-D1218 11:47:22.611834   56707 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
-D1218 11:47:22.611835   56707 config.go:754] Config.FDLimit (--fdlimit): -1
-D1218 11:47:22.611837   56707 config.go:754] Config.DCache (--dcache): -1
-D1218 11:47:22.611838   56707 config.go:754] Config.IOUring (--iouring): false
-D1218 11:47:22.611840   56707 config.go:754] Config.Landlock (--landlock): disabled
-D1218 11:47:22.611842   56707 config.go:754] Config.DirectFS (--directfs): true
-D1218 11:47:22.611843   56707 config.go:754] Config.AppHugePages (--app-huge-pages): true
-D1218 11:47:22.611845   56707 config.go:754] Config.NVProxy (--nvproxy): false
-D1218 11:47:22.611846   56707 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
-D1218 11:47:22.611848   56707 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
-D1218 11:47:22.611849   56707 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
-D1218 11:47:22.611851   56707 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
-D1218 11:47:22.611853   56707 config.go:754] Config.TPUProxy (--tpuproxy): false
-D1218 11:47:22.611854   56707 config.go:754] Config.RDMAProxy (--rdmaproxy): false
-D1218 11:47:22.611856   56707 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
-D1218 11:47:22.611857   56707 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
-D1218 11:47:22.611859   56707 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
-D1218 11:47:22.611861   56707 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
-D1218 11:47:22.611863   56707 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
-D1218 11:47:22.611867   56707 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
-D1218 11:47:22.611869   56707 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
-D1218 11:47:22.611871   56707 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
-D1218 11:47:22.611873   56707 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
-D1218 11:47:22.611874   56707 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
-D1218 11:47:22.611876   56707 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
-D1218 11:47:22.611879   56707 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
-D1218 11:47:22.611881   56707 config.go:754] Config.OverrideProcs (--override-procs): (empty)
-D1218 11:47:22.611883   56707 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
-D1218 11:47:22.611884   56707 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
-D1218 11:47:22.611886   56707 config.go:754] Config.Nftables (--TESTONLY-nftables): false
-D1218 11:47:22.611887   56707 config.go:754] Config.AllowSUID (--allow-suid): false
-D1218 11:47:22.611890   56707 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
-D1218 11:47:22.611892   56707 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
-D1218 11:47:22.611894   56707 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
-D1218 11:47:22.611896   56707 config.go:754] Config.StateEngine (--state-engine): graph
-D1218 11:47:22.611898   56707 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
-D1218 11:47:22.611899   56707 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
-D1218 11:47:22.611901   56707 config.go:754] Config.SharedRootDir (--shared-root): (empty)
-D1218 11:47:22.611903   56707 cli.go:291] runsc process spawned at 11:47:22.610242, Go started execution at 11:47:22.611449. Startup overhead: 1.206845ms
-I1218 11:47:22.611909   56707 cli.go:294] **************** gVisor ****************
-D1218 11:47:22.611915   56707 state_file.go:62] Load container, rootDir: "/var/run/docker/runtime-runc/moby", id: {SandboxID: ContainerID:b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06}, opts: {Exact:false SkipCheck:false ReadOnly:false RootContainer:false}
-W1218 11:47:22.611941   56707 delete.go:97] couldn't find container "b4c11a7b491bfcd94391d8db7987f34312f15ea4a3653b5de971d94a01125f06": file does not exist
-I1218 11:47:22.611955   56707 cli.go:323] Exiting with status: 0
+I1218 12:14:58.814195       1 caps_unsafe.go:162] Capabilities applied to all threads: bounding=0x4001f effective=0x4001f permitted=0x4001f inheritable=0x4001f ambient=0x4001f
+I1218 12:14:58.814210       1 gofer.go:354] Process chroot'd to "/root"
+D1218 12:14:58.814228       1 gofer.go:380] Process running as uid=0 euid=0 gid=0 egid=0 groups=[] canSetGroups=false
+I1218 12:14:58.814239       1 gofer.go:514] Serving "/" mapped to "/root" on FD 7 (ro: true)
+I1218 12:14:58.814242       1 gofer.go:547] Serving "/work" mapped on FD 8 (ro: true)
+I1218 12:14:58.814245       1 gofer.go:547] Serving "/etc/resolv.conf" mapped on FD 9 (ro: false)
+I1218 12:14:58.814248       1 gofer.go:547] Serving "/etc/hostname" mapped on FD 10 (ro: false)
+I1218 12:14:58.814249       1 gofer.go:547] Serving "/etc/hosts" mapped on FD 11 (ro: false)
+D1218 12:14:58.814260       1 filter.go:68] Loaded precompiled seccomp instructions for options GOARCH="arm64" UDSOpenEnabled=false UDSCreateEnabled=false ProfileEnabled=false HostFS=none Instrumentation=false CgoEnabled=false VendorSyscalls="" ExtraRules=false, using variables: map[self_pid_high32bits:0 self_pid_low32bits:1]
+D1218 12:15:29.797199       1 connection.go:165] sock read failed, closing connection: EOF
+D1218 12:15:29.797461       1 connection.go:165] sock read failed, closing connection: EOF
+D1218 12:15:29.797951       1 connection.go:165] sock read failed, closing connection: EOF
+D1218 12:15:29.798734       1 connection.go:165] sock read failed, closing connection: EOF
+D1218 12:15:29.800343       1 connection.go:165] sock read failed, closing connection: EOF
+I1218 12:15:29.800451       1 gofer.go:632] All lisafs servers exited.
+I1218 12:15:29.800518       1 cli.go:323] Exiting with status: 0
+I1218 12:14:58.847192   59170 cli.go:282] **************** gVisor ****************
+I1218 12:14:58.847213   59170 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 59170, PPID 59169, UID 0, GID 0
+D1218 12:14:58.847220   59170 cli.go:284] Page size: 0x1000 (4096 bytes)
+I1218 12:14:58.847225   59170 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format json --systemd-cgroup start 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:14:58.847232   59170 config.go:727] Platform: systrap
+I1218 12:14:58.847238   59170 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
+I1218 12:14:58.847241   59170 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
+I1218 12:14:58.847244   59170 config.go:730] Network: sandbox
+I1218 12:14:58.847247   59170 config.go:731] UseCPUNums: false
+I1218 12:14:58.847249   59170 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
+W1218 12:14:58.847251   59170 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+D1218 12:14:58.847254   59170 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
+D1218 12:14:58.847257   59170 config.go:754] Config.Traceback (--traceback): system
+D1218 12:14:58.847260   59170 config.go:754] Config.Debug (--debug): true
+D1218 12:14:58.847262   59170 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json
+D1218 12:14:58.847264   59170 config.go:754] Config.LogFormat (--log-format): json
+D1218 12:14:58.847266   59170 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
+D1218 12:14:58.847268   59170 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
+D1218 12:14:58.847269   59170 config.go:754] Config.DebugCommand (--debug-command): (empty)
+D1218 12:14:58.847271   59170 config.go:754] Config.PanicLog (--panic-log): (empty)
+D1218 12:14:58.847272   59170 config.go:754] Config.CoverageReport (--coverage-report): (empty)
+D1218 12:14:58.847274   59170 config.go:754] Config.DebugLogFormat (--debug-log-format): text
+D1218 12:14:58.847275   59170 config.go:754] Config.FileAccess (--file-access): exclusive
+D1218 12:14:58.847277   59170 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
+D1218 12:14:58.847279   59170 config.go:754] Config.Overlay (--overlay): false
+D1218 12:14:58.847281   59170 config.go:754] Config.Overlay2 (--overlay2): root:self
+D1218 12:14:58.847286   59170 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
+D1218 12:14:58.847290   59170 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
+D1218 12:14:58.847291   59170 config.go:754] Config.HostUDS (--host-uds): none
+D1218 12:14:58.847294   59170 config.go:754] Config.HostFifo (--host-fifo): none
+D1218 12:14:58.847296   59170 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
+D1218 12:14:58.847298   59170 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
+D1218 12:14:58.847299   59170 config.go:754] Config.HostSettings (--host-settings): check
+D1218 12:14:58.847301   59170 config.go:754] Config.Network (--network): sandbox
+D1218 12:14:58.847303   59170 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
+D1218 12:14:58.847305   59170 config.go:754] Config.EnableRaw (--net-raw): false
+D1218 12:14:58.847306   59170 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
+D1218 12:14:58.847308   59170 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
+D1218 12:14:58.847309   59170 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
+D1218 12:14:58.847311   59170 config.go:754] Config.HostGSO (--gso): true
+D1218 12:14:58.847319   59170 config.go:754] Config.GVisorGSO (--software-gso): true
+D1218 12:14:58.847322   59170 config.go:754] Config.GVisorGRO (--gvisor-gro): false
+D1218 12:14:58.847323   59170 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
+D1218 12:14:58.847325   59170 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
+D1218 12:14:58.847327   59170 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
+D1218 12:14:58.847328   59170 config.go:754] Config.QDisc (--qdisc): fifo
+D1218 12:14:58.847330   59170 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
+D1218 12:14:58.847332   59170 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
+D1218 12:14:58.847334   59170 config.go:754] Config.LogPackets (--log-packets): false
+D1218 12:14:58.847335   59170 config.go:754] Config.PCAP (--pcap-log): (empty)
+D1218 12:14:58.847337   59170 config.go:754] Config.Netgofer (--netgofer): off
+D1218 12:14:58.847340   59170 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
+D1218 12:14:58.847341   59170 config.go:754] Config.PasstBinary (--passt-binary): (empty)
+D1218 12:14:58.847343   59170 config.go:754] Config.Platform (--platform): systrap
+D1218 12:14:58.847344   59170 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
+D1218 12:14:58.847346   59170 config.go:754] Config.MetricServer (--metric-server): (empty)
+D1218 12:14:58.847347   59170 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
+D1218 12:14:58.847355   59170 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
+D1218 12:14:58.847358   59170 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
+D1218 12:14:58.847364   59170 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
+D1218 12:14:58.847366   59170 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
+D1218 12:14:58.847367   59170 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
+D1218 12:14:58.847369   59170 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
+D1218 12:14:58.847370   59170 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
+D1218 12:14:58.847372   59170 config.go:754] Config.Strace (--strace): true
+D1218 12:14:58.847373   59170 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
+D1218 12:14:58.847375   59170 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
+D1218 12:14:58.847377   59170 config.go:754] Config.StraceEvent (--strace-event): false
+D1218 12:14:58.847378   59170 config.go:756] Config.DisableSeccomp: false
+D1218 12:14:58.847381   59170 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
+D1218 12:14:58.847383   59170 config.go:754] Config.WatchdogAction (--watchdog-action): log
+D1218 12:14:58.847385   59170 config.go:754] Config.PanicSignal (--panic-signal): -1
+D1218 12:14:58.847387   59170 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
+D1218 12:14:58.847389   59170 config.go:754] Config.ProfileEnable (--profile): true
+D1218 12:14:58.847390   59170 config.go:754] Config.ProfileBlock (--profile-block): (empty)
+D1218 12:14:58.847392   59170 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
+D1218 12:14:58.847394   59170 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
+D1218 12:14:58.847396   59170 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
+D1218 12:14:58.847397   59170 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
+D1218 12:14:58.847399   59170 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
+D1218 12:14:58.847400   59170 config.go:754] Config.TraceFile (--trace): (empty)
+D1218 12:14:58.847402   59170 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
+D1218 12:14:58.847404   59170 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
+D1218 12:14:58.847405   59170 config.go:754] Config.Rootless (--rootless): false
+D1218 12:14:58.847408   59170 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
+D1218 12:14:58.847411   59170 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
+D1218 12:14:58.847412   59170 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
+D1218 12:14:58.847414   59170 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
+D1218 12:14:58.847416   59170 config.go:754] Config.OCISeccomp (--oci-seccomp): true
+D1218 12:14:58.847417   59170 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
+D1218 12:14:58.847419   59170 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
+D1218 12:14:58.847421   59170 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
+D1218 12:14:58.847425   59170 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
+D1218 12:14:58.847427   59170 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
+D1218 12:14:58.847430   59170 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
+D1218 12:14:58.847432   59170 config.go:754] Config.FDLimit (--fdlimit): -1
+D1218 12:14:58.847433   59170 config.go:754] Config.DCache (--dcache): -1
+D1218 12:14:58.847435   59170 config.go:754] Config.IOUring (--iouring): false
+D1218 12:14:58.847436   59170 config.go:754] Config.Landlock (--landlock): disabled
+D1218 12:14:58.847438   59170 config.go:754] Config.DirectFS (--directfs): true
+D1218 12:14:58.847440   59170 config.go:754] Config.AppHugePages (--app-huge-pages): true
+D1218 12:14:58.847441   59170 config.go:754] Config.NVProxy (--nvproxy): false
+D1218 12:14:58.847443   59170 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
+D1218 12:14:58.847444   59170 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
+D1218 12:14:58.847446   59170 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 12:14:58.847447   59170 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 12:14:58.847449   59170 config.go:754] Config.TPUProxy (--tpuproxy): false
+D1218 12:14:58.847450   59170 config.go:754] Config.RDMAProxy (--rdmaproxy): false
+D1218 12:14:58.847452   59170 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
+D1218 12:14:58.847454   59170 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
+D1218 12:14:58.847455   59170 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
+D1218 12:14:58.847457   59170 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
+D1218 12:14:58.847460   59170 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
+D1218 12:14:58.847462   59170 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
+D1218 12:14:58.847464   59170 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
+D1218 12:14:58.847465   59170 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
+D1218 12:14:58.847467   59170 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
+D1218 12:14:58.847468   59170 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
+D1218 12:14:58.847470   59170 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
+D1218 12:14:58.847472   59170 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
+D1218 12:14:58.847473   59170 config.go:754] Config.OverrideProcs (--override-procs): (empty)
+D1218 12:14:58.847475   59170 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
+D1218 12:14:58.847477   59170 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
+D1218 12:14:58.847478   59170 config.go:754] Config.Nftables (--TESTONLY-nftables): false
+D1218 12:14:58.847479   59170 config.go:754] Config.AllowSUID (--allow-suid): false
+D1218 12:14:58.847483   59170 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
+D1218 12:14:58.847485   59170 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
+D1218 12:14:58.847486   59170 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
+D1218 12:14:58.847488   59170 config.go:754] Config.StateEngine (--state-engine): graph
+D1218 12:14:58.847490   59170 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
+D1218 12:14:58.847491   59170 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
+D1218 12:14:58.847493   59170 config.go:754] Config.SharedRootDir (--shared-root): (empty)
+D1218 12:14:58.847496   59170 cli.go:291] runsc process spawned at 12:14:58.845392, Go started execution at 12:14:58.846464. Startup overhead: 1.071714ms
+I1218 12:14:58.847501   59170 cli.go:294] **************** gVisor ****************
+D1218 12:14:58.847507   59170 container.go:556] Start container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:14:58.847526   59170 hostsettings.go:224] Checking host settings
+D1218 12:14:58.847533   59170 hostsettings.go:354] Checking host setting: /sys/kernel/mm/transparent_hugepage/shmem_enabled
+D1218 12:14:58.847549   59170 hostsettings.go:189] Host settings: Current value of "/sys/kernel/mm/transparent_hugepage/shmem_enabled": "always within_size advise [never] deny force"
+D1218 12:14:58.847556   59170 hostsettings.go:354] Checking host setting: /sys/kernel/mm/transparent_hugepage/defrag
+D1218 12:14:58.847564   59170 hostsettings.go:189] Host settings: Current value of "/sys/kernel/mm/transparent_hugepage/defrag": "always defer defer+madvise [madvise] never"
+D1218 12:14:58.847568   59170 hostsettings.go:354] Checking host setting: /proc/sys/vm/max_map_count
+D1218 12:14:58.847581   59170 hostsettings.go:189] Host settings: Current value of "/proc/sys/vm/max_map_count": "1048576"
+D1218 12:14:58.847585   59170 hostsettings.go:354] Checking host setting: /proc/sys/user/max_user_namespaces
+D1218 12:14:58.847617   59170 hostsettings.go:189] Host settings: Current value of "/proc/sys/user/max_user_namespaces": "64279"
+I1218 12:14:58.847621   59170 hostsettings.go:363] Host setting "/proc/sys/user/max_user_namespaces" is optimal
+D1218 12:14:58.847623   59170 hostsettings.go:354] Checking host setting: /proc/sys/kernel/unprivileged_userns_clone
+I1218 12:14:58.847632   59170 hostsettings.go:363] Host setting "/proc/sys/kernel/unprivileged_userns_clone" is optimal
+D1218 12:14:58.847636   59170 hostsettings.go:354] Checking host setting: /proc/sys/kernel/unprivileged_userns_apparmor_policy
+I1218 12:14:58.847639   59170 hostsettings.go:363] Host setting "/proc/sys/kernel/unprivileged_userns_apparmor_policy" is optimal
+W1218 12:14:58.847641   59170 hostsettings.go:46] PERF: Host setting "/sys/kernel/mm/transparent_hugepage/shmem_enabled" (currently: "always within_size advise [never] deny force") is not optimal (turning on transparent hugepages support in shmem increases memory allocation performance); it is recommended to change it to "advise"
+W1218 12:14:58.847647   59170 hostsettings.go:46] PERF: Host setting "/sys/kernel/mm/transparent_hugepage/defrag" (currently: "always defer defer+madvise [madvise] never") is not optimal (deferring compaction to kcompactd improves page fault latency when hugepages are not immediately available); it is recommended to change it to "defer"
+W1218 12:14:58.847650   59170 hostsettings.go:46] Host setting "/proc/sys/vm/max_map_count" (currently: "1048576") is not optimal (increasing max_map_count decreases the likelihood of host VMA exhaustion); it is recommended to change it to "4194304"
+D1218 12:14:58.847658   59170 sandbox.go:512] Start root sandbox "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71", PID: 59131
+D1218 12:14:58.847662   59170 sandbox.go:1103] Connecting to sandbox "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
+I1218 12:14:58.847701   59170 network.go:66] Setting up network
+I1218 12:14:58.847741   59170 namespace.go:113] Applying namespace network at path "/proc/59131/ns/net"
+D1218 12:14:58.848126   59170 network.go:652] Setting up network channels
+D1218 12:14:58.848132   59170 network.go:655] Creating Channel 0
+D1218 12:14:58.848173   59170 network.go:683] Setting up network, config: {FilePayload:{Files:[0x126fb3ca6a90]} LoopbackLinks:[{Name:lo Multicast:false Addresses:[127.0.0.1/8 ::1/128] Routes:[{Destination:{IP:127.0.0.0 Mask:ff000000} Gateway:<nil> MTU:0} {Destination:{IP:::1 Mask:ffffffffffffffffffffffffffffffff} Gateway:<nil> MTU:0}] GVisorGRO:false}] FDBasedLinks:[{Name:eth0 InterfaceIndex:0 MTU:1500 Multicast:true Addresses:[172.17.0.2/16] Routes:[{Destination:{IP:0.0.0.0 Mask:00000000} Gateway:172.17.0.1 MTU:0} {Destination:{IP:172.17.0.0 Mask:ffff0000} Gateway:<nil> MTU:0}] GSOMaxSize:65536 GVisorGSOEnabled:false GVisorGRO:false TXChecksumOffload:false RXChecksumOffload:true LinkAddress:xx:xx:xx:xx:xx:xx QDisc:fifo TBFRate:0 TBFBurst:0 Neighbors:[] NumChannels:1 ProcessorsPerChannel:0 IsPacket:[] PreConfigured:false IsProxy:false}] XDPLinks:[] Defaultv4Gateway:{Route:{Destination:{IP:<nil> Mask:<nil>} Gateway:<nil> MTU:0} Name:} Defaultv6Gateway:{Route:{Destination:{IP:<nil> Mask:<nil>} Gateway:<nil> MTU:0} Name:} PCAP:false LogPackets:false NATBlob:false PauseExternalNetworking:false AllowConnectedOnSave:false AllowExternalLoopbackTraffic:false IsRestore:false}
+D1218 12:14:58.848506   59170 urpc.go:664] urpc: successfully marshalled 1338 bytes.
+D1218 12:14:58.849616   59170 urpc.go:743] urpc: unmarshal success.
+I1218 12:14:58.849623   59170 namespace.go:134] Restoring namespace network
+D1218 12:14:58.849644   59170 urpc.go:664] urpc: successfully marshalled 120 bytes.
+I1218 12:14:58.852347   59170 gvisorbinaries.go:354] sidecar "runsc-fd-parking": executing /usr/local/bin/gvisor-bin/runsc-fd-parking ([runsc-fd-parking 1])
+I1218 12:14:58.852576   59170 fdparking.go:153] FD parking sidecar started, PID: 59182, holding 1 files, predicates: []
+D1218 12:14:58.864943   59170 urpc.go:743] urpc: unmarshal success.
+D1218 12:14:58.865064   59170 container.go:1578] Save container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:14:58.865233   59170 container.go:1578] Save container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:14:58.865356   59170 state_file.go:62] Load container, rootDir: "/var/run/docker/runtime-runc/moby", id: {SandboxID:873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 ContainerID:873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71}, opts: {Exact:true SkipCheck:true ReadOnly:true RootContainer:false}
+I1218 12:14:58.865474   59170 cli.go:323] Exiting with status: 0
+W1218 12:15:29.927357   59636 maincli.go:44] Cannot find if container 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 exists, checking if sandbox 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 is running, err: getting container state (CID: "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"): connecting to control server at PID 59131: connection refused
+W1218 12:15:29.927364   59636 maincli.go:44] Sandbox isn't running anymore, marking container 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71 as stopped:
+I1218 12:15:29.927526   59636 cli.go:282] **************** gVisor ****************
+I1218 12:15:29.927544   59636 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 59636, PPID 59635, UID 0, GID 0
+D1218 12:15:29.927549   59636 cli.go:284] Page size: 0x1000 (4096 bytes)
+I1218 12:15:29.927554   59636 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format json --systemd-cgroup delete 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:15:29.927562   59636 config.go:727] Platform: systrap
+I1218 12:15:29.927591   59636 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
+I1218 12:15:29.927594   59636 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
+I1218 12:15:29.927598   59636 config.go:730] Network: sandbox
+I1218 12:15:29.927600   59636 config.go:731] UseCPUNums: false
+I1218 12:15:29.927602   59636 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
+W1218 12:15:29.927605   59636 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+D1218 12:15:29.927618   59636 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
+D1218 12:15:29.927621   59636 config.go:754] Config.Traceback (--traceback): system
+D1218 12:15:29.927624   59636 config.go:754] Config.Debug (--debug): true
+D1218 12:15:29.927626   59636 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json
+D1218 12:15:29.927627   59636 config.go:754] Config.LogFormat (--log-format): json
+D1218 12:15:29.927629   59636 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
+D1218 12:15:29.927630   59636 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
+D1218 12:15:29.927632   59636 config.go:754] Config.DebugCommand (--debug-command): (empty)
+D1218 12:15:29.927634   59636 config.go:754] Config.PanicLog (--panic-log): (empty)
+D1218 12:15:29.927635   59636 config.go:754] Config.CoverageReport (--coverage-report): (empty)
+D1218 12:15:29.927637   59636 config.go:754] Config.DebugLogFormat (--debug-log-format): text
+D1218 12:15:29.927638   59636 config.go:754] Config.FileAccess (--file-access): exclusive
+D1218 12:15:29.927640   59636 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
+D1218 12:15:29.927646   59636 config.go:754] Config.Overlay (--overlay): false
+D1218 12:15:29.927648   59636 config.go:754] Config.Overlay2 (--overlay2): root:self
+D1218 12:15:29.927650   59636 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
+D1218 12:15:29.927653   59636 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
+D1218 12:15:29.927655   59636 config.go:754] Config.HostUDS (--host-uds): none
+D1218 12:15:29.927657   59636 config.go:754] Config.HostFifo (--host-fifo): none
+D1218 12:15:29.927659   59636 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
+D1218 12:15:29.927661   59636 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
+D1218 12:15:29.927663   59636 config.go:754] Config.HostSettings (--host-settings): check
+D1218 12:15:29.927665   59636 config.go:754] Config.Network (--network): sandbox
+D1218 12:15:29.927673   59636 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
+D1218 12:15:29.927678   59636 config.go:754] Config.EnableRaw (--net-raw): false
+D1218 12:15:29.927680   59636 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
+D1218 12:15:29.927681   59636 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
+D1218 12:15:29.927683   59636 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
+D1218 12:15:29.927685   59636 config.go:754] Config.HostGSO (--gso): true
+D1218 12:15:29.927686   59636 config.go:754] Config.GVisorGSO (--software-gso): true
+D1218 12:15:29.927688   59636 config.go:754] Config.GVisorGRO (--gvisor-gro): false
+D1218 12:15:29.927689   59636 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
+D1218 12:15:29.927691   59636 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
+D1218 12:15:29.927693   59636 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
+D1218 12:15:29.927695   59636 config.go:754] Config.QDisc (--qdisc): fifo
+D1218 12:15:29.927697   59636 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
+D1218 12:15:29.927698   59636 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
+D1218 12:15:29.927700   59636 config.go:754] Config.LogPackets (--log-packets): false
+D1218 12:15:29.927703   59636 config.go:754] Config.PCAP (--pcap-log): (empty)
+D1218 12:15:29.927705   59636 config.go:754] Config.Netgofer (--netgofer): off
+D1218 12:15:29.927708   59636 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
+D1218 12:15:29.927709   59636 config.go:754] Config.PasstBinary (--passt-binary): (empty)
+D1218 12:15:29.927711   59636 config.go:754] Config.Platform (--platform): systrap
+D1218 12:15:29.927712   59636 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
+D1218 12:15:29.927714   59636 config.go:754] Config.MetricServer (--metric-server): (empty)
+D1218 12:15:29.927715   59636 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
+D1218 12:15:29.927719   59636 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
+D1218 12:15:29.927722   59636 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
+D1218 12:15:29.927724   59636 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
+D1218 12:15:29.927725   59636 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
+D1218 12:15:29.927727   59636 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
+D1218 12:15:29.927728   59636 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
+D1218 12:15:29.927730   59636 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
+D1218 12:15:29.927732   59636 config.go:754] Config.Strace (--strace): true
+D1218 12:15:29.927733   59636 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
+D1218 12:15:29.927735   59636 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
+D1218 12:15:29.927736   59636 config.go:754] Config.StraceEvent (--strace-event): false
+D1218 12:15:29.927738   59636 config.go:756] Config.DisableSeccomp: false
+D1218 12:15:29.927741   59636 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
+D1218 12:15:29.927744   59636 config.go:754] Config.WatchdogAction (--watchdog-action): log
+D1218 12:15:29.927746   59636 config.go:754] Config.PanicSignal (--panic-signal): -1
+D1218 12:15:29.927748   59636 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
+D1218 12:15:29.927750   59636 config.go:754] Config.ProfileEnable (--profile): true
+D1218 12:15:29.927752   59636 config.go:754] Config.ProfileBlock (--profile-block): (empty)
+D1218 12:15:29.927753   59636 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
+D1218 12:15:29.927755   59636 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
+D1218 12:15:29.927757   59636 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
+D1218 12:15:29.927760   59636 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
+D1218 12:15:29.927763   59636 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
+D1218 12:15:29.927764   59636 config.go:754] Config.TraceFile (--trace): (empty)
+D1218 12:15:29.927766   59636 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
+D1218 12:15:29.927767   59636 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
+D1218 12:15:29.927769   59636 config.go:754] Config.Rootless (--rootless): false
+D1218 12:15:29.927771   59636 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
+D1218 12:15:29.927772   59636 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
+D1218 12:15:29.927774   59636 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
+D1218 12:15:29.927776   59636 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
+D1218 12:15:29.927778   59636 config.go:754] Config.OCISeccomp (--oci-seccomp): true
+D1218 12:15:29.927779   59636 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
+D1218 12:15:29.927783   59636 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
+D1218 12:15:29.927785   59636 config.go:754] Config.SystemdCgroup (--systemd-cgroup): true
+D1218 12:15:29.927787   59636 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
+D1218 12:15:29.927788   59636 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
+D1218 12:15:29.927791   59636 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
+D1218 12:15:29.927792   59636 config.go:754] Config.FDLimit (--fdlimit): -1
+D1218 12:15:29.927794   59636 config.go:754] Config.DCache (--dcache): -1
+D1218 12:15:29.927796   59636 config.go:754] Config.IOUring (--iouring): false
+D1218 12:15:29.927797   59636 config.go:754] Config.Landlock (--landlock): disabled
+D1218 12:15:29.927799   59636 config.go:754] Config.DirectFS (--directfs): true
+D1218 12:15:29.927801   59636 config.go:754] Config.AppHugePages (--app-huge-pages): true
+D1218 12:15:29.927802   59636 config.go:754] Config.NVProxy (--nvproxy): false
+D1218 12:15:29.927804   59636 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
+D1218 12:15:29.927805   59636 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
+D1218 12:15:29.927807   59636 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 12:15:29.927808   59636 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 12:15:29.927810   59636 config.go:754] Config.TPUProxy (--tpuproxy): false
+D1218 12:15:29.927811   59636 config.go:754] Config.RDMAProxy (--rdmaproxy): false
+D1218 12:15:29.927813   59636 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
+D1218 12:15:29.927814   59636 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
+D1218 12:15:29.927816   59636 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
+D1218 12:15:29.927818   59636 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
+D1218 12:15:29.927820   59636 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
+D1218 12:15:29.927823   59636 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
+D1218 12:15:29.927825   59636 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
+D1218 12:15:29.927827   59636 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
+D1218 12:15:29.927829   59636 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
+D1218 12:15:29.927831   59636 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
+D1218 12:15:29.927832   59636 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
+D1218 12:15:29.927834   59636 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
+D1218 12:15:29.927837   59636 config.go:754] Config.OverrideProcs (--override-procs): (empty)
+D1218 12:15:29.927839   59636 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
+D1218 12:15:29.927840   59636 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
+D1218 12:15:29.927842   59636 config.go:754] Config.Nftables (--TESTONLY-nftables): false
+D1218 12:15:29.927843   59636 config.go:754] Config.AllowSUID (--allow-suid): false
+D1218 12:15:29.927845   59636 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
+D1218 12:15:29.927847   59636 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
+D1218 12:15:29.927848   59636 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
+D1218 12:15:29.927850   59636 config.go:754] Config.StateEngine (--state-engine): graph
+D1218 12:15:29.927852   59636 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
+D1218 12:15:29.927853   59636 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
+D1218 12:15:29.927855   59636 config.go:754] Config.SharedRootDir (--shared-root): (empty)
+D1218 12:15:29.927857   59636 cli.go:291] runsc process spawned at 12:15:29.926552, Go started execution at 12:15:29.926720. Startup overhead: 167.96µs
+I1218 12:15:29.927863   59636 cli.go:294] **************** gVisor ****************
+D1218 12:15:29.927876   59636 container.go:1210] Destroy container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:15:29.927914   59636 container.go:1656] Destroying container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:15:29.927917   59636 sandbox.go:3214] Destroying root container by destroying sandbox, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71
+D1218 12:15:29.927934   59636 sandbox.go:2045] Destroying sandbox "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
+D1218 12:15:29.927960   59636 sandbox.go:2060] Killing sandbox "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71"
+D1218 12:15:29.927964   59636 container.go:1670] Killing gofer for container, cid: 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71, PID: 59126
+D1218 12:15:29.928011   59636 cgroup_v2.go:223] Deleting cgroup "/sys/fs/cgroup/system.slice/docker-873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71.scope"
+I1218 12:15:29.928147   59636 cli.go:323] Exiting with status: 0
+I1218 12:15:29.933938   59650 cli.go:282] **************** gVisor ****************
+I1218 12:15:29.933964   59650 cli.go:283] Version release-20261214.0, go1.27.4, arm64, 12 CPUs, linux, PID 59650, PPID 59648, UID 0, GID 0
+D1218 12:15:29.933971   59650 cli.go:284] Page size: 0x1000 (4096 bytes)
+I1218 12:15:29.933977   59650 cli.go:285] Args: [/usr/local/bin/runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile --root /var/run/docker/runtime-runc/moby --log /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json --log-format json delete --force 873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71]
+I1218 12:15:29.933988   59650 config.go:727] Platform: systrap
+I1218 12:15:29.933994   59650 config.go:728] RootDir: /var/run/docker/runtime-runc/moby
+I1218 12:15:29.933996   59650 config.go:729] FileAccess: exclusive / Directfs: true / Overlay: root:self
+I1218 12:15:29.934000   59650 config.go:730] Network: sandbox
+I1218 12:15:29.934003   59650 config.go:731] UseCPUNums: false
+I1218 12:15:29.934005   59650 config.go:733] Debug: true. Strace: true, max size: 1024, syscalls: 
+W1218 12:15:29.934008   59650 config.go:736] --allow-suid is disabled, SUID/SGID bits on executables will be ignored.
+D1218 12:15:29.934010   59650 config.go:754] Config.RootDir (--root): /var/run/docker/runtime-runc/moby
+D1218 12:15:29.934014   59650 config.go:754] Config.Traceback (--traceback): system
+D1218 12:15:29.934016   59650 config.go:754] Config.Debug (--debug): true
+D1218 12:15:29.934019   59650 config.go:754] Config.LogFilename (--log): /run/containerd/io.containerd.runtime.v2.task/moby/873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71/log.json
+D1218 12:15:29.934027   59650 config.go:754] Config.LogFormat (--log-format): json
+D1218 12:15:29.934029   59650 config.go:754] Config.DebugLog (--debug-log): /var/lib/gvx-capture/runsc-logs/
+D1218 12:15:29.934030   59650 config.go:754] Config.DebugToUserLog (--debug-to-user-log): false
+D1218 12:15:29.934032   59650 config.go:754] Config.DebugCommand (--debug-command): (empty)
+D1218 12:15:29.934033   59650 config.go:754] Config.PanicLog (--panic-log): (empty)
+D1218 12:15:29.934035   59650 config.go:754] Config.CoverageReport (--coverage-report): (empty)
+D1218 12:15:29.934036   59650 config.go:754] Config.DebugLogFormat (--debug-log-format): text
+D1218 12:15:29.934038   59650 config.go:754] Config.FileAccess (--file-access): exclusive
+D1218 12:15:29.934040   59650 config.go:754] Config.FileAccessMounts (--file-access-mounts): shared
+D1218 12:15:29.934042   59650 config.go:754] Config.Overlay (--overlay): false
+D1218 12:15:29.934044   59650 config.go:754] Config.Overlay2 (--overlay2): root:self
+D1218 12:15:29.934046   59650 config.go:754] Config.TarTimestampResolution (--tar-timestamp-resolution): seconds
+D1218 12:15:29.934048   59650 config.go:754] Config.FSGoferHostUDS (--fsgofer-host-uds): false
+D1218 12:15:29.934050   59650 config.go:754] Config.HostUDS (--host-uds): none
+D1218 12:15:29.934054   59650 config.go:754] Config.HostFifo (--host-fifo): none
+D1218 12:15:29.934056   59650 config.go:754] Config.CharacterDevicePolicy (--character-device-policy): emulated-only
+D1218 12:15:29.934058   59650 config.go:754] Config.InodeNumbers (--inode-numbers): passthrough
+D1218 12:15:29.934060   59650 config.go:754] Config.HostSettings (--host-settings): check
+D1218 12:15:29.934062   59650 config.go:754] Config.Network (--network): sandbox
+D1218 12:15:29.934063   59650 config.go:754] Config.GoferNetworkNamespace (--gofer-network-namespace): null
+D1218 12:15:29.934065   59650 config.go:754] Config.EnableRaw (--net-raw): false
+D1218 12:15:29.934067   59650 config.go:754] Config.AllowPacketEndpointWrite (--allow-packet-socket-write): false
+D1218 12:15:29.934069   59650 config.go:754] Config.AllowLiveTCPMigration (--allow-live-tcp-migration): true
+D1218 12:15:29.934070   59650 config.go:754] Config.SignalUnkillablePolicy (--signal-unkillable-policy): none
+D1218 12:15:29.934072   59650 config.go:754] Config.HostGSO (--gso): true
+D1218 12:15:29.934076   59650 config.go:754] Config.GVisorGSO (--software-gso): true
+D1218 12:15:29.934079   59650 config.go:754] Config.GVisorGRO (--gvisor-gro): false
+D1218 12:15:29.934081   59650 config.go:754] Config.TCPDelayedACK (--tcp-delayed-ack): enabled
+D1218 12:15:29.934083   59650 config.go:754] Config.TXChecksumOffload (--tx-checksum-offload): false
+D1218 12:15:29.934085   59650 config.go:754] Config.RXChecksumOffload (--rx-checksum-offload): true
+D1218 12:15:29.934087   59650 config.go:754] Config.QDisc (--qdisc): fifo
+D1218 12:15:29.934089   59650 config.go:754] Config.TBFRate (--qdisc-tbf-rate): 0
+D1218 12:15:29.934090   59650 config.go:754] Config.TBFBurst (--qdisc-tbf-burst): 0
+D1218 12:15:29.934092   59650 config.go:754] Config.LogPackets (--log-packets): false
+D1218 12:15:29.934093   59650 config.go:754] Config.PCAP (--pcap-log): (empty)
+D1218 12:15:29.934095   59650 config.go:754] Config.Netgofer (--netgofer): off
+D1218 12:15:29.934097   59650 config.go:754] Config.NetworkProxyPath (--network-proxy-path): (empty)
+D1218 12:15:29.934099   59650 config.go:754] Config.PasstBinary (--passt-binary): (empty)
+D1218 12:15:29.934100   59650 config.go:754] Config.Platform (--platform): systrap
+D1218 12:15:29.934102   59650 config.go:754] Config.PlatformDevicePath (--platform_device_path): (empty)
+D1218 12:15:29.934103   59650 config.go:754] Config.MetricServer (--metric-server): (empty)
+D1218 12:15:29.934105   59650 config.go:754] Config.SidecarReleaseEnforcementPolicy (--sidecar-release-enforcement-policy): IF_RELEASE_BUILD
+D1218 12:15:29.934107   59650 config.go:754] Config.SandboxCreationCPUPolicy (--sandbox-creation-cpu-policy): uncapped
+D1218 12:15:29.934110   59650 config.go:754] Config.SandboxLifecycleCPUPolicy (--sandbox-lifecycle-cpu-policy): max(4x,1000m)
+D1218 12:15:29.934112   59650 config.go:754] Config.FinalMetricsLog (--final-metrics-log): (empty)
+D1218 12:15:29.934114   59650 config.go:754] Config.BootTimesLog (--boot-times-log): (empty)
+D1218 12:15:29.934121   59650 config.go:754] Config.ProfilingMetrics (--profiling-metrics): (empty)
+D1218 12:15:29.934123   59650 config.go:754] Config.ProfilingMetricsLog (--profiling-metrics-log): (empty)
+D1218 12:15:29.934125   59650 config.go:754] Config.ProfilingMetricsRate (--profiling-metrics-rate-us): 1000
+D1218 12:15:29.934126   59650 config.go:754] Config.Strace (--strace): true
+D1218 12:15:29.934128   59650 config.go:754] Config.StraceSyscalls (--strace-syscalls): (empty)
+D1218 12:15:29.934131   59650 config.go:754] Config.StraceLogSize (--strace-log-size): 1024
+D1218 12:15:29.934133   59650 config.go:754] Config.StraceEvent (--strace-event): false
+D1218 12:15:29.934134   59650 config.go:756] Config.DisableSeccomp: false
+D1218 12:15:29.934137   59650 config.go:754] Config.EnableCoreTags (--enable-core-tags): false
+D1218 12:15:29.934140   59650 config.go:754] Config.WatchdogAction (--watchdog-action): log
+D1218 12:15:29.934142   59650 config.go:754] Config.PanicSignal (--panic-signal): -1
+D1218 12:15:29.934144   59650 config.go:754] Config.DumpGoroutinesSignal (--dump-goroutines-signal): -1
+D1218 12:15:29.934145   59650 config.go:754] Config.ProfileEnable (--profile): true
+D1218 12:15:29.934147   59650 config.go:754] Config.ProfileBlock (--profile-block): (empty)
+D1218 12:15:29.934148   59650 config.go:754] Config.ProfileCPU (--profile-cpu): (empty)
+D1218 12:15:29.934150   59650 config.go:754] Config.ProfileGCInterval (--profile-gc-interval): 0s
+D1218 12:15:29.934154   59650 config.go:754] Config.ProfileHeap (--profile-heap): (empty)
+D1218 12:15:29.934155   59650 config.go:754] Config.ProfileHeapRate (--profile-heap-rate): 0
+D1218 12:15:29.934157   59650 config.go:754] Config.ProfileMutex (--profile-mutex): (empty)
+D1218 12:15:29.934158   59650 config.go:754] Config.TraceFile (--trace): (empty)
+D1218 12:15:29.934160   59650 config.go:754] Config.NumNetworkChannels (--num-network-channels): 1
+D1218 12:15:29.934162   59650 config.go:754] Config.NetworkProcessorsPerChannel (--network-processors-per-channel): 0
+D1218 12:15:29.934163   59650 config.go:754] Config.Rootless (--rootless): false
+D1218 12:15:29.934166   59650 config.go:754] Config.AlsoLogToStderr (--alsologtostderr): false
+D1218 12:15:29.934169   59650 config.go:754] Config.ReferenceLeak (--ref-leak-mode): disabled
+D1218 12:15:29.934171   59650 config.go:754] Config.CPUNumFromQuota (--cpu-num-from-quota): true
+D1218 12:15:29.934173   59650 config.go:754] Config.AllowFlagOverride (--allow-flag-override): false
+D1218 12:15:29.934174   59650 config.go:754] Config.OCISeccomp (--oci-seccomp): true
+D1218 12:15:29.934176   59650 config.go:754] Config.IgnoreCgroups (--ignore-cgroups): false
+D1218 12:15:29.934177   59650 config.go:754] Config.InSandboxCgroup (--in-sandbox-cgroup): v1
+D1218 12:15:29.934180   59650 config.go:754] Config.SystemdCgroup (--systemd-cgroup): false
+D1218 12:15:29.934181   59650 config.go:754] Config.PodInitConfig (--pod-init-config): (empty)
+D1218 12:15:29.934183   59650 config.go:754] Config.XDP (--EXPERIMENTAL-xdp): {0 }
+D1218 12:15:29.934194   59650 config.go:754] Config.AFXDPUseNeedWakeup (--EXPERIMENTAL-xdp-need-wakeup): true
+D1218 12:15:29.934196   59650 config.go:754] Config.FDLimit (--fdlimit): -1
+D1218 12:15:29.934198   59650 config.go:754] Config.DCache (--dcache): -1
+D1218 12:15:29.934199   59650 config.go:754] Config.IOUring (--iouring): false
+D1218 12:15:29.934201   59650 config.go:754] Config.Landlock (--landlock): disabled
+D1218 12:15:29.934203   59650 config.go:754] Config.DirectFS (--directfs): true
+D1218 12:15:29.934205   59650 config.go:754] Config.AppHugePages (--app-huge-pages): true
+D1218 12:15:29.934206   59650 config.go:754] Config.NVProxy (--nvproxy): false
+D1218 12:15:29.934208   59650 config.go:754] Config.NVProxyDocker (--nvproxy-docker): false
+D1218 12:15:29.934209   59650 config.go:754] Config.NVProxyDriverVersion (--nvproxy-driver-version): (empty)
+D1218 12:15:29.934211   59650 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 12:15:29.934213   59650 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 12:15:29.934214   59650 config.go:754] Config.TPUProxy (--tpuproxy): false
+D1218 12:15:29.934216   59650 config.go:754] Config.RDMAProxy (--rdmaproxy): false
+D1218 12:15:29.934217   59650 config.go:754] Config.TestOnlyAllowRunAsCurrentUserWithoutChroot (--TESTONLY-unsafe-nonroot): false
+D1218 12:15:29.934219   59650 config.go:754] Config.TestOnlyTestNameEnv (--TESTONLY-test-name-env): (empty)
+D1218 12:15:29.934221   59650 config.go:754] Config.TestOnlyAFSSyscallPanic (--TESTONLY-afs-syscall-panic): false
+D1218 12:15:29.934224   59650 config.go:756] Config.explicitlySet: <map[string]struct {} Value> (unexported)
+D1218 12:15:29.934227   59650 config.go:756] Config.cliStateEngine: <*config.StateEnginePolicy Value> (unexported)
+D1218 12:15:29.934230   59650 config.go:754] Config.ReproduceNAT (--reproduce-nat): false
+D1218 12:15:29.934233   59650 config.go:754] Config.ReproduceNftables (--reproduce-nftables): false
+D1218 12:15:29.934235   59650 config.go:754] Config.NetDisconnectOk (--net-disconnect-ok): true
+D1218 12:15:29.934238   59650 config.go:754] Config.TestOnlyAutosaveImagePath (--TESTONLY-autosave-image-path): (empty)
+D1218 12:15:29.934239   59650 config.go:754] Config.TestOnlyAutosaveResume (--TESTONLY-autosave-resume): false
+D1218 12:15:29.934241   59650 config.go:754] Config.RestoreSpecValidation (--restore-spec-validation): enforce
+D1218 12:15:29.934244   59650 config.go:754] Config.GVisorMarkerFile (--gvisor-marker-file): false
+D1218 12:15:29.934246   59650 config.go:754] Config.OverrideProcs (--override-procs): (empty)
+D1218 12:15:29.934247   59650 config.go:754] Config.SystrapDisableSyscallPatching (--systrap-disable-syscall-patching): false
+D1218 12:15:29.934249   59650 config.go:754] Config.SystrapDisableFastPath (--systrap-disable-fast-path): false
+D1218 12:15:29.934251   59650 config.go:754] Config.Nftables (--TESTONLY-nftables): false
+D1218 12:15:29.934252   59650 config.go:754] Config.AllowSUID (--allow-suid): false
+D1218 12:15:29.934255   59650 config.go:754] Config.UseCPUNums (--kvm-use-cpu-nums): false
+D1218 12:15:29.934257   59650 config.go:754] Config.PauseExternalNetworking (--pause-external-networking): false
+D1218 12:15:29.934260   59650 config.go:754] Config.AllowConnectedOnSave (--allow-connected-on-save): false
+D1218 12:15:29.934262   59650 config.go:754] Config.StateEngine (--state-engine): graph
+D1218 12:15:29.934264   59650 config.go:754] Config.AllowRootfsTarAnnotation (--allow-rootfs-tar-annotation): false
+D1218 12:15:29.934266   59650 config.go:754] Config.ControlRPCStopTimeout (--control-rpc-stop-timeout): 15s
+D1218 12:15:29.934268   59650 config.go:754] Config.SharedRootDir (--shared-root): (empty)
+D1218 12:15:29.934274   59650 cli.go:291] runsc process spawned at 12:15:29.932552, Go started execution at 12:15:29.933622. Startup overhead: 1.070506ms
+I1218 12:15:29.934280   59650 cli.go:294] **************** gVisor ****************
+D1218 12:15:29.934287   59650 state_file.go:62] Load container, rootDir: "/var/run/docker/runtime-runc/moby", id: {SandboxID: ContainerID:873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71}, opts: {Exact:false SkipCheck:false ReadOnly:false RootContainer:false}
+W1218 12:15:29.934325   59650 delete.go:97] couldn't find container "873f94e72db39e67865467e3358dd2b3c4b7b0b2de546ae58cda9ab1894e7a71": file does not exist
+I1218 12:15:29.934341   59650 cli.go:323] Exiting with status: 0

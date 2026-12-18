@@ -167,6 +167,7 @@ pub struct Run {
     pub probe: Option<Vec<u8>>,
     pub pprof: Option<Vec<u8>>,
     pub metrics: Option<String>,
+    pub metrics_series: Option<String>,
 }
 
 #[derive(Debug, Clone, Default)]

@@ -232,6 +232,7 @@ fn load_run(src: &dyn Source, id: &str, warnings: &mut Vec<String>) -> Result<Ru
     }
     drop(strace_text);
     let metrics = optional("metrics.txt", METRICS_CAP);
+    let metrics_series = optional("metrics-series.txt", METRICS_CAP);
     let probe = match src.read(&format!("{dir}/probe.json"), BENCH_CAP) {
         Ok(b) => b,
         Err(e) => {
@@ -282,6 +283,7 @@ fn load_run(src: &dyn Source, id: &str, warnings: &mut Vec<String>) -> Result<Ru
         probe,
         pprof,
         metrics,
+        metrics_series,
     })
 }
 
@@ -376,6 +378,7 @@ mod tests {
             ("runs/r/bench/deep/b.json", "{}"),
             ("runs/r/probe.json", "{}"),
             ("runs/r/metrics.txt", "m 1"),
+            ("runs/r/metrics-series.txt", "m 1 5"),
             (
                 "runs/r/strace.log",
                 "I1218 11:06:19.806696       1 compat.go:130] Unsupported syscall rseq(0x0). See https://gvisor.dev/c/linux/arm64/rseq for more information.",
@@ -387,6 +390,7 @@ mod tests {
         assert_eq!(r.bench[0].0, "a.json");
         assert!(r.probe.is_some());
         assert_eq!(r.metrics.as_deref(), Some("m 1"));
+        assert_eq!(r.metrics_series.as_deref(), Some("m 1 5"));
         assert_eq!(r.unsupported.len(), 1);
         assert_eq!(r.unsupported[0].name, "rseq");
     }

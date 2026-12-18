@@ -1,4 +1,5 @@
 mod app;
+mod chart;
 mod data;
 mod demo;
 mod format;

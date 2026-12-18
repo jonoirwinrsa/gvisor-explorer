@@ -12,6 +12,7 @@ const LANE_GAP: f32 = 3.0;
 const AXIS_H: f32 = 18.0;
 const MIN_SPAN_NS: f64 = 2_000.0;
 const HIT_PX: f32 = 3.0;
+const WHEEL_ZOOM: f64 = 0.004;
 
 struct Lane {
     tid: u32,
@@ -60,6 +61,25 @@ impl TimelineState {
         self.lanes = by.into_values().collect();
     }
 
+    #[cfg(test)]
+    pub fn view(&self) -> (f64, f64) {
+        self.view
+    }
+
+    #[cfg(test)]
+    pub fn span(&self) -> f64 {
+        self.span
+    }
+
+    pub fn zoom_factor(&self) -> f64 {
+        let w = self.view.1 - self.view.0;
+        if w > 0.0 {
+            self.span / w
+        } else {
+            1.0
+        }
+    }
+
     pub fn reset_zoom(&mut self) {
         self.view = (0.0, self.span);
     }
@@ -84,7 +104,7 @@ impl TimelineState {
     }
 }
 
-fn nice_step(raw: f64) -> f64 {
+pub fn nice_step(raw: f64) -> f64 {
     if raw <= 0.0 || !raw.is_finite() {
         return 1.0;
     }
@@ -153,10 +173,15 @@ pub fn show(
             let t_of = |x: f32| v0 + (x - plot.min.x) as f64 / px_per_ns;
 
             if resp.hovered() {
-                let (zoom, scroll) = ui.input(|i| (i.zoom_delta(), i.smooth_scroll_delta()));
                 if let Some(p) = resp.hover_pos().filter(|p| p.x >= plot.min.x) {
+                    let (zoom, scroll) = ui.input_mut(|i| {
+                        let s = i.smooth_scroll_delta();
+                        i.smooth_scroll_delta = egui::Vec2::ZERO;
+                        (i.zoom_delta(), s)
+                    });
+                    let zoom = zoom as f64 * (scroll.y as f64 * WHEEL_ZOOM).exp();
                     if zoom != 1.0 {
-                        state.zoom(zoom as f64, t_of(p.x));
+                        state.zoom(zoom, t_of(p.x));
                     }
                     if scroll.x != 0.0 {
                         state.pan(-scroll.x as f64 / px_per_ns);

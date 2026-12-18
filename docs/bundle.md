@@ -13,6 +13,7 @@ bundle/
     debug.log
     cpu.pprof
     metrics.txt
+    metrics-series.txt
     bench/*.json
 ```
 
@@ -73,7 +74,7 @@ I1218 11:06:19.805308       1 strace.go:609] [   1:   1] python3 X faccessat(...
 | debug.log | 64 MiB |
 | bench/*.json, probe.json | 32 MiB each, at most 64 bench files |
 | cpu.pprof | 64 MiB (256 MiB decompressed) |
-| metrics.txt | 32 MiB |
+| metrics.txt, metrics-series.txt | 32 MiB each |
 
 ## runs/&lt;id&gt;/bench/
 
@@ -94,6 +95,6 @@ Compatibility probe (`capture/workloads/probe.c`), run under every runtime so re
 `{"tool":"gx-probe","results":[{"name":"io_uring_setup","category":"syscall","ok":false,"errno":"ENOSYS","detail":"..."}]}`.
 `errno` is null when `ok` is true.
 
-## runs/&lt;id&gt;/cpu.pprof, metrics.txt
+## runs/&lt;id&gt;/cpu.pprof, metrics.txt, metrics-series.txt
 
-`cpu.pprof`: gzipped pprof protobuf from `runsc debug --profile-cpu` of the Sentry while the traced workload ran. `metrics.txt`: gVisor metrics in Prometheus text format.
+`cpu.pprof`: gzipped pprof protobuf from `runsc debug --profile-cpu` of the Sentry while the traced workload ran. `metrics.txt`: gVisor metrics in Prometheus text format. `metrics-series.txt`: repeated `runsc export-metrics` snapshots taken every half second while the workload ran, concatenated. Each sample keeps its millisecond timestamp, and the app groups samples by timestamp to draw graphs. When it is present, the app uses it in place of `metrics.txt`.

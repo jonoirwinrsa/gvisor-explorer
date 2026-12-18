@@ -7,7 +7,7 @@ mod simple;
 
 pub mod help;
 
-pub use metrics::{parse_metrics, Metric, Sample};
+pub use metrics::{parse_metrics, rate, Metric, Sample};
 pub use probe::{parse_probe, ProbeResult};
 
 pub const MAX_FILE_BYTES: usize = 32 * 1024 * 1024;

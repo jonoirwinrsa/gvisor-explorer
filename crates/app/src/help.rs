@@ -196,7 +196,8 @@ pub mod syscalls {
     pub const ERRNO_FILTER: &str = "Show only calls that failed with this error code.";
     pub const PROBLEMS: &str = "Show only syscalls gVisor lists as partly supported or unimplemented: the places where the app may behave differently than on Linux.";
     pub const SEARCH: &str = "Filter rows by syscall name.";
-    pub const TIMELINE: &str = "One lane per thread; each bar is one syscall, from entry to exit, coloured by family.\n\n- Zoom: scroll or pinch, around the pointer.\n- Pan: drag.\n- Reset: double-click.\n- Select: click a bar to select its syscall.";
+    pub const ZOOM_HINT: &str = "Scroll or pinch over the bars to zoom, drag to pan.";
+    pub const TIMELINE: &str = "One lane per thread; each bar is one syscall, from entry to exit, coloured by family.\n\n- Zoom: scroll or pinch over the bars, around the pointer.\n- Pan: drag, or scroll sideways.\n- Scroll lanes: scroll over the thread names.\n- Reset: double-click, or Reset zoom.\n- Select: click a bar to select its syscall.";
     pub const TREEMAP: &str = "Time spent in syscalls, grouped by family. The area of each box is its total time, so the biggest costs stand out.\n\nLong blocking calls (futex, epoll_pwait) dominate in most programs. That time is waiting, not overhead.";
     pub const UNTIMED: &str = "No timings in this trace, so the treemap uses call counts instead of time.";
 }
@@ -250,6 +251,8 @@ pub mod perf {
 }
 
 pub mod metrics {
+    pub const GRAPH: &str = "Every snapshot of this metric taken while the workload ran, summed over its label combinations.\n\nFor a counter, the top graph is the rate (the change between snapshots divided by the time between them), and the bottom one is the running total gVisor reports.\n\nHover a graph to read a value.";
+    pub const NO_GRAPH: &str = "Only one snapshot of this metric, so there is nothing to graph. Bundles from capture.sh record a series in metrics-series.txt.";
     pub const INTRO: &str = "gVisor's own counters and gauges for the run, exported in Prometheus format.\n\nThey count things the Sentry does internally: syscalls, file opens through the Gofer, network packets, memory.\n\nSearch by name or label; metrics with a short explanation are marked.";
     pub const NAME: &str = "Metric name. gVisor's metrics start with one of these prefixes:\n- meta_: about the sandbox\n- sentry_ / netstack_ / fs_: subsystem counters";
     pub const KIND: &str =
