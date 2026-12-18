@@ -1,0 +1,45 @@
+D1218 11:06:19.777095       1 config.go:754] Config.NVProxyAllowedDriverCapabilities (--nvproxy-allowed-driver-capabilities): utility,compute
+D1218 11:06:19.777096       1 config.go:754] Config.NVProxyAllowUnsupportedDriver (--nvproxy-allow-unsupported-driver): false
+D1218 11:06:19.777097       1 config.go:754] Config.TPUProxy (--tpuproxy): false
+I1218 11:06:19.806657       1 strace.go:600] [   1:   1] python3 X set_tid_address(0xfd47c04bd0f0) = 1 (0x1) (542ns)
+I1218 11:06:19.806660       1 strace.go:565] [   1:   1] python3 E set_robust_list(0xfd47c04bd100, 0x18)
+I1218 11:06:19.806663       1 strace.go:603] [   1:   1] python3 X set_robust_list(0xfd47c04bd100, 0x18) = 0 (0x0) (333ns)
+I1218 11:06:19.806689       1 strace.go:571] [   1:   1] python3 E rseq(0xfd47c04bd740, 0x20, 0x0, 0xd428bc00)
+I1218 11:06:19.806696       1 compat.go:130] Unsupported syscall rseq(0xffffffffffffffda,0x20,0x0,0xd428bc00,0xfd47c04c7000,0x20). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/rseq for more information.
+I1218 11:06:19.806701       1 strace.go:609] [   1:   1] python3 X rseq(0xfd47c04bd740, 0x20, 0x0, 0xd428bc00) = -1 errno=38 (invalid system call number) (10.166µs)
+I1218 11:06:19.806723       1 strace.go:568] [   1:   1] python3 E mprotect(0xfd47bfe2c000, 0x4000, 0x1)
+I1218 11:06:19.806731       1 strace.go:606] [   1:   1] python3 X mprotect(0xfd47bfe2c000, 0x4000, 0x1) = 0 (0x0) (4.917µs)
+I1218 11:06:19.806748       1 strace.go:568] [   1:   1] python3 E mprotect(0xfd47bfc7f000, 0x1000, 0x1)
+I1218 11:06:19.972740       1 strace.go:565] [   1:   1] python3 E clock_gettime(0x1, 0xfdffd9b07db8)
+I1218 11:06:19.972743       1 strace.go:603] [   1:   1] python3 X clock_gettime(0x1, 0xfdffd9b07db8 {sec=0 nsec=192600625}) = 0 (0x0) (250ns)
+I1218 11:06:19.972789       1 strace.go:565] [   1:   1] python3 E io_uring_setup(0x0, 0x0)
+I1218 11:06:19.972794       1 strace.go:603] [   1:   1] python3 X io_uring_setup(0x0, 0x0) = -1 errno=38 (invalid system call number) (375ns)
+I1218 11:06:19.972801       1 strace.go:565] [   1:   1] python3 E clock_gettime(0x1, 0xfdffd9b08418)
+I1218 11:06:19.972804       1 strace.go:603] [   1:   1] python3 X clock_gettime(0x1, 0xfdffd9b08418 {sec=0 nsec=192661250}) = 0 (0x0) (709ns)
+I1218 11:06:19.972812       1 strace.go:574] [   1:   1] python3 E perf_event_open(0x0, 0x0, 0x0, 0x0, 0x0)
+I1218 11:06:19.972821       1 compat.go:130] Unsupported syscall perf_event_open(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/perf_event_open for more information.
+I1218 11:06:19.972828       1 strace.go:612] [   1:   1] python3 X perf_event_open(0x0, 0x0, 0x0, 0x0, 0x0) = -1 errno=19 (no such device) (12.666µs)
+I1218 11:06:19.972834       1 strace.go:568] [   1:   1] python3 E bpf(0x0, 0x0, 0x0)
+I1218 11:06:19.972837       1 strace.go:606] [   1:   1] python3 X bpf(0x0, 0x0, 0x0) = -1 errno=1 (operation not permitted) (541ns)
+I1218 11:06:19.972842       1 strace.go:562] [   1:   1] python3 E userfaultfd(0x0)
+I1218 11:06:19.972845       1 compat.go:130] Unsupported syscall userfaultfd(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/userfaultfd for more information.
+I1218 11:06:19.972848       1 strace.go:600] [   1:   1] python3 X userfaultfd(0x0) = -1 errno=38 (invalid system call number) (3.584µs)
+I1218 11:06:19.972854       1 strace.go:574] [   1:   1] python3 E kcmp(0x0, 0x0, 0x0, 0x0, 0x0)
+I1218 11:06:19.972856       1 strace.go:612] [   1:   1] python3 X kcmp(0x0, 0x0, 0x0, 0x0, 0x0) = -1 errno=1 (operation not permitted) (250ns)
+I1218 11:06:19.972861       1 strace.go:577] [   1:   1] python3 E sys_440(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0)
+I1218 11:06:19.972864       1 compat.go:130] Unsupported syscall sys_440(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/sys_440 for more information.
+I1218 11:06:19.972867       1 strace.go:615] [   1:   1] python3 X sys_440(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0) = -1 errno=38 (invalid system call number) (3.834µs)
+I1218 11:06:19.972872       1 strace.go:565] [   1:   1] python3 E fanotify_init(0x0, 0x0)
+I1218 11:06:19.972874       1 compat.go:130] Unsupported syscall fanotify_init(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/fanotify_init for more information.
+I1218 11:06:19.972877       1 strace.go:603] [   1:   1] python3 X fanotify_init(0x0, 0x0) = -1 errno=38 (invalid system call number) (3.042µs)
+I1218 11:06:19.972881       1 strace.go:565] [   1:   1] python3 E pidfd_open(0x0, 0x0)
+I1218 11:06:19.972884       1 strace.go:603] [   1:   1] python3 X pidfd_open(0x0, 0x0) = -1 errno=22 (invalid argument) (208ns)
+I1218 11:06:19.972888       1 strace.go:577] [   1:   1] python3 E sys_447(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0)
+I1218 11:06:19.972890       1 compat.go:130] Unsupported syscall sys_447(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/sys_447 for more information.
+I1218 11:06:19.972894       1 strace.go:615] [   1:   1] python3 X sys_447(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0) = -1 errno=38 (invalid system call number) (2.833µs)
+I1218 11:06:19.972898       1 strace.go:577] [   1:   1] python3 E sys_9999(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0)
+I1218 11:06:19.972902       1 compat.go:130] Unsupported syscall sys_9999(0xffffffffffffffda,0x0,0x0,0x0,0x0,0xc4b67a2ea9e9a2c0). It is likely that you can safely ignore this message and that this is not the cause of any error. Please, refer to https://gvisor.dev/c/linux/arm64/sys_9999 for more information.
+I1218 11:06:19.972905       1 strace.go:615] [   1:   1] python3 X sys_9999(0x0, 0x0, 0x0, 0x0, 0x0, 0xc4b67a2ea9e9a2c0) = -1 errno=38 (invalid system call number) (4.791µs)
+I1218 11:06:19.972913       1 strace.go:571] [   1:   1] python3 E openat(AT_FDCWD /, 0xfd47bf12a950 /nonexistent/file, O_RDONLY|O_CLOEXEC, 0o0)
+I1218 11:06:19.972918       1 strace.go:609] [   1:   1] python3 X openat(AT_FDCWD /, 0xfd47bf12a950 /nonexistent/file, O_RDONLY|O_CLOEXEC, 0o0) = -1 errno=2 (no such file or directory) (3.292µs)
+I1218 11:06:19.972928       1 strace.go:571] [   1:   1] python3 E openat(AT_FDCWD /, 0xfd47bf12a950 /proc/self/mountinfo, O_RDONLY|O_CLOEXEC, 0o0)

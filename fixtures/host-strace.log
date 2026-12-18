@@ -1,0 +1,300 @@
+8787  11:07:11.911393 futex(0x61f1d7fab160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000030>
+8737  11:07:11.911452 <... futex resumed>) = 0 <0.000403>
+8787  11:07:11.911464 statx(31, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL,  <unfinished ...>
+8737  11:07:11.911497 futex(0x61f1d7fab160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8787  11:07:11.911533 <... statx resumed>{stx_mask=STATX_ALL|STATX_MNT_ID|0x8000, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0644, stx_size=13, ...}) = 0 <0.000041>
+8738  11:07:11.911554 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.001088>
+8738  11:07:11.911570 epoll_pwait(17,  <unfinished ...>
+8787  11:07:11.911591 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000048>
+8735  11:07:11.911718 <... nanosleep resumed>NULL) = 0 <0.000690>
+8787  11:07:11.911760 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:11.911767 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:11.914269 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.002688>
+8735  11:07:11.914305 <... nanosleep resumed>NULL) = 0 <0.002527>
+8738  11:07:11.914423 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8735  11:07:11.914454 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:11.914529 <... futex resumed>) = 1 <0.000083>
+8787  11:07:11.914545 <... futex resumed>) = 0 <0.002778>
+8787  11:07:11.914626 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8738  11:07:11.914641 epoll_pwait(17, [], 128, 1, NULL, 0) = 0 <0.001291>
+8738  11:07:11.916008 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8787  11:07:11.916102 <... futex resumed>) = 0 <0.001461>
+8738  11:07:11.916128 <... futex resumed>) = 1 <0.000102>
+8787  11:07:11.916168 futex(0x61f1d7fab160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000011>
+8787  11:07:11.916218 epoll_pwait(17,  <unfinished ...>
+8738  11:07:11.916226 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:11.916242 <... futex resumed>) = 0 <0.004738>
+8737  11:07:11.916269 futex(0x61f1d7fab160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:11.917485 <... nanosleep resumed>NULL) = 0 <0.003003>
+8735  11:07:11.917584 futex(0x23db9e0, FUTEX_WAIT_PRIVATE, 0, {tv_sec=0, tv_nsec=94129166} <unfinished ...>
+8787  11:07:12.014999 <... epoll_pwait resumed>[], 128, 95, NULL, 0) = 0 <0.098767>
+8735  11:07:12.015043 <... futex resumed>) = -1 ETIMEDOUT (Connection timed out) <0.097410>
+8787  11:07:12.015058 futex(0x61f1d7fab160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000008>
+8787  11:07:12.015101 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8737  11:07:12.015104 <... futex resumed>) = 0 <0.098830>
+8735  11:07:12.015106 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8787  11:07:12.015130 <... futex resumed>) = 1 <0.000026>
+8787  11:07:12.015145 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8737  11:07:12.015149 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000010>
+8737  11:07:12.015170 epoll_pwait(17,  <unfinished ...>
+8787  11:07:12.015183 <... futex resumed>) = 0 <0.000033>
+8738  11:07:12.015257 <... futex resumed>) = 0 <0.099024>
+8787  11:07:12.015267 fallocate(13, FALLOC_FL_KEEP_SIZE|FALLOC_FL_PUNCH_HOLE, 1388544, 4096 <unfinished ...>
+8735  11:07:12.015274 <... nanosleep resumed>NULL) = 0 <0.000154>
+8738  11:07:12.015280 futex(0x61f1d82d1160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8735  11:07:12.015284 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:12.015295 <... futex resumed>) = 1 <0.000013>
+8782  11:07:12.015331 <... futex resumed>) = 0 <0.207129>
+8787  11:07:12.015351 <... fallocate resumed>) = 0 <0.000081>
+8738  11:07:12.015366 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8782  11:07:12.015379 futex(0x61f1d82d1160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8787  11:07:12.015398 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:12.015404 <... nanosleep resumed>NULL) = 0 <0.000114>
+8738  11:07:12.015412 <... futex resumed>) = 1 <0.000042>
+8738  11:07:12.015435 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.015443 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:12.015479 <... futex resumed>) = 1 <0.000039>
+8738  11:07:12.015527 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000032>
+8738  11:07:12.015602 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000092>
+8735  11:07:12.015702 <... nanosleep resumed>NULL) = 0 <0.000250>
+8738  11:07:12.015773 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.015787 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:12.015811 <... futex resumed>) = 1 <0.000028>
+8738  11:07:12.015841 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000003>
+8738  11:07:12.015875 statx(31, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID|0x8000, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0644, stx_size=13, ...}) = 0 <0.000005>
+8738  11:07:12.015901 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000002>
+8738  11:07:12.015929 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000009>
+8738  11:07:12.015946 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8787  11:07:12.015980 <... futex resumed>) = 0 <0.000579>
+8787  11:07:12.015990 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.016303 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.001129>
+8737  11:07:12.016319 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000003>
+8787  11:07:12.016335 <... futex resumed>) = 0 <0.000343>
+8737  11:07:12.016339 epoll_pwait(17,  <unfinished ...>
+8787  11:07:12.016346 write(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000004>
+8787  11:07:12.016359 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.016362 <... epoll_pwait resumed>[{events=EPOLLIN, data={u32=0, u64=0}}], 128, 249, NULL, 0) = 1 <0.000021>
+8737  11:07:12.016368 read(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000002>
+8737  11:07:12.016375 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000002>
+8787  11:07:12.016384 <... futex resumed>) = 0 <0.000023>
+8737  11:07:12.016385 epoll_pwait(17,  <unfinished ...>
+8787  11:07:12.016390 write(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000002>
+8787  11:07:12.016397 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.016399 <... epoll_pwait resumed>[{events=EPOLLIN, data={u32=0, u64=0}}], 128, 99, NULL, 0) = 1 <0.000012>
+8737  11:07:12.016403 read(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000001>
+8737  11:07:12.016410 epoll_pwait(17,  <unfinished ...>
+8735  11:07:12.019036 <... nanosleep resumed>NULL) = 0 <0.003241>
+8735  11:07:12.019081 futex(0x23db9e0, FUTEX_WAIT_PRIVATE, 0, {tv_sec=0, tv_nsec=41313583} <unfinished ...>
+8737  11:07:12.064535 <... epoll_pwait resumed>[], 128, 43, NULL, 0) = 0 <0.048115>
+8737  11:07:12.064578 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000006>
+8787  11:07:12.064628 <... futex resumed>) = 0 <0.048228>
+8737  11:07:12.064631 epoll_pwait(17,  <unfinished ...>
+8787  11:07:12.064638 write(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000032>
+8787  11:07:12.064701 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.064723 <... epoll_pwait resumed>[{events=EPOLLIN, data={u32=0, u64=0}}], 128, 201, NULL, 0) = 1 <0.000089>
+8737  11:07:12.064737 read(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000001>
+8737  11:07:12.064748 epoll_pwait(17,  <unfinished ...>
+8735  11:07:12.065512 <... futex resumed>) = -1 ETIMEDOUT (Connection timed out) <0.046421>
+8735  11:07:12.065559 nanosleep({tv_sec=0, tv_nsec=20000}, NULL) = 0 <0.000083>
+8735  11:07:12.065702 futex(0x23db9e0, FUTEX_WAIT_PRIVATE, 0, {tv_sec=0, tv_nsec=50233750} <unfinished ...>
+8737  11:07:12.121026 <... epoll_pwait resumed>[], 128, 51, NULL, 0) = 0 <0.056262>
+8735  11:07:12.121078 <... futex resumed>) = -1 ETIMEDOUT (Connection timed out) <0.055367>
+8737  11:07:12.121129 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000018>
+8787  11:07:12.121240 <... futex resumed>) = 0 <0.056519>
+8737  11:07:12.121337 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8787  11:07:12.121367 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8737  11:07:12.121426 <... futex resumed>) = 1 <0.000080>
+8735  11:07:12.121432 getpid( <unfinished ...>
+8787  11:07:12.121462 <... futex resumed>) = 1 <0.000090>
+8735  11:07:12.121479 <... getpid resumed>) = 1 <0.000033>
+8738  11:07:12.121488 <... futex resumed>) = 0 <0.105540>
+8735  11:07:12.121495 tgkill(1, 4, SIGURG <unfinished ...>
+8738  11:07:12.121514 futex(0x61f1d82d1160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8787  11:07:12.121550 nanosleep({tv_sec=0, tv_nsec=3000},  <unfinished ...>
+8782  11:07:12.121583 <... futex resumed>) = 0 <0.106199>
+8738  11:07:12.121588 <... futex resumed>) = 1 <0.000063>
+8737  11:07:12.121599 --- SIGURG {si_signo=SIGURG, si_code=SI_TKILL, si_pid=1, si_uid=0} ---
+8735  11:07:12.121629 <... tgkill resumed>) = 0 <0.000130>
+8787  11:07:12.121652 <... nanosleep resumed>NULL) = 0 <0.000079>
+8782  11:07:12.121657 epoll_pwait(17,  <unfinished ...>
+8738  11:07:12.121669 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.121676 rt_sigreturn({mask=[]} <unfinished ...>
+8735  11:07:12.121689 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8787  11:07:12.121699 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.121718 <... rt_sigreturn resumed>) = 9 <0.000034>
+8737  11:07:12.121882 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8735  11:07:12.121899 <... nanosleep resumed>NULL) = 0 <0.000203>
+8735  11:07:12.121911 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.121950 <... futex resumed>) = 1 <0.000057>
+8737  11:07:12.121987 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000007>
+8737  11:07:12.122037 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000005>
+8737  11:07:12.122062 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8787  11:07:12.122086 <... futex resumed>) = 0 <0.000383>
+8735  11:07:12.122096 <... nanosleep resumed>NULL) = 0 <0.000177>
+8737  11:07:12.122109 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable) <0.000039>
+8737  11:07:12.122126 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000021>
+8737  11:07:12.122159 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000004>
+8737  11:07:12.122267 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000099>
+8787  11:07:12.122386 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8735  11:07:12.122394 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.122439 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8787  11:07:12.122460 <... futex resumed>) = 1 <0.000067>
+8787  11:07:12.122478 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8738  11:07:12.122500 <... futex resumed>) = 0 <0.000824>
+8737  11:07:12.122510 <... futex resumed>) = 1 <0.000062>
+8737  11:07:12.122541 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000}) = 0 <0.000030>
+8738  11:07:12.122586 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:12.122598 <... nanosleep resumed>NULL) = 0 <0.000195>
+8737  11:07:12.122627 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.122683 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.122722 <... futex resumed>) = 1 <0.000044>
+8782  11:07:12.122729 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.001068>
+8782  11:07:12.122765 epoll_pwait(17,  <unfinished ...>
+8737  11:07:12.122774 statx(31, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL, {stx_mask=STATX_ALL|STATX_MNT_ID|0x8000, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0644, stx_size=13, ...}) = 0 <0.000012>
+8735  11:07:12.122867 <... nanosleep resumed>NULL) = 0 <0.000174>
+8737  11:07:12.122875 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000013>
+8735  11:07:12.122894 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.122933 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000007>
+8738  11:07:12.122950 <... futex resumed>) = 0 <0.000358>
+8737  11:07:12.122960 futex(0x61f1d7fab160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8738  11:07:12.122969 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8782  11:07:12.125541 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.002766>
+8735  11:07:12.125557 <... nanosleep resumed>NULL) = 0 <0.002656>
+8782  11:07:12.125583 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000010>
+8738  11:07:12.125623 <... futex resumed>) = 0 <0.002650>
+8735  11:07:12.125628 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8782  11:07:12.125640 epoll_pwait(17,  <unfinished ...>
+8738  11:07:12.125646 write(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000016>
+8782  11:07:12.125678 <... epoll_pwait resumed>[{events=EPOLLIN, data={u32=0, u64=0}}], 128, 26930, NULL, 0) = 1 <0.000034>
+8738  11:07:12.125693 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8782  11:07:12.125700 read(18, "\1\0\0\0\0\0\0\0", 8) = 8 <0.000004>
+8782  11:07:12.125715 epoll_pwait(17, [], 128, 1, NULL, 0) = 0 <0.001129>
+8782  11:07:12.126986 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000023>
+8738  11:07:12.127033 <... futex resumed>) = 0 <0.001335>
+8782  11:07:12.127042 epoll_pwait(17,  <unfinished ...>
+8738  11:07:12.127062 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:12.128643 <... nanosleep resumed>NULL) = 0 <0.003002>
+8735  11:07:12.128701 futex(0x23db9e0, FUTEX_WAIT_PRIVATE, 0, {tv_sec=0, tv_nsec=94241292} <unfinished ...>
+8782  11:07:12.224682 <... epoll_pwait resumed>[], 128, 95, NULL, 0) = 0 <0.097613>
+8782  11:07:12.224862 futex(0x61f1d8000160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000015>
+8782  11:07:12.224951 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8738  11:07:12.224961 <... futex resumed>) = 0 <0.097895>
+8738  11:07:12.224978 futex(0x61f1d7fab160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8782  11:07:12.224998 <... futex resumed>) = 1 <0.000039>
+8738  11:07:12.225030 <... futex resumed>) = 1 <0.000047>
+8782  11:07:12.225265 futex(0x23db9e0, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8738  11:07:12.225305 sched_yield( <unfinished ...>
+8782  11:07:12.225322 <... futex resumed>) = 1 <0.000043>
+8782  11:07:12.225334 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000}) = 0 <0.000077>
+8738  11:07:12.225451 <... sched_yield resumed>) = 0 <0.000140>
+8737  11:07:12.225465 <... futex resumed>) = 0 <0.102501>
+8737  11:07:12.225486 epoll_pwait(17,  <unfinished ...>
+8735  11:07:12.225499 <... futex resumed>) = 0 <0.096783>
+8782  11:07:12.225554 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8738  11:07:12.225571 nanosleep({tv_sec=0, tv_nsec=3000},  <unfinished ...>
+8735  11:07:12.225594 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8738  11:07:12.225648 <... nanosleep resumed>NULL) = 0 <0.000066>
+8738  11:07:12.225664 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000018>
+8738  11:07:12.225711 fallocate(13, FALLOC_FL_KEEP_SIZE|FALLOC_FL_PUNCH_HOLE, 1388544, 4096 <unfinished ...>
+8787  11:07:12.225760 <... futex resumed>) = 0 <0.103276>
+8782  11:07:12.225775 <... futex resumed>) = 1 <0.000215>
+8738  11:07:12.225810 <... fallocate resumed>) = 0 <0.000085>
+8735  11:07:12.225824 <... nanosleep resumed>NULL) = 0 <0.000223>
+8787  11:07:12.225844 futex(0x61f1d8383960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8782  11:07:12.225850 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8794  11:07:12.225870 <... futex resumed>) = 0 <0.417729>
+8787  11:07:12.225876 <... futex resumed>) = 1 <0.000027>
+8782  11:07:12.225880 <... futex resumed>) = 1 <0.000026>
+8738  11:07:12.225897 futex(0x61f1d8000160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:12.225909 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8794  11:07:12.225926 futex(0x61f1d8383960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8787  11:07:12.225933 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8782  11:07:12.225949 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000012>
+8782  11:07:12.225992 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000011>
+8782  11:07:12.226039 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8735  11:07:12.226048 <... nanosleep resumed>NULL) = 0 <0.000129>
+8735  11:07:12.226076 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8782  11:07:12.226095 <... futex resumed>) = 0 <0.000047>
+8782  11:07:12.226107 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000011>
+8782  11:07:12.226150 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8735  11:07:12.226194 <... nanosleep resumed>NULL) = 0 <0.000111>
+8782  11:07:12.226211 <... futex resumed>) = 0 <0.000054>
+8782  11:07:12.226255 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.226261 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8782  11:07:12.226281 <... futex resumed>) = 1 <0.000020>
+8782  11:07:12.226305 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000012>
+8782  11:07:12.226353 statx(31, "", AT_STATX_SYNC_AS_STAT|AT_EMPTY_PATH, STATX_ALL,  <unfinished ...>
+8735  11:07:12.226372 <... nanosleep resumed>NULL) = 0 <0.000103>
+8782  11:07:12.226393 <... statx resumed>{stx_mask=STATX_ALL|STATX_MNT_ID|0x8000, stx_attributes=STATX_ATTR_MOUNT_ROOT, stx_mode=S_IFREG|0644, stx_size=13, ...}) = 0 <0.000025>
+8735  11:07:12.226414 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8782  11:07:12.226428 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000011>
+8782  11:07:12.226472 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000007>
+8787  11:07:12.226496 <... futex resumed>) = 0 <0.000559>
+8782  11:07:12.226501 futex(0x61f1d82d1160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8787  11:07:12.226513 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.226568 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.001076>
+8737  11:07:12.226583 epoll_pwait(17,  <unfinished ...>
+8735  11:07:12.230145 <... nanosleep resumed>NULL) = 0 <0.003722>
+8737  11:07:12.230172 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.003585>
+8737  11:07:12.230190 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8735  11:07:12.230202 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8787  11:07:12.230221 <... futex resumed>) = 0 <0.003703>
+8737  11:07:12.230233 <... futex resumed>) = 1 <0.000038>
+8787  11:07:12.230253 futex(0x61f1d82d1160, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8737  11:07:12.230264 epoll_pwait(17,  <unfinished ...>
+8787  11:07:12.230273 <... futex resumed>) = 1 <0.000015>
+8782  11:07:12.230278 <... futex resumed>) = 0 <0.003773>
+8787  11:07:12.230297 futex(0x61f1d7fab960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8782  11:07:12.230302 futex(0x61f1d82d1160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8735  11:07:12.232941 <... nanosleep resumed>NULL) = 0 <0.002726>
+8735  11:07:12.233003 futex(0x23db9e0, FUTEX_WAIT_PRIVATE, 0, {tv_sec=0, tv_nsec=93484167} <unfinished ...>
+8737  11:07:12.331278 <... epoll_pwait resumed>[], 128, 96, NULL, 0) = 0 <0.100996>
+8735  11:07:12.331358 <... futex resumed>) = -1 ETIMEDOUT (Connection timed out) <0.098341>
+8737  11:07:12.331428 futex(0x61f1d82d1160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000015>
+8735  11:07:12.331511 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8782  11:07:12.331551 <... futex resumed>) = 0 <0.101243>
+8737  11:07:12.331571 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8782  11:07:12.331634 futex(0x61f1d7fab960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8737  11:07:12.331643 <... futex resumed>) = 1 <0.000066>
+8735  11:07:12.331654 <... nanosleep resumed>NULL) = 0 <0.000118>
+8787  11:07:12.331688 <... futex resumed>) = 0 <0.101385>
+8782  11:07:12.331704 <... futex resumed>) = 1 <0.000062>
+8737  11:07:12.331711 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8735  11:07:12.331732 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8787  11:07:12.331753 epoll_pwait(17,  <unfinished ...>
+8782  11:07:12.331774 futex(0x61f1d82d1160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.331788 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable) <0.000064>
+8737  11:07:12.331863 futex(0x61f1d82d1160, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000010>
+8782  11:07:12.331915 <... futex resumed>) = 0 <0.000135>
+8737  11:07:12.331931 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.331939 <... nanosleep resumed>NULL) = 0 <0.000199>
+8782  11:07:12.331999 nanosleep({tv_sec=0, tv_nsec=3000},  <unfinished ...>
+8737  11:07:12.332040 <... futex resumed>) = 1 <0.000101>
+8735  11:07:12.332054 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.332104 futex(0xfffecf3d4100, FUTEX_WAKE, 1) = 1 <0.000108>
+8737  11:07:12.332255 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000} <unfinished ...>
+8782  11:07:12.332284 <... nanosleep resumed>NULL) = 0 <0.000260>
+8735  11:07:12.332295 <... nanosleep resumed>NULL) = 0 <0.000232>
+8782  11:07:12.332330 futex(0x61f1d8383960, FUTEX_WAKE_PRIVATE, 1 <unfinished ...>
+8737  11:07:12.332348 <... futex resumed>) = -1 EAGAIN (Resource temporarily unavailable) <0.000068>
+8735  11:07:12.332375 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8794  11:07:12.332399 <... futex resumed>) = 0 <0.106467>
+8782  11:07:12.332414 <... futex resumed>) = 1 <0.000075>
+8737  11:07:12.332423 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8794  11:07:12.332432 futex(0x61f1d8383960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8782  11:07:12.332442 fallocate(13, FALLOC_FL_KEEP_SIZE|FALLOC_FL_PUNCH_HOLE, 1388544, 4096 <unfinished ...>
+8737  11:07:12.332469 <... futex resumed>) = 1 <0.000039>
+8737  11:07:12.332504 futex(0xfffece3d4fa0, FUTEX_WAIT, 0, {tv_sec=0, tv_nsec=10000000}) = -1 EAGAIN (Resource temporarily unavailable) <0.000009>
+8782  11:07:12.332542 <... fallocate resumed>) = 0 <0.000092>
+8737  11:07:12.332558 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8735  11:07:12.332566 <... nanosleep resumed>NULL) = 0 <0.000180>
+8737  11:07:12.332589 <... futex resumed>) = 1 <0.000025>
+8735  11:07:12.332598 nanosleep({tv_sec=0, tv_nsec=20000},  <unfinished ...>
+8737  11:07:12.332654 futex(0x61f1d8383960, FUTEX_WAKE_PRIVATE, 1) = 1 <0.000009>
+8737  11:07:12.332686 futex(0xfffecf3d4100, FUTEX_WAKE, 1 <unfinished ...>
+8782  11:07:12.332695 futex(0x61f1d82d1160, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8794  11:07:12.332710 <... futex resumed>) = 0 <0.000272>
+8794  11:07:12.332763 futex(0x61f1d8383960, FUTEX_WAIT_PRIVATE, 0, NULL <unfinished ...>
+8737  11:07:12.332773 <... futex resumed>) = 1 <0.000081>
+8735  11:07:12.332791 <... nanosleep resumed>NULL) = 0 <0.000183>
+8787  11:07:12.332869 <... epoll_pwait resumed>[], 128, 1, NULL, 0) = 0 <0.001108>

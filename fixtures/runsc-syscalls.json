@@ -1,0 +1,3659 @@
+{
+  "linux": {
+    "amd64": {
+      "syscalls": {
+        "0": {
+          "name": "read",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "1": {
+          "name": "write",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "10": {
+          "name": "mprotect",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "100": {
+          "name": "times",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "101": {
+          "name": "ptrace",
+          "support": "Partial Support",
+          "note": "Options PTRACE_PEEKSIGINFO, PTRACE_SECCOMP_GET_FILTER not supported."
+        },
+        "102": {
+          "name": "getuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "103": {
+          "name": "syslog",
+          "support": "Partial Support",
+          "note": "Outputs a dummy message for security reasons."
+        },
+        "104": {
+          "name": "getgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "105": {
+          "name": "setuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "106": {
+          "name": "setgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "107": {
+          "name": "geteuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "108": {
+          "name": "getegid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "109": {
+          "name": "setpgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "11": {
+          "name": "munmap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "110": {
+          "name": "getppid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "111": {
+          "name": "getpgrp",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "112": {
+          "name": "setsid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "113": {
+          "name": "setreuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "114": {
+          "name": "setregid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "115": {
+          "name": "getgroups",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "116": {
+          "name": "setgroups",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "117": {
+          "name": "setresuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "118": {
+          "name": "getresuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "119": {
+          "name": "setresgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "12": {
+          "name": "brk",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "120": {
+          "name": "getresgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "121": {
+          "name": "getpgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "122": {
+          "name": "setfsuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "123": {
+          "name": "setfsgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "124": {
+          "name": "getsid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "125": {
+          "name": "capget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "126": {
+          "name": "capset",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "127": {
+          "name": "rt_sigpending",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "128": {
+          "name": "rt_sigtimedwait",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "129": {
+          "name": "rt_sigqueueinfo",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "13": {
+          "name": "rt_sigaction",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "130": {
+          "name": "rt_sigsuspend",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "131": {
+          "name": "sigaltstack",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "132": {
+          "name": "utime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "133": {
+          "name": "mknod",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "134": {
+          "name": "uselib",
+          "support": "Unimplemented",
+          "note": "Obsolete; Returns \"invalid system call number\"."
+        },
+        "135": {
+          "name": "personality",
+          "support": "Partial Support",
+          "note": "Only setting no-op personality bits and retrieving them are supported."
+        },
+        "136": {
+          "name": "ustat",
+          "support": "Unimplemented",
+          "note": "Needs filesystem support.; Returns \"invalid system call number\"."
+        },
+        "137": {
+          "name": "statfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "138": {
+          "name": "fstatfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "139": {
+          "name": "sysfs",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/165"
+          ]
+        },
+        "14": {
+          "name": "rt_sigprocmask",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "140": {
+          "name": "getpriority",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "141": {
+          "name": "setpriority",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "142": {
+          "name": "sched_setparam",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "143": {
+          "name": "sched_getparam",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "144": {
+          "name": "sched_setscheduler",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "145": {
+          "name": "sched_getscheduler",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "146": {
+          "name": "sched_get_priority_max",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "147": {
+          "name": "sched_get_priority_min",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "148": {
+          "name": "sched_rr_get_interval",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\"."
+        },
+        "149": {
+          "name": "mlock",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "15": {
+          "name": "rt_sigreturn",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "150": {
+          "name": "munlock",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "151": {
+          "name": "mlockall",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "152": {
+          "name": "munlockall",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "153": {
+          "name": "vhangup",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TTY_CONFIG; \"invalid system call number\" otherwise."
+        },
+        "154": {
+          "name": "modify_ldt",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\"."
+        },
+        "155": {
+          "name": "pivot_root",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "156": {
+          "name": "_sysctl",
+          "support": "Unimplemented",
+          "note": "Deprecated. Use /proc/sys instead.; Returns \"operation not permitted\"."
+        },
+        "157": {
+          "name": "prctl",
+          "support": "Partial Support",
+          "note": "Not all options are supported."
+        },
+        "158": {
+          "name": "arch_prctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "159": {
+          "name": "adjtimex",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "16": {
+          "name": "ioctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "160": {
+          "name": "setrlimit",
+          "support": "Partial Support",
+          "note": "Not all rlimits are enforced."
+        },
+        "161": {
+          "name": "chroot",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "162": {
+          "name": "sync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "163": {
+          "name": "acct",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_PACCT; \"invalid system call number\" otherwise."
+        },
+        "164": {
+          "name": "settimeofday",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "165": {
+          "name": "mount",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "166": {
+          "name": "umount2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "167": {
+          "name": "swapon",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "168": {
+          "name": "swapoff",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "169": {
+          "name": "reboot",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_BOOT; \"invalid system call number\" otherwise."
+        },
+        "17": {
+          "name": "pread64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "170": {
+          "name": "sethostname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "171": {
+          "name": "setdomainname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "172": {
+          "name": "iopl",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_RAWIO; \"invalid system call number\" otherwise."
+        },
+        "173": {
+          "name": "ioperm",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_RAWIO; \"invalid system call number\" otherwise."
+        },
+        "174": {
+          "name": "create_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "175": {
+          "name": "init_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "176": {
+          "name": "delete_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "177": {
+          "name": "get_kernel_syms",
+          "support": "Unimplemented",
+          "note": "Not supported in Linux \u003e 2.6.; Returns \"invalid system call number\"."
+        },
+        "178": {
+          "name": "query_module",
+          "support": "Unimplemented",
+          "note": "Not supported in Linux \u003e 2.6.; Returns \"invalid system call number\"."
+        },
+        "179": {
+          "name": "quotactl",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "18": {
+          "name": "pwrite64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "180": {
+          "name": "nfsservctl",
+          "support": "Unimplemented",
+          "note": "Removed after Linux 3.1.; Returns \"invalid system call number\"."
+        },
+        "181": {
+          "name": "getpmsg",
+          "support": "Unimplemented",
+          "note": "Not implemented in Linux.; Returns \"invalid system call number\"."
+        },
+        "182": {
+          "name": "putpmsg",
+          "support": "Unimplemented",
+          "note": "Not implemented in Linux.; Returns \"invalid system call number\"."
+        },
+        "183": {
+          "name": "afs_syscall",
+          "support": "Partial Support",
+          "note": "Test implementation."
+        },
+        "184": {
+          "name": "tuxcall",
+          "support": "Unimplemented",
+          "note": "Not implemented in Linux.; Returns \"invalid system call number\"."
+        },
+        "185": {
+          "name": "security",
+          "support": "Unimplemented",
+          "note": "Not implemented in Linux.; Returns \"invalid system call number\"."
+        },
+        "186": {
+          "name": "gettid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "187": {
+          "name": "readahead",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "188": {
+          "name": "setxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "189": {
+          "name": "lsetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "19": {
+          "name": "readv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "190": {
+          "name": "fsetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "191": {
+          "name": "getxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "192": {
+          "name": "lgetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "193": {
+          "name": "fgetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "194": {
+          "name": "listxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "195": {
+          "name": "llistxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "196": {
+          "name": "flistxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "197": {
+          "name": "removexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "198": {
+          "name": "lremovexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "199": {
+          "name": "fremovexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "2": {
+          "name": "open",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "20": {
+          "name": "writev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "200": {
+          "name": "tkill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "201": {
+          "name": "time",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "202": {
+          "name": "futex",
+          "support": "Partial Support",
+          "note": "Robust futexes not supported."
+        },
+        "203": {
+          "name": "sched_setaffinity",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "204": {
+          "name": "sched_getaffinity",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "205": {
+          "name": "set_thread_area",
+          "support": "Unimplemented",
+          "note": "Expected to return ENOSYS on 64-bit; Returns \"invalid system call number\"."
+        },
+        "206": {
+          "name": "io_setup",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "207": {
+          "name": "io_destroy",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "208": {
+          "name": "io_getevents",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "209": {
+          "name": "io_submit",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "21": {
+          "name": "access",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "210": {
+          "name": "io_cancel",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "211": {
+          "name": "get_thread_area",
+          "support": "Unimplemented",
+          "note": "Expected to return ENOSYS on 64-bit; Returns \"invalid system call number\"."
+        },
+        "212": {
+          "name": "lookup_dcookie",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "213": {
+          "name": "epoll_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "214": {
+          "name": "epoll_ctl_old",
+          "support": "Unimplemented",
+          "note": "Deprecated.; Returns \"invalid system call number\"."
+        },
+        "215": {
+          "name": "epoll_wait_old",
+          "support": "Unimplemented",
+          "note": "Deprecated.; Returns \"invalid system call number\"."
+        },
+        "216": {
+          "name": "remap_file_pages",
+          "support": "Unimplemented",
+          "note": "Deprecated since Linux 3.16.; Returns \"invalid system call number\"."
+        },
+        "217": {
+          "name": "getdents64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "218": {
+          "name": "set_tid_address",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "219": {
+          "name": "restart_syscall",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "22": {
+          "name": "pipe",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "220": {
+          "name": "semtimedop",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "221": {
+          "name": "fadvise64",
+          "support": "Partial Support",
+          "note": "The syscall is 'supported', but ignores all provided advice."
+        },
+        "222": {
+          "name": "timer_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "223": {
+          "name": "timer_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "224": {
+          "name": "timer_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "225": {
+          "name": "timer_getoverrun",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "226": {
+          "name": "timer_delete",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "227": {
+          "name": "clock_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "228": {
+          "name": "clock_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "229": {
+          "name": "clock_getres",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "23": {
+          "name": "select",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "230": {
+          "name": "clock_nanosleep",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "231": {
+          "name": "exit_group",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "232": {
+          "name": "epoll_wait",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "233": {
+          "name": "epoll_ctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "234": {
+          "name": "tgkill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "235": {
+          "name": "utimes",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "236": {
+          "name": "vserver",
+          "support": "Unimplemented",
+          "note": "Not implemented by Linux; Returns \"invalid system call number\"."
+        },
+        "237": {
+          "name": "mbind",
+          "support": "Partial Support",
+          "note": "Stub implementation. Only a single NUMA node is advertised, and mempolicy is ignored accordingly, but mbind() will succeed and has effects reflected by get_mempolicy.",
+          "urls": [
+            "gvisor.dev/issue/262"
+          ]
+        },
+        "238": {
+          "name": "set_mempolicy",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "239": {
+          "name": "get_mempolicy",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "24": {
+          "name": "sched_yield",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "240": {
+          "name": "mq_open",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "241": {
+          "name": "mq_unlink",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "242": {
+          "name": "mq_timedsend",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "243": {
+          "name": "mq_timedreceive",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "244": {
+          "name": "mq_notify",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "245": {
+          "name": "mq_getsetattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "246": {
+          "name": "kexec_load",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_BOOT; \"invalid system call number\" otherwise."
+        },
+        "247": {
+          "name": "waitid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "248": {
+          "name": "add_key",
+          "support": "Unimplemented",
+          "note": "Not available to user.; Returns \"permission denied\"."
+        },
+        "249": {
+          "name": "request_key",
+          "support": "Unimplemented",
+          "note": "Not available to user.; Returns \"permission denied\"."
+        },
+        "25": {
+          "name": "mremap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "250": {
+          "name": "keyctl",
+          "support": "Partial Support",
+          "note": "Only supports session keyrings with zero keys in them."
+        },
+        "251": {
+          "name": "ioprio_set",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "252": {
+          "name": "ioprio_get",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "253": {
+          "name": "inotify_init",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "254": {
+          "name": "inotify_add_watch",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "255": {
+          "name": "inotify_rm_watch",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "256": {
+          "name": "migrate_pages",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "257": {
+          "name": "openat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "258": {
+          "name": "mkdirat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "259": {
+          "name": "mknodat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "26": {
+          "name": "msync",
+          "support": "Partial Support",
+          "note": "Full data flush is not guaranteed at this time."
+        },
+        "260": {
+          "name": "fchownat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "261": {
+          "name": "futimesat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "262": {
+          "name": "newfstatat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "263": {
+          "name": "unlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "264": {
+          "name": "renameat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "265": {
+          "name": "linkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "266": {
+          "name": "symlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "267": {
+          "name": "readlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "268": {
+          "name": "fchmodat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "269": {
+          "name": "faccessat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "27": {
+          "name": "mincore",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox does not have access to this information. Reports all mapped pages are resident."
+        },
+        "270": {
+          "name": "pselect6",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "271": {
+          "name": "ppoll",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "272": {
+          "name": "unshare",
+          "support": "Partial Support",
+          "note": "Time, cgroup namespaces not supported."
+        },
+        "273": {
+          "name": "set_robust_list",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "274": {
+          "name": "get_robust_list",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "275": {
+          "name": "splice",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "276": {
+          "name": "tee",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "277": {
+          "name": "sync_file_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "278": {
+          "name": "vmsplice",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/138"
+          ]
+        },
+        "279": {
+          "name": "move_pages",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "28": {
+          "name": "madvise",
+          "support": "Partial Support",
+          "note": "Options MADV_DONTNEED, MADV_DONTFORK are supported. Other advice is ignored."
+        },
+        "280": {
+          "name": "utimensat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "281": {
+          "name": "epoll_pwait",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "282": {
+          "name": "signalfd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "283": {
+          "name": "timerfd_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "284": {
+          "name": "eventfd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "285": {
+          "name": "fallocate",
+          "support": "Partial Support",
+          "note": "Not all options are supported."
+        },
+        "286": {
+          "name": "timerfd_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "287": {
+          "name": "timerfd_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "288": {
+          "name": "accept4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "289": {
+          "name": "signalfd4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "29": {
+          "name": "shmget",
+          "support": "Partial Support",
+          "note": "Option SHM_HUGETLB is not supported."
+        },
+        "290": {
+          "name": "eventfd2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "291": {
+          "name": "epoll_create1",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "292": {
+          "name": "dup3",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "293": {
+          "name": "pipe2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "294": {
+          "name": "inotify_init1",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "295": {
+          "name": "preadv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "296": {
+          "name": "pwritev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "297": {
+          "name": "rt_tgsigqueueinfo",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "298": {
+          "name": "perf_event_open",
+          "support": "Unimplemented",
+          "note": "No support for perf counters; Returns \"no such device\"."
+        },
+        "299": {
+          "name": "recvmmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "3": {
+          "name": "close",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "30": {
+          "name": "shmat",
+          "support": "Partial Support",
+          "note": "Option SHM_RND is not supported."
+        },
+        "300": {
+          "name": "fanotify_init",
+          "support": "Unimplemented",
+          "note": "Needs CONFIG_FANOTIFY; Returns \"invalid system call number\"."
+        },
+        "301": {
+          "name": "fanotify_mark",
+          "support": "Unimplemented",
+          "note": "Needs CONFIG_FANOTIFY; Returns \"invalid system call number\"."
+        },
+        "302": {
+          "name": "prlimit64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "303": {
+          "name": "name_to_handle_at",
+          "support": "Unimplemented",
+          "note": "Not supported by gVisor filesystems; Returns \"operation not supported on transport endpoint\"."
+        },
+        "304": {
+          "name": "open_by_handle_at",
+          "support": "Unimplemented",
+          "note": "Not supported by gVisor filesystems; Returns \"operation not supported on transport endpoint\"."
+        },
+        "305": {
+          "name": "clock_adjtime",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "306": {
+          "name": "syncfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "307": {
+          "name": "sendmmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "308": {
+          "name": "setns",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "309": {
+          "name": "getcpu",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "31": {
+          "name": "shmctl",
+          "support": "Partial Support",
+          "note": "Options SHM_LOCK, SHM_UNLOCK are not supported."
+        },
+        "310": {
+          "name": "process_vm_readv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "311": {
+          "name": "process_vm_writev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "312": {
+          "name": "kcmp",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_PTRACE; \"invalid system call number\" otherwise."
+        },
+        "313": {
+          "name": "finit_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "314": {
+          "name": "sched_setattr",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "315": {
+          "name": "sched_getattr",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "316": {
+          "name": "renameat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "317": {
+          "name": "seccomp",
+          "support": "Partial Support",
+          "note": "Only SECCOMP_SET_MODE_FILTER is supported, with flags set to 0 or SECCOMP_FILTER_FLAG_TSYNC."
+        },
+        "318": {
+          "name": "getrandom",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "319": {
+          "name": "memfd_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "32": {
+          "name": "dup",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "320": {
+          "name": "kexec_file_load",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_BOOT; \"invalid system call number\" otherwise."
+        },
+        "321": {
+          "name": "bpf",
+          "support": "Partial Support",
+          "note": "Only loading, querying, and attaching of CGROUP_DEVICE programs are supported. Loaded programs have no effect."
+        },
+        "322": {
+          "name": "execveat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "323": {
+          "name": "userfaultfd",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/266"
+          ]
+        },
+        "324": {
+          "name": "membarrier",
+          "support": "Partial Support",
+          "note": "Not supported on all platforms."
+        },
+        "325": {
+          "name": "mlock2",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "326": {
+          "name": "copy_file_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "327": {
+          "name": "preadv2",
+          "support": "Partial Support",
+          "note": "RWF flags are not supported.",
+          "urls": [
+            "gvisor.dev/issue/2601"
+          ]
+        },
+        "328": {
+          "name": "pwritev2",
+          "support": "Partial Support",
+          "note": "RWF flags are not supported.",
+          "urls": [
+            "gvisor.dev/issue/2601"
+          ]
+        },
+        "329": {
+          "name": "pkey_mprotect",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "33": {
+          "name": "dup2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "330": {
+          "name": "pkey_alloc",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "331": {
+          "name": "pkey_free",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "332": {
+          "name": "statx",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "333": {
+          "name": "io_pgetevents",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "334": {
+          "name": "rseq",
+          "support": "Partial Support",
+          "note": "Not supported on all platforms."
+        },
+        "335": {
+          "name": "uretprobe",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "336": {
+          "name": "uprobe",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "34": {
+          "name": "pause",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "35": {
+          "name": "nanosleep",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "36": {
+          "name": "getitimer",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "37": {
+          "name": "alarm",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "38": {
+          "name": "setitimer",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "39": {
+          "name": "getpid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "4": {
+          "name": "stat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "40": {
+          "name": "sendfile",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "41": {
+          "name": "socket",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "42": {
+          "name": "connect",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "424": {
+          "name": "pidfd_send_signal",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "425": {
+          "name": "io_uring_setup",
+          "support": "Partial Support",
+          "note": "Not all flags and functionality supported."
+        },
+        "426": {
+          "name": "io_uring_enter",
+          "support": "Partial Support",
+          "note": "Not all flags and functionality supported."
+        },
+        "427": {
+          "name": "io_uring_register",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "428": {
+          "name": "open_tree",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "429": {
+          "name": "move_mount",
+          "support": "Partial Support",
+          "note": "Options MOVE_MOUNT_SET_GROUP and MOVE_MOUNT_BENEATH are not supported."
+        },
+        "43": {
+          "name": "accept",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "430": {
+          "name": "fsopen",
+          "support": "Partial Support",
+          "note": "Message retrieval interface not supported."
+        },
+        "431": {
+          "name": "fsconfig",
+          "support": "Partial Support",
+          "note": "Only options FSCONFIG_SET_FLAG, FSCONFIG_SET_STRING, and FSCONFIG_CMD_CREATE are supported. All option parsing and error handling happens upon FSCONFIG_CMD_CREATE."
+        },
+        "432": {
+          "name": "fsmount",
+          "support": "Partial Support",
+          "note": "Options MOUNT_ATTR_NOSYMFOLLOW and MOUNT_ATTR_NODIRATIME are not supported."
+        },
+        "433": {
+          "name": "fspick",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "434": {
+          "name": "pidfd_open",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "435": {
+          "name": "clone3",
+          "support": "Partial Support",
+          "note": "Options CLONE_NEWTIME, CLONE_SYSVSEM and SetTid are not supported."
+        },
+        "436": {
+          "name": "close_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "437": {
+          "name": "openat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "438": {
+          "name": "pidfd_getfd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "439": {
+          "name": "faccessat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "44": {
+          "name": "sendto",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "440": {
+          "name": "process_madvise",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "441": {
+          "name": "epoll_pwait2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "442": {
+          "name": "mount_setattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "443": {
+          "name": "quotactl_fd",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "444": {
+          "name": "landlock_create_ruleset",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "445": {
+          "name": "landlock_add_rule",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "446": {
+          "name": "landlock_restrict_self",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "447": {
+          "name": "memfd_secret",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "448": {
+          "name": "process_mrelease",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "449": {
+          "name": "futex_waitv",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "45": {
+          "name": "recvfrom",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "450": {
+          "name": "set_mempolicy_home_node",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "451": {
+          "name": "cachestat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "452": {
+          "name": "fchmodat2",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "453": {
+          "name": "map_shadow_stack",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "454": {
+          "name": "futex_wake",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "455": {
+          "name": "futex_wait",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "456": {
+          "name": "futex_requeue",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "457": {
+          "name": "statmount",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "458": {
+          "name": "listmount",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "459": {
+          "name": "lsm_get_self_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "46": {
+          "name": "sendmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "460": {
+          "name": "lsm_set_self_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "461": {
+          "name": "lsm_list_modules",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "462": {
+          "name": "mseal",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "463": {
+          "name": "setxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "464": {
+          "name": "getxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "465": {
+          "name": "listxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "466": {
+          "name": "removexattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "467": {
+          "name": "open_tree_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "468": {
+          "name": "file_getattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "469": {
+          "name": "file_setattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "47": {
+          "name": "recvmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "470": {
+          "name": "listns",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "471": {
+          "name": "rseq_slice_yield",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "48": {
+          "name": "shutdown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "49": {
+          "name": "bind",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "5": {
+          "name": "fstat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "50": {
+          "name": "listen",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "51": {
+          "name": "getsockname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "52": {
+          "name": "getpeername",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "53": {
+          "name": "socketpair",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "54": {
+          "name": "setsockopt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "55": {
+          "name": "getsockopt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "56": {
+          "name": "clone",
+          "support": "Partial Support",
+          "note": "Options CLONE_NEWTIME and CLONE_SYSVSEM not supported."
+        },
+        "57": {
+          "name": "fork",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "58": {
+          "name": "vfork",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "59": {
+          "name": "execve",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "6": {
+          "name": "lstat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "60": {
+          "name": "exit",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "61": {
+          "name": "wait4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "62": {
+          "name": "kill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "63": {
+          "name": "uname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "64": {
+          "name": "semget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "65": {
+          "name": "semop",
+          "support": "Partial Support",
+          "note": "Option SEM_UNDO not supported."
+        },
+        "66": {
+          "name": "semctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "67": {
+          "name": "shmdt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "68": {
+          "name": "msgget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "69": {
+          "name": "msgsnd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "7": {
+          "name": "poll",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "70": {
+          "name": "msgrcv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "71": {
+          "name": "msgctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "72": {
+          "name": "fcntl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "73": {
+          "name": "flock",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "74": {
+          "name": "fsync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "75": {
+          "name": "fdatasync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "76": {
+          "name": "truncate",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "77": {
+          "name": "ftruncate",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "78": {
+          "name": "getdents",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "79": {
+          "name": "getcwd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "8": {
+          "name": "lseek",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "80": {
+          "name": "chdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "81": {
+          "name": "fchdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "82": {
+          "name": "rename",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "83": {
+          "name": "mkdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "84": {
+          "name": "rmdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "85": {
+          "name": "creat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "86": {
+          "name": "link",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "87": {
+          "name": "unlink",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "88": {
+          "name": "symlink",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "89": {
+          "name": "readlink",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "9": {
+          "name": "mmap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "90": {
+          "name": "chmod",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "91": {
+          "name": "fchmod",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "92": {
+          "name": "chown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "93": {
+          "name": "fchown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "94": {
+          "name": "lchown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "95": {
+          "name": "umask",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "96": {
+          "name": "gettimeofday",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "97": {
+          "name": "getrlimit",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "98": {
+          "name": "getrusage",
+          "support": "Partial Support",
+          "note": "Fields ru_maxrss, ru_minflt, ru_majflt, ru_inblock, ru_oublock are not supported. Fields ru_utime and ru_stime have low precision."
+        },
+        "99": {
+          "name": "sysinfo",
+          "support": "Partial Support",
+          "note": "Fields loads, sharedram, bufferram, totalswap, freeswap, totalhigh, freehigh not supported."
+        }
+      }
+    },
+    "arm64": {
+      "syscalls": {
+        "0": {
+          "name": "io_setup",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "1": {
+          "name": "io_destroy",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "10": {
+          "name": "fgetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "100": {
+          "name": "get_robust_list",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "101": {
+          "name": "nanosleep",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "102": {
+          "name": "getitimer",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "103": {
+          "name": "setitimer",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "104": {
+          "name": "kexec_load",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_BOOT; \"invalid system call number\" otherwise."
+        },
+        "105": {
+          "name": "init_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "106": {
+          "name": "delete_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "107": {
+          "name": "timer_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "108": {
+          "name": "timer_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "109": {
+          "name": "timer_getoverrun",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "11": {
+          "name": "listxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "110": {
+          "name": "timer_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "111": {
+          "name": "timer_delete",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "112": {
+          "name": "clock_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "113": {
+          "name": "clock_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "114": {
+          "name": "clock_getres",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "115": {
+          "name": "clock_nanosleep",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "116": {
+          "name": "syslog",
+          "support": "Partial Support",
+          "note": "Outputs a dummy message for security reasons."
+        },
+        "117": {
+          "name": "ptrace",
+          "support": "Partial Support",
+          "note": "Options PTRACE_PEEKSIGINFO, PTRACE_SECCOMP_GET_FILTER not supported."
+        },
+        "118": {
+          "name": "sched_setparam",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "119": {
+          "name": "sched_setscheduler",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "12": {
+          "name": "llistxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "120": {
+          "name": "sched_getscheduler",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "121": {
+          "name": "sched_getparam",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "122": {
+          "name": "sched_setaffinity",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "123": {
+          "name": "sched_getaffinity",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "124": {
+          "name": "sched_yield",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "125": {
+          "name": "sched_get_priority_max",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "126": {
+          "name": "sched_get_priority_min",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "127": {
+          "name": "sched_rr_get_interval",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\"."
+        },
+        "128": {
+          "name": "restart_syscall",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "129": {
+          "name": "kill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "13": {
+          "name": "flistxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "130": {
+          "name": "tkill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "131": {
+          "name": "tgkill",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "132": {
+          "name": "sigaltstack",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "133": {
+          "name": "rt_sigsuspend",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "134": {
+          "name": "rt_sigaction",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "135": {
+          "name": "rt_sigprocmask",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "136": {
+          "name": "rt_sigpending",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "137": {
+          "name": "rt_sigtimedwait",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "138": {
+          "name": "rt_sigqueueinfo",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "139": {
+          "name": "rt_sigreturn",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "14": {
+          "name": "removexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "140": {
+          "name": "setpriority",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "141": {
+          "name": "getpriority",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "142": {
+          "name": "reboot",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_BOOT; \"invalid system call number\" otherwise."
+        },
+        "143": {
+          "name": "setregid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "144": {
+          "name": "setgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "145": {
+          "name": "setreuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "146": {
+          "name": "setuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "147": {
+          "name": "setresuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "148": {
+          "name": "getresuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "149": {
+          "name": "setresgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "15": {
+          "name": "lremovexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "150": {
+          "name": "getresgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "151": {
+          "name": "setfsuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "152": {
+          "name": "setfsgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "153": {
+          "name": "times",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "154": {
+          "name": "setpgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "155": {
+          "name": "getpgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "156": {
+          "name": "getsid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "157": {
+          "name": "setsid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "158": {
+          "name": "getgroups",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "159": {
+          "name": "setgroups",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "16": {
+          "name": "fremovexattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "160": {
+          "name": "uname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "161": {
+          "name": "sethostname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "162": {
+          "name": "setdomainname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "163": {
+          "name": "getrlimit",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "164": {
+          "name": "setrlimit",
+          "support": "Partial Support",
+          "note": "Not all rlimits are enforced."
+        },
+        "165": {
+          "name": "getrusage",
+          "support": "Partial Support",
+          "note": "Fields ru_maxrss, ru_minflt, ru_majflt, ru_inblock, ru_oublock are not supported. Fields ru_utime and ru_stime have low precision."
+        },
+        "166": {
+          "name": "umask",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "167": {
+          "name": "prctl",
+          "support": "Partial Support",
+          "note": "Not all options are supported."
+        },
+        "168": {
+          "name": "getcpu",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "169": {
+          "name": "gettimeofday",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "17": {
+          "name": "getcwd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "170": {
+          "name": "settimeofday",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "171": {
+          "name": "adjtimex",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "172": {
+          "name": "getpid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "173": {
+          "name": "getppid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "174": {
+          "name": "getuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "175": {
+          "name": "geteuid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "176": {
+          "name": "getgid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "177": {
+          "name": "getegid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "178": {
+          "name": "gettid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "179": {
+          "name": "sysinfo",
+          "support": "Partial Support",
+          "note": "Fields loads, sharedram, bufferram, totalswap, freeswap, totalhigh, freehigh not supported."
+        },
+        "18": {
+          "name": "lookup_dcookie",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "180": {
+          "name": "mq_open",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "181": {
+          "name": "mq_unlink",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "182": {
+          "name": "mq_timedsend",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "183": {
+          "name": "mq_timedreceive",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "184": {
+          "name": "mq_notify",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "185": {
+          "name": "mq_getsetattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/136"
+          ]
+        },
+        "186": {
+          "name": "msgget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "187": {
+          "name": "msgctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "188": {
+          "name": "msgrcv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "189": {
+          "name": "msgsnd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "19": {
+          "name": "eventfd2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "190": {
+          "name": "semget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "191": {
+          "name": "semctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "192": {
+          "name": "semtimedop",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "193": {
+          "name": "semop",
+          "support": "Partial Support",
+          "note": "Option SEM_UNDO not supported."
+        },
+        "194": {
+          "name": "shmget",
+          "support": "Partial Support",
+          "note": "Option SHM_HUGETLB is not supported."
+        },
+        "195": {
+          "name": "shmctl",
+          "support": "Partial Support",
+          "note": "Options SHM_LOCK, SHM_UNLOCK are not supported."
+        },
+        "196": {
+          "name": "shmat",
+          "support": "Partial Support",
+          "note": "Option SHM_RND is not supported."
+        },
+        "197": {
+          "name": "shmdt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "198": {
+          "name": "socket",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "199": {
+          "name": "socketpair",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "2": {
+          "name": "io_submit",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "20": {
+          "name": "epoll_create1",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "200": {
+          "name": "bind",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "201": {
+          "name": "listen",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "202": {
+          "name": "accept",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "203": {
+          "name": "connect",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "204": {
+          "name": "getsockname",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "205": {
+          "name": "getpeername",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "206": {
+          "name": "sendto",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "207": {
+          "name": "recvfrom",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "208": {
+          "name": "setsockopt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "209": {
+          "name": "getsockopt",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "21": {
+          "name": "epoll_ctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "210": {
+          "name": "shutdown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "211": {
+          "name": "sendmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "212": {
+          "name": "recvmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "213": {
+          "name": "readahead",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "214": {
+          "name": "brk",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "215": {
+          "name": "munmap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "216": {
+          "name": "mremap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "217": {
+          "name": "add_key",
+          "support": "Unimplemented",
+          "note": "Not available to user.; Returns \"permission denied\"."
+        },
+        "218": {
+          "name": "request_key",
+          "support": "Unimplemented",
+          "note": "Not available to user.; Returns \"permission denied\"."
+        },
+        "219": {
+          "name": "keyctl",
+          "support": "Partial Support",
+          "note": "Only supports session keyrings with zero keys in them."
+        },
+        "22": {
+          "name": "epoll_pwait",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "220": {
+          "name": "clone",
+          "support": "Partial Support",
+          "note": "Options CLONE_NEWTIME and CLONE_SYSVSEM not supported."
+        },
+        "221": {
+          "name": "execve",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "222": {
+          "name": "mmap",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "223": {
+          "name": "fadvise64",
+          "support": "Partial Support",
+          "note": "Not all options are supported."
+        },
+        "224": {
+          "name": "swapon",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "225": {
+          "name": "swapoff",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "226": {
+          "name": "mprotect",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "227": {
+          "name": "msync",
+          "support": "Partial Support",
+          "note": "Full data flush is not guaranteed at this time."
+        },
+        "228": {
+          "name": "mlock",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "229": {
+          "name": "munlock",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "23": {
+          "name": "dup",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "230": {
+          "name": "mlockall",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "231": {
+          "name": "munlockall",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "232": {
+          "name": "mincore",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox does not have access to this information. Reports all mapped pages are resident."
+        },
+        "233": {
+          "name": "madvise",
+          "support": "Partial Support",
+          "note": "Options MADV_DONTNEED, MADV_DONTFORK are supported. Other advice is ignored."
+        },
+        "234": {
+          "name": "remap_file_pages",
+          "support": "Unimplemented",
+          "note": "Deprecated since Linux 3.16.; Returns \"invalid system call number\"."
+        },
+        "235": {
+          "name": "mbind",
+          "support": "Partial Support",
+          "note": "Stub implementation. Only a single NUMA node is advertised, and mempolicy is ignored accordingly, but mbind() will succeed and has effects reflected by get_mempolicy.",
+          "urls": [
+            "gvisor.dev/issue/262"
+          ]
+        },
+        "236": {
+          "name": "get_mempolicy",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "237": {
+          "name": "set_mempolicy",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "238": {
+          "name": "migrate_pages",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "239": {
+          "name": "move_pages",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_NICE; \"invalid system call number\" otherwise."
+        },
+        "24": {
+          "name": "dup3",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "240": {
+          "name": "rt_tgsigqueueinfo",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "241": {
+          "name": "perf_event_open",
+          "support": "Unimplemented",
+          "note": "No support for perf counters; Returns \"no such device\"."
+        },
+        "242": {
+          "name": "accept4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "243": {
+          "name": "recvmmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "25": {
+          "name": "fcntl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "26": {
+          "name": "inotify_init1",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "260": {
+          "name": "wait4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "261": {
+          "name": "prlimit64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "262": {
+          "name": "fanotify_init",
+          "support": "Unimplemented",
+          "note": "Needs CONFIG_FANOTIFY; Returns \"invalid system call number\"."
+        },
+        "263": {
+          "name": "fanotify_mark",
+          "support": "Unimplemented",
+          "note": "Needs CONFIG_FANOTIFY; Returns \"invalid system call number\"."
+        },
+        "264": {
+          "name": "name_to_handle_at",
+          "support": "Unimplemented",
+          "note": "Not supported by gVisor filesystems; Returns \"operation not supported on transport endpoint\"."
+        },
+        "265": {
+          "name": "open_by_handle_at",
+          "support": "Unimplemented",
+          "note": "Not supported by gVisor filesystems; Returns \"operation not supported on transport endpoint\"."
+        },
+        "266": {
+          "name": "clock_adjtime",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TIME; \"invalid system call number\" otherwise."
+        },
+        "267": {
+          "name": "syncfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "268": {
+          "name": "setns",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "269": {
+          "name": "sendmmsg",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "27": {
+          "name": "inotify_add_watch",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "270": {
+          "name": "process_vm_readv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "271": {
+          "name": "process_vm_writev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "272": {
+          "name": "kcmp",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_PTRACE; \"invalid system call number\" otherwise."
+        },
+        "273": {
+          "name": "finit_module",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_MODULE; \"invalid system call number\" otherwise."
+        },
+        "274": {
+          "name": "sched_setattr",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "275": {
+          "name": "sched_getattr",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "276": {
+          "name": "renameat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "277": {
+          "name": "seccomp",
+          "support": "Partial Support",
+          "note": "Only SECCOMP_SET_MODE_FILTER is supported, with flags set to 0 or SECCOMP_FILTER_FLAG_TSYNC."
+        },
+        "278": {
+          "name": "getrandom",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "279": {
+          "name": "memfd_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "28": {
+          "name": "inotify_rm_watch",
+          "support": "Partial Support",
+          "note": "inotify events are only available inside the sandbox."
+        },
+        "280": {
+          "name": "bpf",
+          "support": "Partial Support",
+          "note": "Only loading, querying, and attaching of CGROUP_DEVICE programs are supported. Loaded programs have no effect."
+        },
+        "281": {
+          "name": "execveat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "282": {
+          "name": "userfaultfd",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/266"
+          ]
+        },
+        "283": {
+          "name": "membarrier",
+          "support": "Partial Support",
+          "note": "Not supported on all platforms."
+        },
+        "284": {
+          "name": "mlock2",
+          "support": "Partial Support",
+          "note": "Stub implementation. The sandbox lacks appropriate permissions."
+        },
+        "285": {
+          "name": "copy_file_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "286": {
+          "name": "preadv2",
+          "support": "Partial Support",
+          "note": "RWF flags are not supported.",
+          "urls": [
+            "gvisor.dev/issue/2601"
+          ]
+        },
+        "287": {
+          "name": "pwritev2",
+          "support": "Partial Support",
+          "note": "RWF flags are not supported.",
+          "urls": [
+            "gvisor.dev/issue/2601"
+          ]
+        },
+        "288": {
+          "name": "pkey_mprotect",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "289": {
+          "name": "pkey_alloc",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "29": {
+          "name": "ioctl",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "290": {
+          "name": "pkey_free",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "291": {
+          "name": "statx",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "292": {
+          "name": "io_pgetevents",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "293": {
+          "name": "rseq",
+          "support": "Partial Support",
+          "note": "Not supported on all platforms."
+        },
+        "294": {
+          "name": "kexec_file_load",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "3": {
+          "name": "io_cancel",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "30": {
+          "name": "ioprio_set",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "31": {
+          "name": "ioprio_get",
+          "support": "Partial Support",
+          "note": "Stub implementation."
+        },
+        "32": {
+          "name": "flock",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "33": {
+          "name": "mknodat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "34": {
+          "name": "mkdirat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "35": {
+          "name": "unlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "36": {
+          "name": "symlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "37": {
+          "name": "linkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "38": {
+          "name": "renameat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "39": {
+          "name": "umount2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "4": {
+          "name": "io_getevents",
+          "support": "Partial Support",
+          "note": "Generally supported with exceptions. User ring optimizations are not implemented.",
+          "urls": [
+            "gvisor.dev/issue/204"
+          ]
+        },
+        "40": {
+          "name": "mount",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "41": {
+          "name": "pivot_root",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "42": {
+          "name": "nfsservctl",
+          "support": "Unimplemented",
+          "note": "Removed after Linux 3.1.; Returns \"invalid system call number\"."
+        },
+        "424": {
+          "name": "pidfd_send_signal",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "425": {
+          "name": "io_uring_setup",
+          "support": "Partial Support",
+          "note": "Not all flags and functionality supported."
+        },
+        "426": {
+          "name": "io_uring_enter",
+          "support": "Partial Support",
+          "note": "Not all flags and functionality supported."
+        },
+        "427": {
+          "name": "io_uring_register",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "428": {
+          "name": "open_tree",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "429": {
+          "name": "move_mount",
+          "support": "Partial Support",
+          "note": "Options MOVE_MOUNT_SET_GROUP and MOVE_MOUNT_BENEATH are not supported."
+        },
+        "43": {
+          "name": "statfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "430": {
+          "name": "fsopen",
+          "support": "Partial Support",
+          "note": "Message retrieval interface not supported."
+        },
+        "431": {
+          "name": "fsconfig",
+          "support": "Partial Support",
+          "note": "Only options FSCONFIG_SET_FLAG, FSCONFIG_SET_STRING, and FSCONFIG_CMD_CREATE are supported. All option parsing and error handling happens upon FSCONFIG_CMD_CREATE."
+        },
+        "432": {
+          "name": "fsmount",
+          "support": "Partial Support",
+          "note": "Options MOUNT_ATTR_NOSYMFOLLOW and MOUNT_ATTR_NODIRATIME are not supported."
+        },
+        "433": {
+          "name": "fspick",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "434": {
+          "name": "pidfd_open",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "435": {
+          "name": "clone3",
+          "support": "Partial Support",
+          "note": "Options CLONE_NEWTIME, CLONE_SYSVSEM and clone_args.set_tid are not supported."
+        },
+        "436": {
+          "name": "close_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "437": {
+          "name": "openat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "438": {
+          "name": "pidfd_getfd",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "439": {
+          "name": "faccessat2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "44": {
+          "name": "fstatfs",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "440": {
+          "name": "process_madvise",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "441": {
+          "name": "epoll_pwait2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "442": {
+          "name": "mount_setattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "443": {
+          "name": "quotactl_fd",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "444": {
+          "name": "landlock_create_ruleset",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "445": {
+          "name": "landlock_add_rule",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "446": {
+          "name": "landlock_restrict_self",
+          "support": "Partial Support",
+          "note": "Only ABI version 1 (filesystem access rights and LANDLOCK_RULE_PATH_BENEATH) is supported."
+        },
+        "447": {
+          "name": "memfd_secret",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "448": {
+          "name": "process_mrelease",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "449": {
+          "name": "futex_waitv",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "45": {
+          "name": "truncate",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "450": {
+          "name": "set_mempolicy_home_node",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "451": {
+          "name": "cachestat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "452": {
+          "name": "fchmodat2",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "453": {
+          "name": "map_shadow_stack",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "454": {
+          "name": "futex_wake",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "455": {
+          "name": "futex_wait",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "456": {
+          "name": "futex_requeue",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "457": {
+          "name": "statmount",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "458": {
+          "name": "listmount",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "459": {
+          "name": "lsm_get_self_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "46": {
+          "name": "ftruncate",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "460": {
+          "name": "lsm_set_self_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "461": {
+          "name": "lsm_list_modules",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "462": {
+          "name": "mseal",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "463": {
+          "name": "setxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "464": {
+          "name": "getxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "465": {
+          "name": "listxattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "466": {
+          "name": "removexattrat",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "467": {
+          "name": "open_tree_attr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "468": {
+          "name": "file_getattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "469": {
+          "name": "file_setattr",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "47": {
+          "name": "fallocate",
+          "support": "Partial Support",
+          "note": "Not all options are supported."
+        },
+        "470": {
+          "name": "listns",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "471": {
+          "name": "rseq_slice_yield",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\"."
+        },
+        "48": {
+          "name": "faccessat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "49": {
+          "name": "chdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "5": {
+          "name": "setxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "50": {
+          "name": "fchdir",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "51": {
+          "name": "chroot",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "52": {
+          "name": "fchmod",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "53": {
+          "name": "fchmodat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "54": {
+          "name": "fchownat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "55": {
+          "name": "fchown",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "56": {
+          "name": "openat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "57": {
+          "name": "close",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "58": {
+          "name": "vhangup",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_TTY_CONFIG; \"invalid system call number\" otherwise."
+        },
+        "59": {
+          "name": "pipe2",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "6": {
+          "name": "lsetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "60": {
+          "name": "quotactl",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_ADMIN; \"invalid system call number\" otherwise."
+        },
+        "61": {
+          "name": "getdents64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "62": {
+          "name": "lseek",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "63": {
+          "name": "read",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "64": {
+          "name": "write",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "65": {
+          "name": "readv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "66": {
+          "name": "writev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "67": {
+          "name": "pread64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "68": {
+          "name": "pwrite64",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "69": {
+          "name": "preadv",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "7": {
+          "name": "fsetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "70": {
+          "name": "pwritev",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "71": {
+          "name": "sendfile",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "72": {
+          "name": "pselect6",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "73": {
+          "name": "ppoll",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "74": {
+          "name": "signalfd4",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "75": {
+          "name": "vmsplice",
+          "support": "Unimplemented",
+          "note": "Returns \"invalid system call number\".",
+          "urls": [
+            "gvisor.dev/issue/138"
+          ]
+        },
+        "76": {
+          "name": "splice",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "77": {
+          "name": "tee",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "78": {
+          "name": "readlinkat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "79": {
+          "name": "newfstatat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "8": {
+          "name": "getxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "80": {
+          "name": "fstat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "81": {
+          "name": "sync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "82": {
+          "name": "fsync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "83": {
+          "name": "fdatasync",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "84": {
+          "name": "sync_file_range",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "85": {
+          "name": "timerfd_create",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "86": {
+          "name": "timerfd_settime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "87": {
+          "name": "timerfd_gettime",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "88": {
+          "name": "utimensat",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "89": {
+          "name": "acct",
+          "support": "Unimplemented",
+          "note": "Returns \"operation not permitted\" if the process does not have CAP_SYS_PACCT; \"invalid system call number\" otherwise."
+        },
+        "9": {
+          "name": "lgetxattr",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "90": {
+          "name": "capget",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "91": {
+          "name": "capset",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "92": {
+          "name": "personality",
+          "support": "Partial Support",
+          "note": "Only setting no-op personality bits and retrieving them are supported."
+        },
+        "93": {
+          "name": "exit",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "94": {
+          "name": "exit_group",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "95": {
+          "name": "waitid",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "96": {
+          "name": "set_tid_address",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        },
+        "97": {
+          "name": "unshare",
+          "support": "Partial Support",
+          "note": "Time, cgroup namespaces not supported."
+        },
+        "98": {
+          "name": "futex",
+          "support": "Partial Support",
+          "note": "Robust futexes not supported."
+        },
+        "99": {
+          "name": "set_robust_list",
+          "support": "Full Support",
+          "note": "Fully Supported."
+        }
+      }
+    }
+  }
+}

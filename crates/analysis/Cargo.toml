@@ -1,0 +1,14 @@
+[package]
+name = "gx-analysis"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Aggregations over a capture bundle: per-syscall stats, per-thread timelines, family totals"
+
+[dependencies]
+gx-model.workspace = true
+
+[dev-dependencies]
+gx-strace.workspace = true

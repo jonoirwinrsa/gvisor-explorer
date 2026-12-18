@@ -1,0 +1,1 @@
+{ "runtime": "runsc", "label": "runsc (defaults)", "description": "systrap platform, netstack, rootfs overlay, directfs", "flags": { "platform": "systrap", "network": "sandbox", "overlay2": "root:self", "directfs": "true" } }

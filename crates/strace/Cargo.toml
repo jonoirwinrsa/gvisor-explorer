@@ -1,0 +1,11 @@
+[package]
+name = "gx-strace"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "Parsers for runsc --strace logs and host strace -f output"
+
+[dependencies]
+gx-model.workspace = true

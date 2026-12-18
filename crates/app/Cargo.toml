@@ -1,0 +1,23 @@
+[package]
+name = "gvisor-explorer"
+edition.workspace = true
+version.workspace = true
+license.workspace = true
+rust-version.workspace = true
+publish = false
+description = "macOS desktop app that explains gVisor using real captures"
+readme = "../../README.md"
+
+[dependencies]
+gx-model.workspace = true
+gx-bundle.workspace = true
+gx-treemap.workspace = true
+gx-analysis.workspace = true
+anyhow.workspace = true
+eframe = "0.35.0"
+egui = "0.35"
+egui_extras = "0.35.0"
+rfd = "0.18.0"
+
+[dev-dependencies]
+egui_kittest = { version = "0.35", features = ["wgpu"] }
