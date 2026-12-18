@@ -1406,6 +1406,14 @@ dependencies = [
 ]
 
 [[package]]
+name = "gx-bench"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+]
+
+[[package]]
 name = "gx-bundle"
 version = "0.1.0"
 dependencies = [
@@ -1424,6 +1432,10 @@ dependencies = [
  "serde",
  "serde_json",
 ]
+
+[[package]]
+name = "gx-pprof"
+version = "0.1.0"
 
 [[package]]
 name = "gx-strace"

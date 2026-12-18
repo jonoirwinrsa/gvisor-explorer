@@ -71,3 +71,26 @@ I1218 11:06:19.805308       1 strace.go:609] [   1:   1] python3 X faccessat(...
 | syscalls.json | 16 MiB |
 | strace.log, host-strace.log | 256 MiB |
 | debug.log | 64 MiB |
+
+## runs/&lt;id&gt;/bench/
+
+Benchmarks run without tracing (tracing slows the Sentry down). Every file is optional.
+
+| File | Producer | Content |
+|---|---|---|
+| `syscall.json` | `capture/workloads/syscall.c` | `{"tool":"gx-syscall","iterations":N,"results":[{"name":"getpid","ns_per_call":F}, {"name":"clock_gettime",...}, {"name":"read_devzero",...}]}` |
+| `fio-<job>.json` | `fio --output-format=json` | Unmodified fio JSON. Jobs: `seqread`, `seqwrite`, `randread`, `randwrite`, `fsync`. |
+| `metadata.json` | `capture/workloads/metadata.c` | `{"tool":"gx-metadata","files":N,"create_s":F,"stat_s":F,"delete_s":F}` |
+| `iperf3-host.json`, `iperf3-c2c.json` | `iperf3 -J` | Unmodified iperf3 JSON, container to host and container to container. |
+| `netlat.json` | `capture/workloads/netlat.c` | `{"tool":"gx-netlat","samples":N,"p50_us":F,"p99_us":F,"mean_us":F}` TCP request/response round trips. |
+| `startup.json` | `capture.sh` | `{"tool":"gx-startup","samples_ms":[F,...]}` from `docker run` to the first line of output. |
+
+## runs/&lt;id&gt;/probe.json
+
+Compatibility probe (`capture/workloads/probe.c`), run under every runtime so results can be compared with runc:
+`{"tool":"gx-probe","results":[{"name":"io_uring_setup","category":"syscall","ok":false,"errno":"ENOSYS","detail":"..."}]}`.
+`errno` is null when `ok` is true.
+
+## runs/&lt;id&gt;/cpu.pprof, metrics.txt
+
+`cpu.pprof`: gzipped pprof protobuf from `runsc debug --profile-cpu` of the Sentry while the traced workload ran. `metrics.txt`: gVisor metrics in Prometheus text format.
