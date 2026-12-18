@@ -75,6 +75,8 @@ I1218 11:06:19.805308       1 strace.go:609] [   1:   1] python3 X faccessat(...
 | bench/*.json, probe.json | 32 MiB each, at most 64 bench files |
 | cpu.pprof | 64 MiB (256 MiB decompressed) |
 | metrics.txt, metrics-series.txt | 32 MiB each |
+| checkpoint/checkpoint.json | 1 MiB |
+| checkpoint/smaps.txt | 16 MiB |
 
 ## runs/&lt;id&gt;/bench/
 
@@ -98,3 +100,39 @@ Compatibility probe (`capture/workloads/probe.c`), run under every runtime so re
 ## runs/&lt;id&gt;/cpu.pprof, metrics.txt, metrics-series.txt
 
 `cpu.pprof`: gzipped pprof protobuf from `runsc debug --profile-cpu` of the Sentry while the traced workload ran. `metrics.txt`: gVisor metrics in Prometheus text format. `metrics-series.txt`: repeated `runsc export-metrics` snapshots taken every half second while the workload ran, concatenated. Each sample keeps its millisecond timestamp, and the app groups samples by timestamp to draw graphs. When it is present, the app uses it in place of `metrics.txt`.
+
+## checkpoint/
+
+Optional. Written by the checkpoint step of `capture.sh`, which drives `runsc` directly on a plain OCI bundle (not through Docker) with the default runsc flags. The workload is `capture/workloads/warm.py`: it imports modules and builds a large in-memory table (the slow setup a checkpoint saves), prints one JSON line, then serves HTTP on 127.0.0.1:8080.
+
+`checkpoint.json` (cap 1 MiB):
+
+```json
+{
+  "tool": "gx-checkpoint",
+  "runsc_version": "release-20261214.0",
+  "workload": "one sentence describing warm.py",
+  "cache_dropped": true,
+  "cold": [{"start_ms": 410.2, "setup_ms": 640.8, "total_ms": 1090.4}],
+  "checkpoint_ms": [170.3],
+  "restore_ms": [180.1],
+  "restore_full_ms": [230.5],
+  "files": [{"name": "checkpoint.img", "bytes": 129451}, {"name": "pages.img", "bytes": 549232640}, {"name": "pages_meta.img", "bytes": 12574}],
+  "compressed": {
+    "checkpoint_ms": [270.0],
+    "restore_ms": [900.0],
+    "files": [{"name": "checkpoint.img", "bytes": 67912390}]
+  },
+  "metadata": {"runsc_version": "release-20261214.0", "cpu_features": "fp,asimd,...", "compression": "none", "network": "none", "host_fs": "readonly", "container_count": "1", "cpu_usage": "356.556762ms", "gvisor_cpu_usage": "356.511595ms"}
+}
+```
+
+- Every `*_ms` array holds one value per sample, in milliseconds, and every time ends at the first successful HTTP response from inside the sandbox.
+- `cold`: `runsc run` of a fresh sandbox. `start_ms` runs from launch to the first line of `warm.py` (sandbox boot plus interpreter start), `setup_ms` is the time `warm.py` reports for its setup, and `total_ms` runs from launch to the first response.
+- `checkpoint_ms`: `runsc checkpoint --image-path`, after setup is done.
+- `restore_ms`: `runsc restore` with the default `--background=true` (memory keeps loading after the restore returns). `restore_full_ms`: `--background=false`.
+- `cache_dropped`: the host page cache was dropped before every restore, so the image is read from disk.
+- `files`: the uncompressed checkpoint image. `compressed`: the same with `--compression=flate-best-speed`; a compressed image cannot be restored in the background.
+- `metadata`: values from `runsc statefile -get <key> checkpoint.img`. `container_specs` is left out: it holds the container's environment and paths.
+
+`smaps.txt` (cap 16 MiB): `/proc/1/smaps` of `warm.py`, read inside the sandbox with `runsc exec` just before the checkpoint. The app uses it to show which mappings fill `pages.img`.

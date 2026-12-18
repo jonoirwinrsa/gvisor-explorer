@@ -1,4 +1,5 @@
 pub mod blocked;
+pub mod checkpoint;
 pub mod details;
 pub mod how;
 pub mod metrics;

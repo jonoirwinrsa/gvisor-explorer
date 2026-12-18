@@ -363,8 +363,10 @@ fn run(ui: &mut Ui, loaded: &Loaded) {
     }
     ui.add_space(10.0);
     ui.label(
-        RichText::new("Select a syscall in the table, timeline or treemap to see its details.")
-            .color(theme::TEXT_FAINT),
+        RichText::new(
+            "Click a syscall, blocked call, flame graph frame, benchmark or metric to see its details here.",
+        )
+        .color(theme::TEXT_FAINT),
     );
     ui.separator();
     ui.strong("Capture");

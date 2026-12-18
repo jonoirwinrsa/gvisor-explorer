@@ -137,6 +137,7 @@ pub fn intro_text(tab: crate::nav::Tab) -> &'static str {
         Tab::Profile => profile::INTRO,
         Tab::Performance => perf::INTRO,
         Tab::Metrics => metrics::INTRO,
+        Tab::Checkpoint => checkpoint::INTRO,
     }
 }
 
@@ -248,6 +249,39 @@ pub mod perf {
     pub const OVERHEAD: &str = "How much worse than runc.\n\n- Throughput: (runc / value - 1)\n- Times: (value / runc - 1)\n\nNegative means faster than runc, which happens within noise.";
     pub const NO_BASELINE: &str = "No runc result for this measurement, so no overhead can be computed.";
     pub const SKIPPED: &str = "This configuration could not run on the capture host.";
+}
+
+pub mod checkpoint {
+    pub const INTRO: &str = "gVisor can save a running sandbox to disk (checkpoint) and start it again from that file (restore). The app picks up exactly where it was: memory, open files, threads.\n\nRestoring skips the slow part of starting an app: booting the sandbox, starting the interpreter and the app's own setup. This tab races a cold start against a restore of the same app, and shows what the checkpoint image is made of.";
+    pub const RACE: &str = "Time from launching the sandbox to the first answered HTTP request, median of the samples.\n\n- Cold start: runsc run, then the app boots and does its setup.\n- Restore: runsc restore of a checkpoint taken after setup. With background loading (the default), restore returns before all memory is read; pages load as they are touched.\n- All memory first: restore with --background=false.\n- Compressed: restore of a flate-compressed image, which cannot load in the background.";
+    pub const COLD: &str = "Median time from runsc run to the first answered request.";
+    pub const RESTORE: &str = "Median time from runsc restore to the first answered request, with memory loading in the background.";
+    pub const SPEEDUP: &str = "Cold start time divided by restore time.";
+    pub const TAKE: &str =
+        "Median time for runsc checkpoint to write the image. The sandbox is paused while it runs.";
+    pub const IMAGE: &str = "Size of the uncompressed checkpoint image on disk.";
+    pub const FILES: &str = "The files runsc checkpoint writes.\n\n- checkpoint.img: the Sentry's own state: processes, threads, file descriptors, sockets, timers.\n- pages.img: the contents of the app's memory.\n- pages_meta.img: where each saved page belongs.\n\nWith compression everything goes into one compressed checkpoint.img.";
+    pub const MEMORY: &str = "The app's memory mappings just before the checkpoint, from /proc/1/smaps inside the sandbox, sized by resident memory. This is what fills pages.img.\n\nThe sizes do not match pages.img exactly: gVisor leaves out pages that are all zeros, and file-backed pages that are unchanged are not all saved.";
+    pub const LARGEST: &str = "The mappings with the most resident memory, summed when one file is mapped several times. Hover a name for its full path.";
+    pub const METADATA: &str = "Facts runsc records in the image, read back with runsc statefile.";
+    pub const NONE: &str = "This bundle has no checkpoint measurements. Capture with a capture.sh that includes the checkpoint step.";
+    pub const CACHE: &str =
+        "The host page cache was dropped before every restore, so the image was read from disk.";
+    pub const NO_CACHE_DROP: &str = "The host page cache was not dropped before restores, so the image may have been read from memory. Restore times are optimistic.";
+
+    pub fn metadata(key: &str) -> Option<&'static str> {
+        Some(match key {
+            "runsc_version" => "The runsc that wrote the image. Restore with the same version.",
+            "cpu_features" => "CPU features of the machine that took the checkpoint. Restore refuses to run on a host missing any of them, because the app may already be using them.",
+            "compression" => "How the memory pages were compressed.",
+            "network" => "The sandbox's network mode when it was saved.",
+            "host_fs" => "How the sandbox's root filesystem was mounted from the host.",
+            "container_count" => "Containers in the sandbox.",
+            "cpu_usage" => "CPU time the sandbox had used when it was saved.",
+            "gvisor_cpu_usage" => "CPU time the Sentry had used when it was saved.",
+            _ => return None,
+        })
+    }
 }
 
 pub mod metrics {

@@ -15,6 +15,7 @@ gx-treemap.workspace = true
 gx-analysis.workspace = true
 gx-bench.workspace = true
 gx-pprof.workspace = true
+gx-checkpoint.workspace = true
 anyhow.workspace = true
 eframe = "0.35.0"
 egui = "0.35"

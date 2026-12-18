@@ -12,7 +12,7 @@ use crate::nav::{Nav, Tab};
 use crate::style;
 use crate::theme;
 use crate::ui::{side_panel, summary, topbar};
-use crate::views::{blocked, how, metrics, perf, profile, syscalls};
+use crate::views::{blocked, checkpoint, how, metrics, perf, profile, syscalls};
 
 pub enum Startup {
     None,
@@ -260,6 +260,7 @@ impl ExplorerApp {
                 Tab::Profile => profile::show(ui, &loaded, &mut self.profile, &mut self.nav),
                 Tab::Performance => perf::show(ui, &loaded, &mut self.perf, &mut self.nav),
                 Tab::Metrics => metrics::show(ui, &loaded, &mut self.metrics, &mut self.nav),
+                Tab::Checkpoint => checkpoint::show(ui, &loaded),
             }
         });
         let mut loaded = loaded;
@@ -357,6 +358,7 @@ mod tests {
                 Some(crate::nav::Selection::Metric("runsc_fs_opens".into())),
                 "metrics",
             ),
+            (Tab::Checkpoint, None, "checkpoint"),
         ];
         for (tab, sel, name) in shots {
             let app = h.state_mut().as_mut().unwrap();

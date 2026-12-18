@@ -6,16 +6,18 @@ pub enum Tab {
     Profile,
     Performance,
     Metrics,
+    Checkpoint,
 }
 
 impl Tab {
-    pub const ALL: [Tab; 6] = [
+    pub const ALL: [Tab; 7] = [
         Tab::HowItWorks,
         Tab::Syscalls,
         Tab::Blocked,
         Tab::Profile,
         Tab::Performance,
         Tab::Metrics,
+        Tab::Checkpoint,
     ];
 
     pub fn label(self) -> &'static str {
@@ -26,6 +28,7 @@ impl Tab {
             Tab::Profile => "Profile",
             Tab::Performance => "Performance",
             Tab::Metrics => "Metrics",
+            Tab::Checkpoint => "Checkpoint",
         }
     }
 }

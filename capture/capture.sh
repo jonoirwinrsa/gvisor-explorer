@@ -29,6 +29,14 @@ WORKLOAD_SECS=30
 METRICS_INTERVAL=0.5
 METRICS_MAX_SAMPLES=600
 STRACE_MAX_BYTES=$((8 * 1024 * 1024))
+CK_SAMPLES=5
+CK_ID=gvx-ck
+CK_DIR="$WORK/ck"
+CK_STATE="$CK_DIR/state"
+CK_IMG="$CK_DIR/img"
+CK_IMGZ="$CK_DIR/imgz"
+CK_OUT="$OUT/checkpoint"
+CK_WORKLOAD="Imports stdlib modules and builds a 3,000,000-entry dict (the slow setup), prints one JSON line, then serves HTTP on 127.0.0.1:8080."
 
 log() { printf '[%s] %s\n' "$(date -u +%H:%M:%S)" "$*" >&2; }
 die() { log "ERROR: $*"; exit 1; }
@@ -360,6 +368,118 @@ add_command "host-strace" "$HOST_STRACE_CMD"
 add_command "metrics" "$METRICS_CMD"
 add_command "metrics-series" "while running: $METRICS_CMD >> metrics-series.txt; sleep $METRICS_INTERVAL"
 add_note "strace.log, host-strace.log, cpu.pprof, metrics.txt, metrics-series.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover ${TRACE_SECS}s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run."
+
+ck_rs() { "$RUNSC" --root "$CK_STATE" --network=none "$@"; }
+ck_now() { date +%s.%N; }
+ck_ms() { awk -v a="$1" -v b="$2" 'BEGIN { printf "%.1f", (b - a) * 1000 }'; }
+ck_join() { local IFS=,; printf '%s' "$*"; }
+ck_drop() { sync; echo 3 >/proc/sys/vm/drop_caches; }
+ck_probe() {
+	ck_rs exec "$CK_ID" python3 -c 'import urllib.request; urllib.request.urlopen("http://127.0.0.1:8080", timeout=2).read()' >/dev/null 2>&1
+}
+ck_wait() {
+	local n
+	for n in $(seq 1 1500); do
+		ck_probe && return 0
+		sleep 0.02
+	done
+	return 1
+}
+ck_clean() { ck_rs delete -force "$CK_ID" >/dev/null 2>&1 || true; }
+ck_files() {
+	local f out=""
+	for f in "$1"/*; do
+		out+="${out:+, }{\"name\": \"$(basename "$f")\", \"bytes\": $(stat -c %s "$f")}"
+	done
+	printf '[%s]' "$out"
+}
+ck_restore_samples() {
+	local img="$1" bg="$2" i t0 t1 res=()
+	for i in $(seq 1 "$CK_SAMPLES"); do
+		ck_clean
+		ck_drop
+		t0="$(ck_now)"
+		ck_rs restore -detach --background="$bg" --image-path "$img" "$CK_ID" >>"$CK_DIR/out.log" 2>&1 || return 1
+		ck_wait || return 1
+		t1="$(ck_now)"
+		res+=("$(ck_ms "$t0" "$t1")")
+	done
+	CK_RESULT="$(ck_join "${res[@]}")"
+}
+ck_measure() {
+	local i t0 t1 sw setup cid k v meta="" cold=() ckms=() zck=() rms rfms zrms
+	mkdir -p "$CK_DIR/bundle/rootfs" "$CK_OUT"
+	cid="$(docker create "$PY_IMG")" || return 1
+	docker export "$cid" | tar -C "$CK_DIR/bundle/rootfs" -xf - || { docker rm "$cid" >/dev/null; return 1; }
+	docker rm "$cid" >/dev/null
+	cp "$SCRIPT_DIR/workloads/warm.py" "$CK_DIR/bundle/rootfs/warm.py"
+	cd "$CK_DIR/bundle"
+	"$RUNSC" spec -- python3 /warm.py || return 1
+	sed -i -e 's/"terminal": true/"terminal": false/' -e 's/"readonly": true/"readonly": false/' config.json
+	trap ck_clean EXIT
+	for i in $(seq 1 "$CK_SAMPLES"); do
+		ck_clean
+		t0="$(ck_now)"
+		ck_rs run -detach "$CK_ID" >"$CK_DIR/out.log" 2>&1 || return 1
+		ck_wait || return 1
+		t1="$(ck_now)"
+		sw="$(sed -n 's/.*"start_wall": *\([0-9.]*\).*/\1/p' "$CK_DIR/out.log" | head -1)"
+		setup="$(sed -n 's/.*"setup_ms": *\([0-9.]*\).*/\1/p' "$CK_DIR/out.log" | head -1)"
+		[ -n "$sw" ] && [ -n "$setup" ] || return 1
+		cold+=("{\"start_ms\": $(ck_ms "$t0" "$sw"), \"setup_ms\": $setup, \"total_ms\": $(ck_ms "$t0" "$t1")}")
+		if [ "$i" -eq 1 ]; then ck_rs exec "$CK_ID" cat /proc/1/smaps >"$CK_OUT/smaps.txt" || return 1; fi
+		rm -rf "$CK_IMG"; mkdir -p "$CK_IMG"
+		t0="$(ck_now)"
+		ck_rs checkpoint --image-path "$CK_IMG" "$CK_ID" >/dev/null 2>&1 || return 1
+		t1="$(ck_now)"
+		ckms+=("$(ck_ms "$t0" "$t1")")
+	done
+	for i in $(seq 1 "$CK_SAMPLES"); do
+		ck_clean
+		ck_rs run -detach "$CK_ID" >"$CK_DIR/out.log" 2>&1 || return 1
+		ck_wait || return 1
+		rm -rf "$CK_IMGZ"; mkdir -p "$CK_IMGZ"
+		t0="$(ck_now)"
+		ck_rs checkpoint --compression=flate-best-speed --image-path "$CK_IMGZ" "$CK_ID" >/dev/null 2>&1 || return 1
+		t1="$(ck_now)"
+		zck+=("$(ck_ms "$t0" "$t1")")
+	done
+	ck_restore_samples "$CK_IMG" true || return 1; rms="$CK_RESULT"
+	ck_restore_samples "$CK_IMG" false || return 1; rfms="$CK_RESULT"
+	ck_restore_samples "$CK_IMGZ" false || return 1; zrms="$CK_RESULT"
+	ck_clean
+	for k in runsc_version compression network host_fs container_count cpu_usage gvisor_cpu_usage cpu_features; do
+		v="$("$RUNSC" statefile -get "$k" "$CK_IMG/checkpoint.img" 2>/dev/null | tr -d '\n' || true)"
+		meta+="${meta:+, }\"$k\": \"$(json_escape "$v")\""
+	done
+	{
+		printf '{\n  "tool": "gx-checkpoint",\n  "runsc_version": "%s",\n' "$(json_escape "$RUNSC_VERSION")"
+		printf '  "workload": "%s",\n' "$CK_WORKLOAD"
+		printf '  "cache_dropped": true,\n  "cold": [%s],\n' "$(ck_join "${cold[@]}")"
+		printf '  "checkpoint_ms": [%s],\n  "restore_ms": [%s],\n  "restore_full_ms": [%s],\n' "$(ck_join "${ckms[@]}")" "$rms" "$rfms"
+		printf '  "files": %s,\n' "$(ck_files "$CK_IMG")"
+		printf '  "compressed": {"checkpoint_ms": [%s], "restore_ms": [%s], "files": %s},\n' "$(ck_join "${zck[@]}")" "$zrms" "$(ck_files "$CK_IMGZ")"
+		printf '  "metadata": {%s}\n}\n' "$meta"
+	} >"$CK_OUT/checkpoint.json"
+}
+
+log "== checkpoint/restore of warm.py ($CK_SAMPLES samples)"
+rm -rf "${CK_DIR:?}" "${CK_OUT:?}"
+mkdir -p "$CK_DIR"
+if (ck_measure); then
+	add_command "checkpoint-run" "runsc --root <state> --network=none run -detach <id>  (OCI bundle: rootfs = docker export of $PY_IMG plus warm.py)"
+	add_command "checkpoint" "runsc --root <state> --network=none checkpoint --image-path <dir> <id>  (compressed: --compression=flate-best-speed)"
+	add_command "restore" "sync; echo 3 > /proc/sys/vm/drop_caches; runsc --root <state> --network=none restore -detach [--background=false] --image-path <dir> <id>"
+	add_command "checkpoint-smaps" "runsc --root <state> exec <id> cat /proc/1/smaps"
+	add_command "checkpoint-metadata" "runsc statefile -get <key> <dir>/checkpoint.img"
+	add_note "checkpoint/ comes from capture/workloads/warm.py run directly under runsc (plain OCI bundle, --network=none, default flags), $CK_SAMPLES samples each. Every time ends at the first successful HTTP response from inside the sandbox; the host page cache was dropped before every restore. Restores use the default --background=true unless named restore_full_ms; the compressed image (--compression=flate-best-speed) cannot be restored in the background."
+else
+	log "WARN: checkpoint step failed, skipping checkpoint/"
+	rm -rf "${CK_OUT:?}"
+fi
+ck_clean
+umount "$CK_STATE/null-netns" 2>/dev/null || true
+rm -rf "${CK_DIR:?}"
 
 log "syscalls.json"
 "$RUNSC" help syscalls --format=json >"$OUT/syscalls.json"

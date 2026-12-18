@@ -1399,6 +1399,7 @@ dependencies = [
  "gx-analysis",
  "gx-bench",
  "gx-bundle",
+ "gx-checkpoint",
  "gx-model",
  "gx-pprof",
  "gx-treemap",
@@ -1432,6 +1433,15 @@ dependencies = [
  "serde",
  "serde_json",
  "tempfile",
+]
+
+[[package]]
+name = "gx-checkpoint"
+version = "0.1.0"
+dependencies = [
+ "anyhow",
+ "serde",
+ "serde_json",
 ]
 
 [[package]]

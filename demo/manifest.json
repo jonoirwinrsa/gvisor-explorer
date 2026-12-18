@@ -2,7 +2,14 @@
   "version": 1,
   "synthetic": false,
   "created": "2026-12-18T16:47:22Z",
-  "host": {"kernel": "7.2.12", "arch": "aarch64", "cpu": "Apple silicon (Linux VM)", "cpus": 11, "memory_mb": 16039, "kvm": false},
+  "host": {
+    "kernel": "7.2.12",
+    "arch": "aarch64",
+    "cpu": "Apple silicon (Linux VM)",
+    "cpus": 11,
+    "memory_mb": 16039,
+    "kvm": false
+  },
   "runsc_version": "release-20261214.0",
   "docker_version": "29.1.3",
   "commands": {
@@ -22,17 +29,31 @@
     "host-strace": "timeout 5 strace -f -tt -T -p <sentry pid> -o host-strace.log",
     "metrics": "runsc --root /var/run/docker/runtime-runc/moby export-metrics <container-id>",
     "syscalls": "runsc help syscalls --format=json",
-    "version": "runsc --version; docker version --format '{{.Server.Version}}'"
+    "version": "runsc --version; docker version --format '{{.Server.Version}}'",
+    "checkpoint-run": "runsc --root <state> --network=none run -detach <id>  (OCI bundle: rootfs = docker export of python:3.12-slim-bookworm plus warm.py)",
+    "checkpoint": "runsc --root <state> --network=none checkpoint --image-path <dir> <id>  (compressed: --compression=flate-best-speed)",
+    "restore": "sync; echo 3 > /proc/sys/vm/drop_caches; runsc --root <state> --network=none restore -detach [--background=false] --image-path <dir> <id>",
+    "checkpoint-smaps": "runsc --root <state> exec <id> cat /proc/1/smaps",
+    "checkpoint-metadata": "runsc statefile -get <key> <dir>/checkpoint.img"
   },
-  "runs": ["runc", "runsc-default", "runsc-kvm", "runsc-hostnet", "runsc-overlay-off", "runsc-overlay-memory", "runsc-nodirectfs"],
+  "runs": [
+    "runc",
+    "runsc-default",
+    "runsc-kvm",
+    "runsc-hostnet",
+    "runsc-overlay-off",
+    "runsc-overlay-memory",
+    "runsc-nodirectfs"
+  ],
   "notes": [
     "Flags verified against 'runsc flags' of release-20261214.0: --platform, --network, --overlay2 (values none | root:self | root:memory | all:memory; default root:self; --overlay is deprecated), --directfs (default true), --strace, --debug, --debug-log, --profile, --metric-server.",
     "Images: python:3.12-slim-bookworm = python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64; gcc:14.2.0 = gcc@sha256:b99b86a28812b1e6453a231a947dc43d76fe192788a12f344a9b568bf9f5d24c; debian:12.8-slim = debian@sha256:d365f4920711a9074c4bcd178e8f457ee59250426441ab2a5f8106ed8fe948eb; gvx-bench:1 is debian:12.8-slim plus apt fio and iperf3 (fio-3.33, iperf 3.12 (cJSON 1.7.15)).",
     "All containers use Docker's default security options (default seccomp profile and capabilities); except the compatibility probe, which runs with seccomp=unconfined so that Docker's default seccomp profile (which answers EPERM to many syscalls under both runtimes) does not hide the runtime's own behaviour.",
     "Benchmarks run without tracing. Parameters: fio size=256M runtime=10s (psync, buffered, container rootfs); iperf3 -t 5; netlat 20000 round trips of 64 bytes; metadata 5000 files; syscall 2000000 iterations; startup 10 samples.",
-    "host-strace.log was truncated to the first 8 MiB of whole lines (original 26 MiB).",
-    "strace.log was truncated to the first 8 MiB of whole lines (original 569 MiB).",
-    "strace.log, host-strace.log, cpu.pprof, metrics.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover 5s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run.",
-    "runsc help syscalls --format=json keys its tables by Go arch names (amd64, arm64), not by uname -m names."
+    "host-strace.log was truncated to the first 8 MiB of whole lines.",
+    "strace.log was truncated to the first 8 MiB of whole lines.",
+    "strace.log, host-strace.log, cpu.pprof, metrics.txt, metrics-series.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover 5s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run.",
+    "runsc help syscalls --format=json keys its tables by Go arch names (amd64, arm64), not by uname -m names.",
+    "checkpoint/ comes from capture/workloads/warm.py run directly under runsc (plain OCI bundle, --network=none, default flags), 5 samples each. Every time ends at the first successful HTTP response from inside the sandbox; the host page cache was dropped before every restore. Restores use the default --background=true unless named restore_full_ms; the compressed image (--compression=flate-best-speed) cannot be restored in the background."
   ]
 }

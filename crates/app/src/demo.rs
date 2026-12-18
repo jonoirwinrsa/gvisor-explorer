@@ -5,6 +5,14 @@ use gx_model::Bundle;
 const FILES: &[(&str, &[u8])] = &[
     ("manifest.json", include_bytes!("../../../demo/manifest.json")),
     (
+        "checkpoint/checkpoint.json",
+        include_bytes!("../../../demo/checkpoint/checkpoint.json"),
+    ),
+    (
+        "checkpoint/smaps.txt",
+        include_bytes!("../../../demo/checkpoint/smaps.txt"),
+    ),
+    (
         "runs/runc/bench/fio-fsync.json",
         include_bytes!("../../../demo/runs/runc/bench/fio-fsync.json"),
     ),
@@ -367,6 +375,10 @@ mod tests {
         assert!(t.events.len() > 2000, "{}", t.events.len());
         assert!(run.host_strace.as_ref().unwrap().events.len() > 1000);
         assert!(run.pprof.is_some() && run.metrics.is_some() && run.probe.is_some());
+        let ck = b.checkpoint.as_ref().unwrap();
+        let report = gx_checkpoint::parse_report(&ck.report).unwrap();
+        assert!(crate::views::checkpoint::speedup(&report).unwrap() > 2.0);
+        assert!(gx_checkpoint::parse_smaps(ck.smaps.as_deref().unwrap()).len() > 10);
         assert_eq!(b.runs.len(), 7);
         assert!(b.runs.iter().any(|r| r.config.skipped.is_some()));
         let (extras, warnings) = crate::data::build_extras(&b);

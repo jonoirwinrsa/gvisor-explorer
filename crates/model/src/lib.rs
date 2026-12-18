@@ -176,7 +176,14 @@ pub struct Bundle {
     pub manifest: Manifest,
     pub support: SupportTable,
     pub runs: Vec<Run>,
+    pub checkpoint: Option<CheckpointFiles>,
     pub warnings: Vec<String>,
+}
+
+#[derive(Debug, Clone, Default)]
+pub struct CheckpointFiles {
+    pub report: Vec<u8>,
+    pub smaps: Option<String>,
 }
 
 const ERRNO_NAMES: &[&str] = &[

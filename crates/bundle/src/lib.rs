@@ -19,6 +19,8 @@ pub const BENCH_CAP: u64 = 32 << 20;
 pub const PPROF_CAP: u64 = 64 << 20;
 pub const METRICS_CAP: u64 = 32 << 20;
 pub const MAX_BENCH_FILES: usize = 64;
+pub const CHECKPOINT_CAP: u64 = 1 << 20;
+pub const SMAPS_CAP: u64 = 16 << 20;
 
 pub trait Source {
     fn read(&self, rel: &str, cap: u64) -> Result<Option<Vec<u8>>>;
@@ -191,11 +193,30 @@ pub fn load(src: &dyn Source, name: &str) -> Result<Bundle> {
         }
     }
 
+    let checkpoint = match src.read("checkpoint/checkpoint.json", CHECKPOINT_CAP) {
+        Ok(Some(report)) => {
+            let smaps = match src.read("checkpoint/smaps.txt", SMAPS_CAP) {
+                Ok(b) => b.map(text),
+                Err(e) => {
+                    warnings.push(format!("checkpoint: {e:#}"));
+                    None
+                }
+            };
+            Some(gx_model::CheckpointFiles { report, smaps })
+        }
+        Ok(None) => None,
+        Err(e) => {
+            warnings.push(format!("checkpoint: {e:#}"));
+            None
+        }
+    };
+
     Ok(Bundle {
         name: name.to_string(),
         manifest,
         support,
         runs,
+        checkpoint,
         warnings,
     })
 }
@@ -393,6 +414,28 @@ mod tests {
         assert_eq!(r.metrics_series.as_deref(), Some("m 1 5"));
         assert_eq!(r.unsupported.len(), 1);
         assert_eq!(r.unsupported[0].name, "rseq");
+    }
+
+    #[test]
+    fn reads_optional_checkpoint() {
+        let base = ("manifest.json", r#"{"version":1,"runs":[]}"#);
+        assert!(load(&mem(&[base]), "x").unwrap().checkpoint.is_none());
+        let b = load(
+            &mem(&[
+                base,
+                ("checkpoint/checkpoint.json", "{}"),
+                ("checkpoint/smaps.txt", "s"),
+            ]),
+            "x",
+        )
+        .unwrap();
+        let c = b.checkpoint.unwrap();
+        assert_eq!(c.report, b"{}");
+        assert_eq!(c.smaps.as_deref(), Some("s"));
+        let big = "x".repeat(CHECKPOINT_CAP as usize + 1);
+        let b = load(&mem(&[base, ("checkpoint/checkpoint.json", &big)]), "x").unwrap();
+        assert!(b.checkpoint.is_none());
+        assert!(b.warnings.iter().any(|w| w.starts_with("checkpoint")));
     }
 
     #[test]

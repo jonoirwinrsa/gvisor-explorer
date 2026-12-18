@@ -1,0 +1,38 @@
+{
+  "tool": "gx-checkpoint",
+  "runsc_version": "release-20261214.0",
+  "workload": "Imports modules and builds a 500 MB in-memory table, then serves HTTP on 127.0.0.1:8080.",
+  "cache_dropped": true,
+  "cold": [
+    {"start_ms": 410.2, "setup_ms": 640.8, "total_ms": 1090.4},
+    {"start_ms": 402.7, "setup_ms": 655.1, "total_ms": 1086.0},
+    {"start_ms": 418.9, "setup_ms": 631.3, "total_ms": 1101.7}
+  ],
+  "checkpoint_ms": [170.3, 165.9, 174.8],
+  "restore_ms": [180.1, 176.4, 184.0],
+  "restore_full_ms": [230.5, 228.2, 241.9],
+  "files": [
+    {"name": "checkpoint.img", "bytes": 129451},
+    {"name": "pages.img", "bytes": 549232640},
+    {"name": "pages_meta.img", "bytes": 12574}
+  ],
+  "compressed": {
+    "checkpoint_ms": [270.0, 266.5, 281.2],
+    "restore_ms": [900.0, 893.7, 912.4],
+    "files": [
+      {"name": "checkpoint.img", "bytes": 67912390},
+      {"name": "pages.img", "bytes": 18211840},
+      {"name": "pages_meta.img", "bytes": 12574}
+    ]
+  },
+  "metadata": {
+    "runsc_version": "release-20261214.0",
+    "cpu_features": "fp,asimd,evtstrm,aes,pmull",
+    "compression": "none",
+    "network": "none",
+    "host_fs": "readonly",
+    "container_count": "1",
+    "cpu_usage": "356.556762ms",
+    "gvisor_cpu_usage": "356.511595ms"
+  }
+}

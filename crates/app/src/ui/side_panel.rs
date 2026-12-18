@@ -75,7 +75,8 @@ mod tests {
     use crate::style;
     use egui_kittest::kittest::Queryable;
 
-    const HINT: &str = "Select a syscall in the table, timeline or treemap to see its details.";
+    const HINT: &str =
+        "Click a syscall, blocked call, flame graph frame, benchmark or metric to see its details here.";
 
     struct S {
         open: bool,

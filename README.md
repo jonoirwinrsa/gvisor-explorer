@@ -7,6 +7,7 @@ gVisor runs containers on its own kernel, the *Sentry*, instead of the host's. T
 - **How it works**: the path one system call takes (app, platform trap, Sentry, netstack or Gofer, host kernel), drawn for the run's settings, and how many host syscalls the Sentry made while serving the app's.
 - **What it blocks**: which syscalls and features failed or are not implemented, gathered from gVisor's own logs, the syscall trace and a compatibility probe, with the reason and what apps usually do about it.
 - **What it costs**: disk, network, syscall and startup benchmarks under plain runc and several runsc configurations, with the overhead and a short explanation of each gap.
+- **What checkpointing buys**: a cold start raced against a restore of the same app from a gVisor checkpoint, and what the checkpoint image is made of.
 
 gVisor only runs on Linux, so the app never runs it. A capture script runs the workloads on a Linux host and writes a *capture bundle*; the app opens the bundle. A real capture ships with the app, so it works without Linux at all.
 
@@ -20,12 +21,15 @@ gVisor only runs on Linux, so the app never runs it. A capture script runs the w
 - **Profile**: the Sentry's CPU profile (`runsc debug --profile-cpu`) as a flame graph, coloured by gVisor subsystem (syscalls, VFS, filesystems, Gofer, netstack, platform, memory, Go runtime).
 - **Performance**: a matrix of every measurement against every runtime configuration, coloured by overhead against runc, and bars for one measurement with the reason for the largest gap.
 - **Metrics**: gVisor's own Prometheus metrics for the run, searchable, with explanations for the useful ones. Click one to graph it over the run (rate and running total for counters).
+- **Checkpoint**: a Python app with slow setup, cold-started with `runsc run` and restored with `runsc restore`, timed to its first answered request, split into sandbox boot, interpreter start and setup. Next to it, the image files, the effect of compression, what `runsc statefile` recorded, and a treemap of the memory mappings that fill `pages.img`.
 
 Every column header, number and component has a tooltip; each view has an (i) at the top right that explains it, and **? Help** opens a glossary.
 
 ![Syscalls](docs/syscalls.png)
 
 ![Performance](docs/performance.png)
+
+![Checkpoint](docs/checkpoint.png)
 
 ## What the demo capture shows
 
@@ -35,6 +39,7 @@ Measured on an arm64 Linux VM with the systrap platform (no KVM), so treat the e
 - **Networking costs throughput**: container-to-host iperf3 drops from about 103 Gbit/s under runc to about 33 Gbit/s with netstack, and recovers to about 67 Gbit/s with `--network=host`.
 - **fsync looks over 100x faster** under the default rootfs overlay, because writes stay inside the sandbox and never wait for the host disk. With `--overlay2=none` fsync costs the same as runc. This is a durability trade-off, not a speed-up.
 - **Blocked**: `perf_event_open` (ENODEV), `io_uring_setup` (ENOSYS, off by default), `userfaultfd`, `fanotify_init` and new syscalls such as `process_madvise` fail; most programs fall back without noticing.
+- **Restoring beats starting**: a Python app that spends about 0.9 s building a 3-million-entry table answers its first request 1.01 s after `runsc run`, but 195 ms after `runsc restore` of a checkpoint taken after setup (5.2x faster). Taking the checkpoint takes 135 ms. The 524 MiB image is almost all `pages.img` (the app's memory; the Sentry's own state is 126 KiB). Compressed it shrinks 8x to 65 MiB, but then it restores in 599 ms, because it can't load in the background.
 - **The Sentry's CPU** goes mostly to the Go runtime, the systrap platform and netstack; in a traced run, writing the `--strace` log itself is a large share, and the Profile view says so.
 
 ## Install and run
@@ -52,7 +57,7 @@ gvisor-explorer <bundle-dir>   # open a capture bundle
 gvisor-explorer --demo         # the bundled real capture
 ```
 
-Keyboard: `⌘I` shows or hides the details panel. In the timeline, pinch or `⌘`-scroll zooms, drag or horizontal scroll pans, double-click resets.
+Keyboard: `⌘I` shows or hides the details panel. In the timeline, scrolling or pinching over the bars zooms, drag or horizontal scroll pans, double-click resets.
 
 ## Capturing your own bundle
 
@@ -75,6 +80,7 @@ The demo bundle was captured with runsc `release-20261214.0` on an arm64 Linux V
 | `crates/strace` (`gx-strace`) | Parses `runsc --strace` logs, host `strace -f` output and "Unsupported syscall" lines |
 | `crates/pprof` (`gx-pprof`) | Decodes gzipped pprof profiles and folds stacks by gVisor subsystem |
 | `crates/bench` (`gx-bench`) | Parses fio, iperf3 and the capture's own JSON, the compatibility probe and Prometheus metrics |
+| `crates/checkpoint` (`gx-checkpoint`) | Parses the checkpoint measurements and `/proc/<pid>/smaps` |
 | `crates/analysis` (`gx-analysis`) | Per-syscall and per-thread stats, syscall families, blocked items, app/host comparison |
 | `crates/treemap` (`gx-treemap`) | Squarified treemap layout |
 | `crates/app` (`gvisor-explorer`) | The egui app |

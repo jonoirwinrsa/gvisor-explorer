@@ -56,10 +56,32 @@ pub fn build_extras(bundle: &Bundle) -> (Vec<RunExtras>, Vec<String>) {
     (extras, warnings)
 }
 
+pub struct CheckpointData {
+    pub report: gx_checkpoint::Report,
+    pub mappings: Vec<gx_checkpoint::Mapping>,
+}
+
+pub fn build_checkpoint(bundle: &Bundle) -> Option<Result<CheckpointData, String>> {
+    let files = bundle.checkpoint.as_ref()?;
+    Some(
+        gx_checkpoint::parse_report(&files.report)
+            .map(|report| CheckpointData {
+                report,
+                mappings: files
+                    .smaps
+                    .as_deref()
+                    .map(gx_checkpoint::parse_smaps)
+                    .unwrap_or_default(),
+            })
+            .map_err(|e| format!("{e:#}")),
+    )
+}
+
 pub struct Loaded {
     pub id: u64,
     pub bundle: Arc<Bundle>,
     pub extras: Vec<RunExtras>,
+    pub checkpoint: Option<Result<CheckpointData, String>>,
     pub run: usize,
 }
 
@@ -85,6 +107,7 @@ impl Loaded {
             .unwrap_or(0);
         Self {
             id,
+            checkpoint: build_checkpoint(&bundle),
             bundle: Arc::new(bundle),
             extras,
             run,

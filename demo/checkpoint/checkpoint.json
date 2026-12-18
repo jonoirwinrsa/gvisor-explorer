@@ -1,0 +1,13 @@
+{
+  "tool": "gx-checkpoint",
+  "runsc_version": "release-20261214.0",
+  "workload": "Imports stdlib modules and builds a 3,000,000-entry dict (the slow setup), prints one JSON line, then serves HTTP on 127.0.0.1:8080.",
+  "cache_dropped": true,
+  "cold": [{"start_ms": 63.1, "setup_ms": 876.8, "total_ms": 1014.6},{"start_ms": 47.4, "setup_ms": 842.2, "total_ms": 933.5},{"start_ms": 50.0, "setup_ms": 932.4, "total_ms": 1040.2},{"start_ms": 108.9, "setup_ms": 1127.5, "total_ms": 1324.2},{"start_ms": 58.5, "setup_ms": 850.2, "total_ms": 933.8}],
+  "checkpoint_ms": [169.9,135.1,119.1,174.5,117.1],
+  "restore_ms": [233.0,193.5,194.6,213.6,189.8],
+  "restore_full_ms": [230.5,197.0,180.4,202.9,211.4],
+  "files": [{"name": "checkpoint.img", "bytes": 129366}, {"name": "pages.img", "bytes": 549261312}, {"name": "pages_meta.img", "bytes": 12572}],
+  "compressed": {"checkpoint_ms": [316.5,287.7,288.5,269.2,280.2], "restore_ms": [594.8,617.1,537.4,598.6,599.9], "files": [{"name": "checkpoint.img", "bytes": 67885049}]},
+  "metadata": {"runsc_version": "release-20261214.0", "compression": "none", "network": "none", "host_fs": "readonly", "container_count": "1", "cpu_usage": "374.36845ms", "gvisor_cpu_usage": "374.3432ms", "cpu_features": "fp,asimd,evtstrm,aes,pmull,sha1,sha2,crc32,atomics,fphp,asimdhp,cpuid,asimdrdm,jscvt,fcma,lrcpc,dcpop,sha3,asimddp,sha512,asimdfhm,dit,uscat,ilrcpc,flagm"}
+}
