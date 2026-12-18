@@ -1,0 +1,6 @@
+{
+  "runtime": "runsc",
+  "label": "runsc --overlay2=root:memory",
+  "description": "Rootfs overlay whose upper layer lives in sandbox memory instead of a host file.",
+  "flags": {"platform": "systrap", "network": "sandbox", "overlay2": "root:memory", "directfs": "true"}
+}

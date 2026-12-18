@@ -35,7 +35,7 @@ Only `manifest.json` and each listed run's `config.json` are required. A missing
 
 The unmodified output of `runsc help syscalls --format=json`:
 `{"linux": {"<arch>": {"syscalls": {"<number>": {"name", "support", "note", "urls"?}}}}}`.
-`support` is `Full Support`, `Partial Support` or `Unimplemented`. The app picks the table for `host.arch`.
+`support` is `Full Support`, `Partial Support` or `Unimplemented`. The tables are keyed by Go architecture names (`amd64`, `arm64`); the app maps `host.arch` (`x86_64`, `aarch64`) onto them.
 
 ## runs/&lt;id&gt;/config.json
 
@@ -71,6 +71,9 @@ I1218 11:06:19.805308       1 strace.go:609] [   1:   1] python3 X faccessat(...
 | syscalls.json | 16 MiB |
 | strace.log, host-strace.log | 256 MiB |
 | debug.log | 64 MiB |
+| bench/*.json, probe.json | 32 MiB each, at most 64 bench files |
+| cpu.pprof | 64 MiB (256 MiB decompressed) |
+| metrics.txt | 32 MiB |
 
 ## runs/&lt;id&gt;/bench/
 

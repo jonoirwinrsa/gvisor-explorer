@@ -1402,6 +1402,7 @@ dependencies = [
  "gx-model",
  "gx-pprof",
  "gx-treemap",
+ "image",
  "rfd",
 ]
 

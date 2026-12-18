@@ -24,6 +24,21 @@ pub fn find<'a>(root: &'a Frame, path: &[String]) -> Option<&'a Frame> {
     Some(cur)
 }
 
+pub fn strace_share(root: &Frame) -> i64 {
+    fn walk(f: &Frame, out: &mut i64) {
+        if f.package.ends_with("sentry/strace") {
+            *out = out.saturating_add(f.total);
+            return;
+        }
+        for c in &f.children {
+            walk(c, out);
+        }
+    }
+    let mut n = 0;
+    walk(root, &mut n);
+    n
+}
+
 pub fn pct(part: i64, total: i64) -> f64 {
     if total <= 0 {
         0.0
@@ -85,6 +100,15 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut ProfileState, nav: &mut Na
                 loaded.run_label(run)
             ))
             .color(theme::TEXT_FAINT),
+        );
+    }
+    let traced = pct(strace_share(&p.root), p.total);
+    if traced >= 5.0 {
+        ui.label(
+            RichText::new(format!(
+                "{traced:.0}% of these samples are the Sentry writing the --strace log (strace.*, log.*, fmt.*). The profile was taken during the traced run; without --strace that work disappears."
+            ))
+            .color(theme::BRIGHT_YELLOW),
         );
     }
     ui.horizontal(|ui| {
@@ -306,6 +330,27 @@ fn depth_of(f: &Frame, d: usize) -> usize {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn strace_share_counts_outermost_strace_frames() {
+        let leaf = |name: &str, package: &str, total: i64, children: Vec<Frame>| Frame {
+            name: name.into(),
+            package: package.into(),
+            subsystem: gx_pprof::Subsystem::Other,
+            self_value: 0,
+            total,
+            children,
+        };
+        let inner = leaf("x", "gvisor.dev/gvisor/pkg/sentry/strace", 5, vec![]);
+        let s = leaf("s", "gvisor.dev/gvisor/pkg/sentry/strace", 30, vec![inner]);
+        let root = leaf(
+            "all",
+            "",
+            100,
+            vec![leaf("k", "gvisor.dev/gvisor/pkg/sentry/kernel", 60, vec![s])],
+        );
+        assert_eq!(strace_share(&root), 30);
+    }
 
     #[test]
     fn helpers() {

@@ -1,0 +1,6 @@
+{
+  "runtime": "runsc",
+  "label": "runsc --directfs=false",
+  "description": "directfs off: file access goes through the Gofer over LISAFS instead of the Sentry using host file descriptors directly.",
+  "flags": {"platform": "systrap", "network": "sandbox", "overlay2": "root:self", "directfs": "false"}
+}

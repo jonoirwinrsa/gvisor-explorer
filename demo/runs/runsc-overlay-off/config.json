@@ -1,0 +1,6 @@
+{
+  "runtime": "runsc",
+  "label": "runsc --overlay2=none",
+  "description": "Rootfs overlay off: writes to the container rootfs go through the Gofer to the host filesystem.",
+  "flags": {"platform": "systrap", "network": "sandbox", "overlay2": "none", "directfs": "true"}
+}

@@ -105,12 +105,15 @@ pub fn overhead_pct(baseline: f64, value: f64, higher_is_better: bool) -> Option
     if !baseline.is_finite() || !value.is_finite() || baseline <= 0.0 {
         return None;
     }
-    let delta = if higher_is_better {
-        baseline - value
+    let ratio = if higher_is_better {
+        if value <= 0.0 {
+            return None;
+        }
+        baseline / value
     } else {
-        value - baseline
+        value / baseline
     };
-    let pct = delta / baseline * 100.0;
+    let pct = (ratio - 1.0) * 100.0;
     pct.is_finite().then_some(pct)
 }
 
@@ -121,9 +124,10 @@ mod tests {
     #[test]
     fn overhead_signs() {
         assert_eq!(overhead_pct(100.0, 150.0, false), Some(50.0));
-        assert_eq!(overhead_pct(100.0, 50.0, true), Some(50.0));
+        assert_eq!(overhead_pct(100.0, 50.0, true), Some(100.0));
+        assert_eq!(overhead_pct(100.0, 0.0, true), None);
         assert_eq!(overhead_pct(100.0, 50.0, false), Some(-50.0));
-        assert_eq!(overhead_pct(100.0, 150.0, true), Some(-50.0));
+        assert!((overhead_pct(100.0, 200.0, true).unwrap() + 50.0).abs() < 1e-9);
     }
 
     #[test]

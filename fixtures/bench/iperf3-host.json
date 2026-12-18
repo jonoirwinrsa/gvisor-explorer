@@ -8,7 +8,7 @@
 				"remote_port":	5299
 			}],
 		"version":	"iperf 3.12",
-		"system_info":	"Linux e6bfbc8a6863 7.2.12-orbstack-00394-gbecdd6130068 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 aarch64",
+		"system_info":	"Linux e6bfbc8a6863 7.2.12 #1 SMP PREEMPT Thu Oct 22 22:17:17 UTC 2026 aarch64",
 		"timestamp":	{
 			"time":	"Fri, 18 Dec 2026 16:26:26 GMT",
 			"timesecs":	1797611186

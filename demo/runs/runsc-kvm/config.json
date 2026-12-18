@@ -1,0 +1,7 @@
+{
+  "runtime": "runsc",
+  "label": "runsc --platform=kvm",
+  "description": "gVisor with the KVM platform: the Sentry runs as a guest kernel using hardware virtualization.",
+  "flags": {"platform": "kvm", "network": "sandbox", "overlay2": "root:self", "directfs": "true"},
+  "skipped": "No /dev/kvm on this host (nested virtualization is not available), so the kvm platform cannot run."
+}

@@ -75,8 +75,15 @@ pub fn format_value(v: f64, unit: &str) -> String {
 }
 
 pub fn format_pct(p: f64) -> String {
-    if p.abs() >= 1000.0 {
-        format!("{:.0}x", p / 100.0 + 1.0)
+    let r = 1.0 + p / 100.0;
+    if r >= 10.0 {
+        format!("{r:.0}x")
+    } else if r >= 2.0 {
+        format!("{r:.1}x")
+    } else if r > 0.0 && r <= 0.1 {
+        format!("{:.0}x better", 1.0 / r)
+    } else if r > 0.0 && r <= 0.5 {
+        format!("{:.1}x better", 1.0 / r)
     } else {
         format!("{p:+.0}%")
     }
@@ -99,7 +106,7 @@ pub fn why(workload: Workload, cfg: &RunConfig) -> &'static str {
         Workload::Disk => match (flag("directfs"), flag("overlay2")) {
             (Some("false"), _) => "directfs is off: the Sentry asks the Gofer process for every file operation over an RPC, which adds a round trip to metadata-heavy and small I/O.",
             (_, Some(o)) if o.starts_with("none") => "The rootfs overlay is off, so writes go through to the host filesystem via the Gofer/directfs instead of staying in the sandbox.",
-            _ => "Reads and writes are syscalls the Sentry serves through file descriptors on the host (directfs) or an overlay kept in memory or a host file. Large sequential I/O is close to native; small random I/O and fsync pay the per-syscall trap.",
+            _ => "The default rootfs overlay keeps the container's writes inside the sandbox (in memory, backed by a host file), not on the host filesystem. Writes and fsync therefore never wait for the host disk, which is why fsync-heavy work can look much faster than runc: it is not durable in the same way. Reads of the image's files go through directfs. Compare the --overlay2=none column, where writes go to the host and fsync costs the same as runc.",
         },
         Workload::Metadata => match flag("directfs") {
             Some("false") => "Without directfs every open, stat and unlink is an RPC to the Gofer process, which is why metadata-heavy work suffers most here.",
@@ -173,9 +180,9 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
         .column(Column::exact(96.0))
         .column(Column::initial(210.0).at_least(140.0).clip(true));
     for _ in runs {
-        tb = tb.column(Column::initial(118.0).at_least(90.0).clip(true));
+        tb = tb.column(Column::initial(132.0).at_least(90.0).clip(true));
     }
-    tb.header(36.0, |mut hd| {
+    tb.header(40.0, |mut hd| {
         hd.col(|ui| {
             ui.strong("Workload");
         });
@@ -189,16 +196,20 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
                     Some(why) => format!("{}\n\nSkipped: {why}", r.config.description),
                     None => r.config.description.clone(),
                 };
-                let resp = help::explained_label(
-                    ui,
-                    RichText::new(label).strong(),
-                    if text.is_empty() {
-                        help::perf::OVERHEAD
-                    } else {
-                        &text
-                    },
+                let hint = if text.is_empty() {
+                    help::perf::OVERHEAD
+                } else {
+                    &text
+                };
+                let resp = ui.add(
+                    egui::Label::new(RichText::new(label.replace(" --", "\n--")).strong())
+                        .wrap()
+                        .selectable(false)
+                        .sense(Sense::click()),
                 );
-                if help::clickable(resp.interact(Sense::click())).clicked() {
+                help::dotted_underline(ui, resp.rect, resp.hovered());
+                let resp = help::explain(resp, hint).on_hover_text("Click to show this run");
+                if help::clickable(resp).clicked() {
                     nav.goto_run = Some(i);
                 }
             });
@@ -400,6 +411,9 @@ mod tests {
         assert_eq!(format_pct(12.4), "+12%");
         assert_eq!(format_pct(-3.0), "-3%");
         assert_eq!(format_pct(2400.0), "25x");
+        assert_eq!(format_pct(150.0), "2.5x");
+        assert_eq!(format_pct(-75.0), "4.0x better");
+        assert_eq!(format_pct(-99.3), "143x better");
         assert_eq!(format_value(1234.6, "MiB/s"), "1235 MiB/s");
         assert_eq!(format_value(4.567, "µs"), "4.57 µs");
         assert_eq!(overhead_color(5.0), theme::OK);

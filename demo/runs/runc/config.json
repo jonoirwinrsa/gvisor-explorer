@@ -1,1 +1,6 @@
-{ "runtime": "runc", "label": "runc (baseline)", "description": "Plain Linux containers: the app talks to the host kernel directly." }
+{
+  "runtime": "runc",
+  "label": "runc",
+  "description": "Plain runc (Docker default runtime) on the host kernel, the baseline.",
+  "flags": {}
+}

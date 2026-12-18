@@ -1,0 +1,6 @@
+{
+  "runtime": "runsc",
+  "label": "runsc --network=host",
+  "description": "gVisor using the host network stack instead of netstack: fewer layers for packets, weaker isolation.",
+  "flags": {"platform": "systrap", "network": "host", "overlay2": "root:self", "directfs": "true"}
+}

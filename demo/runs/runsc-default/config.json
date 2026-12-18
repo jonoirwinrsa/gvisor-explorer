@@ -1,1 +1,6 @@
-{ "runtime": "runsc", "label": "runsc (defaults)", "description": "systrap platform, netstack, rootfs overlay, directfs", "flags": { "platform": "systrap", "network": "sandbox", "overlay2": "root:self", "directfs": "true" } }
+{
+  "runtime": "runsc",
+  "label": "runsc (defaults)",
+  "description": "gVisor with its defaults: systrap platform, netstack networking, rootfs overlay backed by a file, directfs on.",
+  "flags": {"platform": "systrap", "network": "sandbox", "overlay2": "root:self", "directfs": "true"}
+}

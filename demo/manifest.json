@@ -1,16 +1,38 @@
 {
   "version": 1,
   "synthetic": false,
-  "created": "2026-12-18T11:06:19Z",
-  "host": { "kernel": "7.2.12", "arch": "aarch64", "cpu": "Apple silicon (Linux VM)", "cpus": 12, "memory_mb": 0, "kvm": false },
+  "created": "2026-12-18T16:47:22Z",
+  "host": {"kernel": "7.2.12", "arch": "aarch64", "cpu": "Apple silicon (Linux VM)", "cpus": 11, "memory_mb": 16039, "kvm": false},
   "runsc_version": "release-20261214.0",
   "docker_version": "29.1.3",
   "commands": {
+    "runtimes": "daemon.json runtimes: runsc-default => runsc ;runsc-hostnet => runsc --network=host;runsc-overlay-off => runsc --overlay2=none;runsc-overlay-memory => runsc --overlay2=root:memory;runsc-nodirectfs => runsc --directfs=false;runsc-trace => runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile;",
+    "build": "docker run --rm -v workloads:/src:ro -v bin:/out gcc:14.2.0 sh -c 'for f in syscall metadata netlat probe; do gcc -static -O2 -Wall -o /out/gx-$f /src/$f.c || exit 1; done'",
+    "syscall": "docker run --rm --runtime=<rt> -v bin:/gx:ro gvx-bench:1 /gx/gx-syscall 2000000",
+    "metadata": "docker run --rm --runtime=<rt> -v bin:/gx:ro gvx-bench:1 /gx/gx-metadata /var/tmp/gx-meta 5000",
+    "fio": "docker run --rm --runtime=<rt> gvx-bench:1 fio --name=<job> --directory=/var/tmp/gx --size=256M --ioengine=psync --output-format=json --runtime=10 [seqread: --rw=read --bs=1M | seqwrite: --rw=write --bs=1M | randread: --rw=randread --bs=4k --time_based | randwrite: --rw=randwrite --bs=4k --time_based | fsync: --rw=write --bs=4k --fsync=1 --time_based]",
+    "iperf3-host": "server: docker run -d --runtime=runc --network=host gvx-bench:1 iperf3 -s -p 5301; client: docker run --rm --runtime=<rt> gvx-bench:1 iperf3 -J -c <bridge gateway> -p 5301 -t 5",
+    "iperf3-c2c": "server: docker run -d --runtime=runc gvx-bench:1 iperf3 -s -p 5201; client: docker run --rm --runtime=<rt> gvx-bench:1 iperf3 -J -c <server container ip> -p 5201 -t 5",
+    "netlat": "server: docker run -d --runtime=runc -v bin:/gx:ro gvx-bench:1 /gx/gx-netlat server 7000; client: docker run --rm --runtime=<rt> -v bin:/gx:ro gvx-bench:1 /gx/gx-netlat client <server container ip> 7000 20000",
+    "probe": "docker run --rm --runtime=<rt> --security-opt seccomp=unconfined -v bin:/gx:ro gvx-bench:1 /gx/gx-probe",
+    "startup": "docker run --rm --runtime=<rt> debian:12.8-slim echo ready (wall time to first output line, 10 samples)",
+    "trace-runtime": "docker runtime runsc-trace = runsc --strace --debug --debug-log=/var/lib/gvx-capture/runsc-logs/ --profile",
+    "trace-run": "docker run -d --name gvx-trace --runtime=runsc-trace --security-opt seccomp=unconfined -v workloads:/work:ro -e GX_DURATION=30 python:3.12-slim-bookworm python3 /work/realistic.py",
+    "cpu-profile": "runsc --root /var/run/docker/runtime-runc/moby debug --profile-cpu=<out>/cpu.pprof --duration=5s <container-id>",
+    "host-strace": "timeout 5 strace -f -tt -T -p <sentry pid> -o host-strace.log",
+    "metrics": "runsc --root /var/run/docker/runtime-runc/moby export-metrics <container-id>",
     "syscalls": "runsc help syscalls --format=json",
-    "runsc-default": "docker run --rm --runtime=runsc-trace --security-opt seccomp=unconfined python:3.12-slim-bookworm python3 /work/probe.py",
-    "runsc-trace runtimeArgs": "--strace --debug --debug-log=/tmp/runsc/",
-    "host-strace": "strace -f -tt -T -p <gvisor_sentry pid>"
+    "version": "runsc --version; docker version --format '{{.Server.Version}}'"
   },
-  "runs": ["runc", "runsc-default"],
-  "notes": ["Early capture: one traced runsc run of the compatibility probe, no benchmarks yet."]
+  "runs": ["runc", "runsc-default", "runsc-kvm", "runsc-hostnet", "runsc-overlay-off", "runsc-overlay-memory", "runsc-nodirectfs"],
+  "notes": [
+    "Flags verified against 'runsc flags' of release-20261214.0: --platform, --network, --overlay2 (values none | root:self | root:memory | all:memory; default root:self; --overlay is deprecated), --directfs (default true), --strace, --debug, --debug-log, --profile, --metric-server.",
+    "Images: python:3.12-slim-bookworm = python@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64; gcc:14.2.0 = gcc@sha256:b99b86a28812b1e6453a231a947dc43d76fe192788a12f344a9b568bf9f5d24c; debian:12.8-slim = debian@sha256:d365f4920711a9074c4bcd178e8f457ee59250426441ab2a5f8106ed8fe948eb; gvx-bench:1 is debian:12.8-slim plus apt fio and iperf3 (fio-3.33, iperf 3.12 (cJSON 1.7.15)).",
+    "All containers use Docker's default security options (default seccomp profile and capabilities); except the compatibility probe, which runs with seccomp=unconfined so that Docker's default seccomp profile (which answers EPERM to many syscalls under both runtimes) does not hide the runtime's own behaviour.",
+    "Benchmarks run without tracing. Parameters: fio size=256M runtime=10s (psync, buffered, container rootfs); iperf3 -t 5; netlat 20000 round trips of 64 bytes; metadata 5000 files; syscall 2000000 iterations; startup 10 samples.",
+    "host-strace.log was truncated to the first 8 MiB of whole lines (original 26 MiB).",
+    "strace.log was truncated to the first 8 MiB of whole lines (original 569 MiB).",
+    "strace.log, host-strace.log, cpu.pprof, metrics.txt and debug.log come from one traced run of capture/workloads/realistic.py (probe mix, http.server + urllib, sqlite3, ssl, json) under runsc-trace, shown under runsc-default. cpu.pprof and host-strace.log each cover 5s of that run, taken one after the other. Tracing slows the Sentry, so no benchmark numbers come from this run.",
+    "runsc help syscalls --format=json keys its tables by Go arch names (amd64, arm64), not by uname -m names."
+  ]
 }
