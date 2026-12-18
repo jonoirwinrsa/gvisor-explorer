@@ -401,7 +401,7 @@ mod tests {
         assert_eq!(format_pct(-3.0), "-3%");
         assert_eq!(format_pct(2400.0), "25x");
         assert_eq!(format_value(1234.6, "MiB/s"), "1235 MiB/s");
-        assert_eq!(format_value(2.71828, "µs"), "2.72 µs");
+        assert_eq!(format_value(4.567, "µs"), "4.57 µs");
         assert_eq!(overhead_color(5.0), theme::OK);
         assert_eq!(overhead_color(50.0), theme::BRIGHT_YELLOW);
         assert_eq!(overhead_color(500.0), theme::WARN);
