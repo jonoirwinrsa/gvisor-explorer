@@ -411,3 +411,92 @@ mod tab_tests {
         }
     }
 }
+
+#[cfg(test)]
+mod fixture_tests {
+    use super::*;
+    use egui_kittest::kittest::Queryable;
+    use egui_kittest::Harness;
+
+    fn fixture(name: &str) -> Vec<u8> {
+        std::fs::read(
+            std::path::Path::new(env!("CARGO_MANIFEST_DIR"))
+                .join("../../fixtures")
+                .join(name),
+        )
+        .unwrap()
+    }
+
+    fn bundle() -> Bundle {
+        let mut src = gx_bundle::MemSource::default();
+        let mut put = |k: &str, v: Vec<u8>| {
+            src.files.insert(k.to_string(), v);
+        };
+        put(
+            "manifest.json",
+            br#"{"version":1,"runs":["runc","runsc"]}"#.to_vec(),
+        );
+        put("syscalls.json", fixture("runsc-syscalls.json"));
+        put(
+            "runs/runc/config.json",
+            br#"{"runtime":"runc","label":"runc"}"#.to_vec(),
+        );
+        put(
+            "runs/runsc/config.json",
+            br#"{"runtime":"runsc","label":"runsc","flags":{"platform":"systrap"}}"#.to_vec(),
+        );
+        for f in [
+            "fio-randread.json",
+            "fio-seqwrite.json",
+            "iperf3-host.json",
+            "syscall.json",
+            "netlat.json",
+        ] {
+            put(&format!("runs/runc/bench/{f}"), fixture(&format!("bench/{f}")));
+            put(&format!("runs/runsc/bench/{f}"), fixture(&format!("bench/{f}")));
+        }
+        put("runs/runsc/probe.json", fixture("bench/probe.json"));
+        put("runs/runsc/cpu.pprof", fixture("cpu-runsc.pprof"));
+        put("runs/runsc/metrics.txt", fixture("metrics.txt"));
+        put("runs/runsc/strace.log", fixture("runsc-strace.log"));
+        gx_bundle::load(&src, "fixtures").unwrap()
+    }
+
+    #[test]
+    fn profile_performance_and_metrics_render_from_fixtures() {
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(1400.0, 900.0))
+            .build_ui_state(
+                |ui, app: &mut Option<ExplorerApp>| {
+                    let ctx = ui.ctx().clone();
+                    app.get_or_insert_with(|| {
+                        let mut a = ExplorerApp::create(&ctx, Startup::None);
+                        let b = bundle();
+                        let (x, w) = crate::data::build_extras(&b);
+                        assert!(w.is_empty(), "{w:?}");
+                        a.install(b, x);
+                        a
+                    })
+                    .frame_ui(ui);
+                },
+                None,
+            );
+        h.run();
+        let app = h.state().as_ref().unwrap();
+        let loaded = app.loaded.as_ref().unwrap();
+        assert!(matches!(loaded.extras[1].profile, Some(Ok(_))));
+        assert!(!loaded.extras[1].metrics.is_empty());
+        assert!(!loaded.extras[0].measures.is_empty());
+        h.state_mut().as_mut().unwrap().tab = Tab::Performance;
+        h.run();
+        assert!(h.query_by_label_contains("Overhead against runc").is_some());
+        h.state_mut().as_mut().unwrap().tab = Tab::Profile;
+        h.run();
+        assert!(h.query_by_label_contains("By subsystem").is_some());
+        h.state_mut().as_mut().unwrap().tab = Tab::Metrics;
+        h.run();
+        assert!(h.query_all_by_label_contains("runsc_fs_opens").count() >= 1);
+        h.state_mut().as_mut().unwrap().tab = Tab::Blocked;
+        h.run();
+    }
+}
