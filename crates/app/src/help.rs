@@ -147,7 +147,7 @@ pub fn syscall_doc_url(arch: &str, name: &str) -> String {
 pub mod topbar {
     pub const OPEN: &str = "Open a capture bundle.\n\nA bundle is the folder made by capture/capture.sh on a Linux host, containing manifest.json. You can also drag the folder onto the window.";
     pub const DEMO: &str = "Open the sample capture that ships with the app: a real gVisor run of a small Python probe on an arm64 Linux VM.";
-    pub const RUN: &str = "Which run of the capture to show. Each run is one container started with one runtime configuration (plain runc, or runsc with a set of flags). Only runsc runs have a syscall trace.";
+    pub const RUN: &str = "Which runtime configuration to show. The capture ran the same workloads once per configuration: plain runc, gVisor (runsc) with its defaults, and runsc with one flag changed.\n\nThe Performance tab compares them all. The syscall trace, CPU profile and metrics come from one traced run; hover a configuration to see what data it has.";
 }
 
 pub mod summary {

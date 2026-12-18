@@ -426,6 +426,32 @@ mod timeline_tests {
     use egui_kittest::Harness;
 
     #[test]
+    fn configuration_buttons_switch_run() {
+        let mut h = Harness::builder()
+            .with_size(egui::vec2(1400.0, 900.0))
+            .build_ui_state(
+                |ui, app: &mut Option<ExplorerApp>| {
+                    let ctx = ui.ctx().clone();
+                    app.get_or_insert_with(|| {
+                        let mut a = ExplorerApp::create(&ctx, Startup::None);
+                        let b = crate::demo::bundle().unwrap();
+                        let (x, _) = crate::data::build_extras(&b);
+                        a.install(b, x);
+                        a
+                    })
+                    .frame_ui(ui);
+                },
+                None,
+            );
+        h.run();
+        h.get_by_label("runc").click();
+        h.run();
+        let l = h.state().as_ref().unwrap().loaded.as_ref().unwrap();
+        assert_eq!(l.bundle.runs[l.run].id, "runc");
+        h.get_by_label("runsc --platform=kvm (skipped)");
+    }
+
+    #[test]
     fn reset_zoom_button_restores_full_span() {
         let mut h = Harness::builder()
             .with_size(egui::vec2(1400.0, 900.0))

@@ -47,37 +47,6 @@ pub fn show(ui: &mut Ui, bar: &mut TopBar, loaded: Option<&Loaded>, running: Opt
         {
             action = Some(Action::Demo);
         }
-        if let Some(l) = loaded {
-            ui.add_space(12.0);
-            let run_label = |i: usize| {
-                l.bundle
-                    .runs
-                    .get(i)
-                    .map(|r| {
-                        if r.config.label.is_empty() {
-                            r.id.clone()
-                        } else {
-                            r.config.label.clone()
-                        }
-                    })
-                    .unwrap_or_default()
-            };
-            let mut sel = l.run;
-            egui::ComboBox::from_id_salt("run")
-                .selected_text(run_label(sel))
-                .width(220.0)
-                .show_ui(ui, |ui| {
-                    for i in 0..l.bundle.runs.len() {
-                        ui.selectable_value(&mut sel, i, run_label(i));
-                    }
-                })
-                .response
-                .on_hover_cursor(egui::CursorIcon::PointingHand)
-                .tip(help::topbar::RUN);
-            if sel != l.run {
-                action = Some(Action::SelectRun(sel));
-            }
-        }
         if let Some(status) = running {
             ui.spinner();
             ui.label(status);
@@ -86,5 +55,76 @@ pub fn show(ui: &mut Ui, bar: &mut TopBar, loaded: Option<&Loaded>, running: Opt
             ui.toggle_value(&mut bar.show_help, "? Help");
         });
     });
+    if let Some(l) = loaded {
+        ui.add_space(6.0);
+        ui.horizontal_wrapped(|ui| {
+            ui.label(RichText::new("Configuration").color(theme::TEXT_DIM))
+                .tip(help::topbar::RUN);
+            ui.add_space(4.0);
+            let mut order: Vec<usize> = (0..l.bundle.runs.len()).collect();
+            order.sort_by_key(|&i| l.bundle.runs[i].config.skipped.is_some());
+            for i in order {
+                let r = &l.bundle.runs[i];
+                let label = if r.config.label.is_empty() {
+                    r.id.as_str()
+                } else {
+                    r.config.label.as_str()
+                };
+                let skipped = r.config.skipped.is_some();
+                let text = if skipped {
+                    RichText::new(format!("{label} (skipped)")).color(theme::TEXT_FAINT)
+                } else {
+                    RichText::new(label)
+                };
+                let resp =
+                    help::clickable(ui.add(egui::Button::new(text).selected(i == l.run))).tip(&run_tip(r));
+                if resp.clicked() && i != l.run {
+                    action = Some(Action::SelectRun(i));
+                }
+            }
+        });
+    }
     action
+}
+
+pub fn run_tip(r: &gx_model::Run) -> String {
+    let mut out = r.config.description.clone();
+    if let Some(why) = &r.config.skipped {
+        out.push_str(&format!("\n\nNot run: {why}"));
+        return out;
+    }
+    let mut has = Vec::new();
+    if r.strace.as_ref().is_some_and(|t| !t.events.is_empty()) {
+        has.push("syscall trace");
+    }
+    if r.pprof.is_some() {
+        has.push("CPU profile");
+    }
+    if r.metrics.is_some() || r.metrics_series.is_some() {
+        has.push("metrics");
+    }
+    if !r.bench.is_empty() {
+        has.push("benchmarks");
+    }
+    if r.probe.is_some() {
+        has.push("compatibility probe");
+    }
+    if !has.is_empty() {
+        out.push_str(&format!("\n\nData: {}.", has.join(", ")));
+    }
+    out
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn run_tips_say_what_data_each_run_has() {
+        let b = crate::demo::bundle().unwrap();
+        let tip = |id: &str| run_tip(b.runs.iter().find(|r| r.id == id).unwrap());
+        assert!(tip("runsc-default").contains("Data: syscall trace, CPU profile, metrics, benchmarks"));
+        assert!(tip("runc").contains("Data: benchmarks, compatibility probe."));
+        assert!(tip("runsc-kvm").contains("Not run: No /dev/kvm"));
+    }
 }

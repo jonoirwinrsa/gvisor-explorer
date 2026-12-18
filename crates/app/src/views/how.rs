@@ -137,6 +137,16 @@ fn arrow(painter: &egui::Painter, from: Pos2, to: Pos2, color: Color32, dashed: 
 }
 
 fn edge(a: Rect, b: Rect) -> (Pos2, Pos2) {
+    let (lo, hi) = (a.min.x.max(b.min.x), a.max.x.min(b.max.x));
+    if hi - lo > 20.0 && (a.max.y < b.min.y || b.max.y < a.min.y) {
+        let x = (lo + hi) / 2.0;
+        let (ya, yb) = if a.max.y < b.min.y {
+            (a.max.y + 3.0, b.min.y - 3.0)
+        } else {
+            (a.min.y - 3.0, b.max.y + 3.0)
+        };
+        return (pos2(x, ya), pos2(x, yb));
+    }
     let ca = a.center();
     let cb = b.center();
     let clip = |r: Rect, from: Pos2, to: Pos2| {
@@ -159,23 +169,35 @@ fn edge(a: Rect, b: Rect) -> (Pos2, Pos2) {
     )
 }
 
+fn layout(rect: Rect) -> ([(Component, Rect); 6], Rect, f32) {
+    let w = rect.width();
+    let bw = (w - 60.0) / 3.0;
+    let col = |i: f32| rect.min.x + 20.0 + i * (bw + 10.0);
+    let r = |x: f32, y: f32, ww: f32, hh: f32| Rect::from_min_size(pos2(x, rect.min.y + y), vec2(ww, hh));
+    let sandbox = Rect::from_min_max(
+        pos2(rect.min.x + 10.0, rect.min.y + 92.0),
+        pos2(rect.max.x - 50.0, rect.min.y + 348.0),
+    );
+    let inner = sandbox.max.x - 10.0 - col(0.0);
+    let boxes = [
+        (Component::App, r(col(1.0), 18.0, bw, 52.0)),
+        (Component::Platform, r(col(1.0), 104.0, bw, 52.0)),
+        (Component::Sentry, r(col(0.0), 190.0, inner, 62.0)),
+        (Component::Netstack, r(col(0.0), 286.0, bw, 52.0)),
+        (Component::Gofer, r(col(1.0), 286.0, bw, 52.0)),
+        (Component::Host, r(col(0.0), 366.0, w - 40.0, 48.0)),
+    ];
+    (boxes, sandbox, bw)
+}
+
 fn diagram(ui: &mut Ui, f: &Flags, state: &mut HowState) {
     let w = ui.available_width().min(760.0);
     let h = 430.0;
     let (rect, _) = ui.allocate_exact_size(vec2(w, h), Sense::hover());
     let painter = ui.painter_at(rect);
     painter.rect_filled(rect, CornerRadius::same(6), theme::TREEMAP_BG);
-    let bw = (w - 60.0) / 3.0;
+    let (boxes, sandbox, bw) = layout(rect);
     let col = |i: f32| rect.min.x + 20.0 + i * (bw + 10.0);
-    let r = |x: f32, y: f32, ww: f32, hh: f32| Rect::from_min_size(pos2(x, rect.min.y + y), vec2(ww, hh));
-    let boxes = [
-        (Component::App, r(col(1.0), 18.0, bw, 52.0)),
-        (Component::Platform, r(col(1.0), 104.0, bw, 52.0)),
-        (Component::Sentry, r(col(0.0), 190.0, w - 40.0, 62.0)),
-        (Component::Netstack, r(col(0.0), 286.0, bw, 52.0)),
-        (Component::Gofer, r(col(1.0), 286.0, bw, 52.0)),
-        (Component::Host, r(col(0.0), 366.0, w - 40.0, 48.0)),
-    ];
     let get = |c: Component| boxes.iter().find(|b| b.0 == c).map(|b| b.1).unwrap_or(rect);
     let fade = |c: Component, base: Color32| {
         let off = f.runc && c != Component::App && c != Component::Host
@@ -256,10 +278,6 @@ fn diagram(ui: &mut Ui, f: &Flags, state: &mut HowState) {
         "a few host syscalls",
         FontId::proportional(11.0),
         theme::TEXT_FAINT,
-    );
-    let sandbox = Rect::from_min_max(
-        pos2(rect.min.x + 10.0, get(Component::Platform).min.y - 12.0),
-        pos2(rect.max.x - 50.0, get(Component::Gofer).max.y + 10.0),
     );
     painter.rect_stroke(
         sandbox,
@@ -471,4 +489,41 @@ fn headline(ui: &mut Ui, c: &Comparison, nav: &mut Nav) {
             }
         });
     });
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn stacked_boxes_get_straight_arrows() {
+        let top = Rect::from_min_size(pos2(100.0, 0.0), vec2(200.0, 50.0));
+        let wide = Rect::from_min_size(pos2(0.0, 100.0), vec2(600.0, 50.0));
+        let (p, q) = edge(top, wide);
+        assert_eq!((p.x, q.x), (200.0, 200.0));
+        assert_eq!((p.y, q.y), (53.0, 97.0));
+        let (p, q) = edge(wide, top);
+        assert_eq!((p.x, p.y, q.y), (200.0, 97.0, 53.0));
+        let side = Rect::from_min_size(pos2(700.0, 100.0), vec2(100.0, 50.0));
+        let (p, q) = edge(top, side);
+        assert!(p.x != q.x);
+    }
+
+    #[test]
+    fn sandboxed_boxes_sit_inside_the_sandbox() {
+        for w in [500.0, 760.0] {
+            let rect = Rect::from_min_size(pos2(5.0, 7.0), vec2(w, 430.0));
+            let (boxes, sandbox, _) = layout(rect);
+            for (c, b) in boxes {
+                let inside = sandbox.contains_rect(b);
+                match c {
+                    Component::Platform | Component::Sentry | Component::Netstack | Component::Gofer => {
+                        assert!(inside, "{c:?} {b:?} outside {sandbox:?}")
+                    }
+                    Component::App | Component::Host => assert!(!inside, "{c:?} inside sandbox"),
+                }
+                assert!(rect.contains_rect(b));
+            }
+        }
+    }
 }
