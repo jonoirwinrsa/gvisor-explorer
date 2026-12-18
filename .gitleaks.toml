@@ -3,4 +3,4 @@ useDefault = true
 
 [allowlist]
 description = "Public signing-key fingerprint from the python image's environment (GPG_KEY), visible in captured strace logs"
-regexes = ['''GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305''']
+regexes = ['''7169605F62C751356D054A26A821E680E5FA6305''']

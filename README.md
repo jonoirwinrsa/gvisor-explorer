@@ -27,6 +27,16 @@ Every column header, number and component has a tooltip; each view has an (i) at
 
 ![Performance](docs/performance.png)
 
+## What the demo capture shows
+
+Measured on an arm64 Linux VM with the systrap platform (no KVM), so treat the exact numbers as illustrative:
+
+- **Syscalls are about 12x slower** (getpid: 98 ns under runc, about 1.2 µs under runsc). Every call is trapped and handled by the Sentry, so cheap calls show the biggest relative cost. The setting barely matters here, because all of these configurations use systrap.
+- **Networking costs throughput**: container-to-host iperf3 drops from about 103 Gbit/s under runc to about 33 Gbit/s with netstack, and recovers to about 67 Gbit/s with `--network=host`.
+- **fsync looks over 100x faster** under the default rootfs overlay, because writes stay inside the sandbox and never wait for the host disk. With `--overlay2=none` fsync costs the same as runc. This is a durability trade-off, not a speed-up.
+- **Blocked**: `perf_event_open` (ENODEV), `io_uring_setup` (ENOSYS, off by default), `userfaultfd`, `fanotify_init` and new syscalls such as `process_madvise` fail; most programs fall back without noticing.
+- **The Sentry's CPU** goes mostly to the Go runtime, the systrap platform and netstack; in a traced run, writing the `--strace` log itself is a large share, and the Profile view says so.
+
 ## Install and run
 
 Requires Rust (the toolchain is pinned in `rust-toolchain.toml`; rustup installs it).
