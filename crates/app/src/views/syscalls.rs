@@ -5,6 +5,7 @@ use gx_analysis::{Filter, SyscallStat, ThreadStat};
 use crate::data::Loaded;
 use crate::format::{format_count, format_ns};
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Selection};
 use crate::theme;
 use crate::timeline::{self, TimelineState};
@@ -177,7 +178,7 @@ fn filter_bar(ui: &mut Ui, state: &mut SyscallsState) {
             })
             .response
             .on_hover_cursor(egui::CursorIcon::PointingHand)
-            .on_hover_text(h::THREAD_FILTER);
+            .tip(h::THREAD_FILTER);
         state.filter.tid = tid;
 
         let mut errno = state.filter.errno.clone();
@@ -193,17 +194,17 @@ fn filter_bar(ui: &mut Ui, state: &mut SyscallsState) {
                         format!("{name} ({})", format_count(*n)),
                     );
                     if let Some(t) = help::errno_text(name) {
-                        resp.on_hover_text(t);
+                        resp.tip(t);
                     }
                 }
             })
             .response
             .on_hover_cursor(egui::CursorIcon::PointingHand)
-            .on_hover_text(h::ERRNO_FILTER);
+            .tip(h::ERRNO_FILTER);
         state.filter.errno = errno;
 
         help::clickable(ui.checkbox(&mut state.filter.problems_only, "Partial / unimplemented only"))
-            .on_hover_text(h::PROBLEMS);
+            .tip(h::PROBLEMS);
 
         ui.add_space(8.0);
         ui.add_sized(
@@ -212,7 +213,7 @@ fn filter_bar(ui: &mut Ui, state: &mut SyscallsState) {
                 .hint_text("filter by name")
                 .vertical_align(egui::Align::Center),
         )
-        .on_hover_text(h::SEARCH);
+        .tip(h::SEARCH);
         if (state.filter.is_active() || !state.search.is_empty())
             && help::clickable(ui.button("Clear")).clicked()
         {
@@ -281,7 +282,7 @@ fn table(ui: &mut Ui, state: &SyscallsState, nav: &mut Nav) {
                 });
                 row.col(|ui| {
                     let resp = ui.label(RichText::new(s.support.label()).color(color));
-                    resp.on_hover_text(help::support::text(s.support));
+                    resp.tip(help::support::text(s.support));
                 });
                 row.col(|ui| {
                     let (r, _) = ui.allocate_exact_size(egui::vec2(8.0, 8.0), Sense::hover());

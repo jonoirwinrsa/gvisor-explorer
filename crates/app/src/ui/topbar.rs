@@ -4,6 +4,7 @@ use egui::{RichText, Ui};
 
 use crate::data::Loaded;
 use crate::help;
+use crate::help::Tip;
 use crate::theme;
 
 #[derive(Default)]
@@ -30,7 +31,7 @@ pub fn show(ui: &mut Ui, bar: &mut TopBar, loaded: Option<&Loaded>, running: Opt
         let busy = running.is_some();
         let open = ui
             .add_enabled(!busy, egui::Button::new("Open bundle…"))
-            .on_hover_text(help::topbar::OPEN);
+            .tip(help::topbar::OPEN);
         if open.clicked() {
             if let Some(p) = rfd::FileDialog::new()
                 .set_title("Open capture bundle")
@@ -41,7 +42,7 @@ pub fn show(ui: &mut Ui, bar: &mut TopBar, loaded: Option<&Loaded>, running: Opt
         }
         if ui
             .add_enabled(!busy, egui::Button::new("Demo"))
-            .on_hover_text(help::topbar::DEMO)
+            .tip(help::topbar::DEMO)
             .clicked()
         {
             action = Some(Action::Demo);
@@ -72,7 +73,7 @@ pub fn show(ui: &mut Ui, bar: &mut TopBar, loaded: Option<&Loaded>, running: Opt
                 })
                 .response
                 .on_hover_cursor(egui::CursorIcon::PointingHand)
-                .on_hover_text(help::topbar::RUN);
+                .tip(help::topbar::RUN);
             if sel != l.run {
                 action = Some(Action::SelectRun(sel));
             }

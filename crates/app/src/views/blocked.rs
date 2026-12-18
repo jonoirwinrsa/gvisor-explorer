@@ -4,6 +4,7 @@ use gx_analysis::blocked::BlockedItem;
 
 use crate::data::Loaded;
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Selection};
 use crate::theme;
 
@@ -77,8 +78,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut BlockedState, nav: &mut Na
         return;
     }
     ui.horizontal(|ui| {
-        help::clickable(ui.checkbox(&mut state.only_gvisor, "Only what runc allows"))
-            .on_hover_text(h::ONLY_GVISOR);
+        help::clickable(ui.checkbox(&mut state.only_gvisor, "Only what runc allows")).tip(h::ONLY_GVISOR);
         let n = state.items.len();
         ui.weak(format!("{n} items"));
     });

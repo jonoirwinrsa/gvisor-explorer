@@ -37,18 +37,28 @@ pub fn show(ui: &mut Ui, loaded: &Loaded) {
         let mut names = std::collections::HashSet::new();
         let mut tids = std::collections::HashSet::new();
         let mut errors = 0u64;
-        let mut problems = 0u64;
         for e in events {
             names.insert(e.name.as_str());
             tids.insert(e.tid);
             errors += e.errno.is_some() as u64;
-            problems += gx_analysis::is_problem(b.support.support_of(&e.name)) as u64;
         }
+        let problems = names
+            .iter()
+            .filter(|n| gx_analysis::is_problem(b.support.support_of(n)))
+            .count() as u64;
         items.push(("Syscalls made", format_count(events.len() as u64), s::EVENTS));
         items.push(("Distinct", format_count(names.len() as u64), s::DISTINCT));
         items.push(("Errors", format_count(errors), s::ERRORS));
         items.push(("Threads", format_count(tids.len() as u64), s::THREADS));
-        items.push(("Partial / unimpl.", format_count(problems), s::PROBLEMS));
+        items.push((
+            "Partial / unimpl.",
+            format!(
+                "{} of {}",
+                format_count(problems),
+                format_count(names.len() as u64)
+            ),
+            s::PROBLEMS,
+        ));
     }
     ui.horizontal_wrapped(|ui| {
         ui.spacing_mut().item_spacing = egui::vec2(8.0, 8.0);

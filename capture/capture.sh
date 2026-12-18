@@ -234,8 +234,8 @@ bench_config() {
 
 	bench_step "syscall" "$b/syscall.json" run_in "$rt" /gx/gx-syscall "$SYSCALL_ITERS"
 	bench_step "metadata" "$b/metadata.json" run_in "$rt" /gx/gx-metadata /var/tmp/gx-meta "$META_FILES"
-	bench_step "fio seqread" "$b/fio-seqread.json" fio_job "$rt" seqread --rw=read --bs=1M --runtime=$FIO_RUNTIME
-	bench_step "fio seqwrite" "$b/fio-seqwrite.json" fio_job "$rt" seqwrite --rw=write --bs=1M --runtime=$FIO_RUNTIME
+	bench_step "fio seqread" "$b/fio-seqread.json" fio_job "$rt" seqread --rw=read --bs=1M --runtime=$FIO_RUNTIME --time_based
+	bench_step "fio seqwrite" "$b/fio-seqwrite.json" fio_job "$rt" seqwrite --rw=write --bs=1M --runtime=$FIO_RUNTIME --time_based
 	bench_step "fio randread" "$b/fio-randread.json" fio_job "$rt" randread --rw=randread --bs=4k --runtime=$FIO_RUNTIME --time_based
 	bench_step "fio randwrite" "$b/fio-randwrite.json" fio_job "$rt" randwrite --rw=randwrite --bs=4k --runtime=$FIO_RUNTIME --time_based
 	bench_step "fio fsync" "$b/fio-fsync.json" fio_job "$rt" fsync --rw=write --bs=4k --fsync=1 --runtime=$FIO_RUNTIME --time_based
@@ -257,7 +257,7 @@ bench_config() {
 
 add_command "syscall" "docker run --rm --runtime=<rt> -v bin:/gx:ro $BENCH_IMG /gx/gx-syscall $SYSCALL_ITERS"
 add_command "metadata" "docker run --rm --runtime=<rt> -v bin:/gx:ro $BENCH_IMG /gx/gx-metadata /var/tmp/gx-meta $META_FILES"
-add_command "fio" "docker run --rm --runtime=<rt> $BENCH_IMG fio --name=<job> --directory=/var/tmp/gx --size=$FIO_SIZE --ioengine=psync --output-format=json --runtime=$FIO_RUNTIME [seqread: --rw=read --bs=1M | seqwrite: --rw=write --bs=1M | randread: --rw=randread --bs=4k --time_based | randwrite: --rw=randwrite --bs=4k --time_based | fsync: --rw=write --bs=4k --fsync=1 --time_based]"
+add_command "fio" "docker run --rm --runtime=<rt> $BENCH_IMG fio --name=<job> --directory=/var/tmp/gx --size=$FIO_SIZE --ioengine=psync --output-format=json --runtime=$FIO_RUNTIME [seqread: --rw=read --bs=1M --time_based | seqwrite: --rw=write --bs=1M --time_based | randread: --rw=randread --bs=4k --time_based | randwrite: --rw=randwrite --bs=4k --time_based | fsync: --rw=write --bs=4k --fsync=1 --time_based]"
 add_command "iperf3-host" "server: docker run -d --runtime=runc --network=host $BENCH_IMG iperf3 -s -p 5301; client: docker run --rm --runtime=<rt> $BENCH_IMG iperf3 -J -c <bridge gateway> -p 5301 -t $IPERF_SECS"
 add_command "iperf3-c2c" "server: docker run -d --runtime=runc $BENCH_IMG iperf3 -s -p 5201; client: docker run --rm --runtime=<rt> $BENCH_IMG iperf3 -J -c <server container ip> -p 5201 -t $IPERF_SECS"
 add_command "netlat" "server: docker run -d --runtime=runc -v bin:/gx:ro $BENCH_IMG /gx/gx-netlat server 7000; client: docker run --rm --runtime=<rt> -v bin:/gx:ro $BENCH_IMG /gx/gx-netlat client <server container ip> 7000 $NETLAT_N"

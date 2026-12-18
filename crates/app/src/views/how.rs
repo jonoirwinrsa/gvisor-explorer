@@ -9,6 +9,7 @@ use gx_model::Runtime;
 use crate::data::Loaded;
 use crate::format::{format_count, format_ns};
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Tab};
 use crate::theme;
 
@@ -277,7 +278,7 @@ fn diagram(ui: &mut Ui, f: &Flags, state: &mut HowState) {
     for (c, b) in boxes {
         let id = ui.id().with(("how-box", c as u8));
         let resp = ui.interact(b, id, Sense::click());
-        let resp = help::clickable(resp).on_hover_text(c.text());
+        let resp = help::clickable(resp).tip(c.text());
         if resp.clicked() {
             state.selected = Some(c);
         }
@@ -342,7 +343,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut HowState, nav: &mut Nav) {
                     match state.selected {
                         None => {
                             ui.label(RichText::new("How a syscall travels").size(18.0).strong());
-                            ui.add(egui::Label::new(help::how::OVERVIEW).wrap());
+                            help::rich(ui, help::how::OVERVIEW);
                             ui.add_space(6.0);
                             ui.label(
                                 RichText::new("Click a box to learn what it does.").color(theme::TEXT_FAINT),
@@ -350,7 +351,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut HowState, nav: &mut Nav) {
                         }
                         Some(c) => {
                             ui.label(RichText::new(c.title(&f)).size(18.0).strong().color(c.color()));
-                            ui.add(egui::Label::new(c.text()).wrap());
+                            help::rich(ui, c.text());
                             if let Some((label, tab)) = c.link() {
                                 ui.add_space(6.0);
                                 if help::clickable(ui.link(label)).clicked() {

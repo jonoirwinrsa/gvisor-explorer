@@ -3,6 +3,7 @@ use egui::{RichText, Ui};
 use crate::data::Loaded;
 use crate::format::{format_count, format_ns};
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Selection};
 use crate::theme;
 use crate::views::blocked::BlockedState;
@@ -65,10 +66,10 @@ fn blocked_item(ui: &mut Ui, loaded: &Loaded, blocked: &BlockedState, nav: &mut 
     match help::known_blocked(crate::views::blocked::real_name(loaded, name)) {
         Some(k) => {
             ui.label(RichText::new(k.reason).strong().color(theme::BRIGHT_YELLOW));
-            ui.add(egui::Label::new(k.why).wrap());
+            help::rich(ui, k.why);
             ui.add_space(4.0);
             ui.strong("What apps do about it");
-            ui.add(egui::Label::new(k.apps).wrap());
+            help::rich(ui, k.apps);
         }
         None => {
             ui.label(RichText::new(help::support::text(it.support)).color(theme::TEXT_DIM));
@@ -162,7 +163,7 @@ fn bench(ui: &mut Ui, loaded: &Loaded, run: usize, workload: &str, name: &str) {
     if let Some(cfg) = loaded.bundle.runs.get(run).map(|r| &r.config) {
         ui.add_space(6.0);
         ui.strong("Why");
-        ui.add(egui::Label::new(perf::why(r.workload, cfg)).wrap());
+        help::rich(ui, perf::why(r.workload, cfg));
         if !cfg.flags.is_empty() {
             ui.add_space(6.0);
             for (k, v) in &cfg.flags {
@@ -209,7 +210,7 @@ fn syscall(ui: &mut Ui, loaded: &Loaded, sys: &SyscallsState, nav: &mut Nav, nam
         "Compatibility reference on gvisor.dev",
         help::syscall_doc_url(loaded.arch(), name),
     )
-    .on_hover_text(help::details::DOCS);
+    .tip(help::details::DOCS);
     ui.separator();
 
     let Some(s) = sys.all.iter().find(|s| s.name == name) else {

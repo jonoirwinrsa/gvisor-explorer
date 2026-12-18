@@ -5,6 +5,7 @@ use gx_model::{RunConfig, Runtime};
 
 use crate::data::Loaded;
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Selection};
 use crate::theme;
 
@@ -64,6 +65,10 @@ pub fn overhead_color(pct: f64) -> Color32 {
 }
 
 pub fn format_value(v: f64, unit: &str) -> String {
+    if v.abs() >= 10_000.0 && v.is_finite() {
+        let n = crate::format::format_count(v.abs().round() as u64);
+        return format!("{}{n} {unit}", if v < 0.0 { "-" } else { "" });
+    }
     let digits = if v.abs() >= 100.0 {
         0
     } else if v.abs() >= 10.0 {
@@ -97,16 +102,16 @@ pub fn why(workload: Workload, cfg: &RunConfig) -> &'static str {
     match workload {
         Workload::Syscall => match flag("platform") {
             Some("kvm") => "With KVM the app runs in a lightweight VM; a syscall becomes a switch into the Sentry without going through the host kernel's seccomp path, which is cheaper than systrap. The Sentry still has to implement the call.",
-            _ => "Every syscall is trapped by seccomp (systrap) and handed to the Sentry, which implements it in Go. Even a trivial call like getpid pays for the trap and the switch, so cheap syscalls show the largest relative overhead.",
+            _ => "Every syscall is trapped by seccomp (systrap) and handed to the Sentry, which implements it in Go.\n\nEven a trivial call like getpid pays for the trap and the switch, so cheap syscalls show the largest relative overhead.",
         },
         Workload::Network | Workload::Latency => match flag("network") {
-            Some("host") => "--network=host: the Sentry uses host sockets instead of netstack, so most of the network gap disappears; what remains is the syscall trap per send/receive.",
-            _ => "Packets go through gVisor's netstack inside the Sentry and then out through the container's virtual interface, instead of the host kernel's TCP stack. Each send and receive is also a trapped syscall. Throughput drops and round trips get slower.",
+            Some("host") => "With --network=host the Sentry uses host sockets instead of netstack, so most of the network gap disappears; what remains is the syscall trap per send/receive.",
+            _ => "Packets go through gVisor's netstack inside the Sentry and then out through the container's virtual interface, instead of the host kernel's TCP stack.\n\nEach send and receive is also a trapped syscall. Throughput drops and round trips get slower.",
         },
         Workload::Disk => match (flag("directfs"), flag("overlay2")) {
             (Some("false"), _) => "directfs is off: the Sentry asks the Gofer process for every file operation over an RPC, which adds a round trip to metadata-heavy and small I/O.",
             (_, Some(o)) if o.starts_with("none") => "The rootfs overlay is off, so writes go through to the host filesystem via the Gofer/directfs instead of staying in the sandbox.",
-            _ => "The default rootfs overlay keeps the container's writes inside the sandbox (in memory, backed by a host file), not on the host filesystem. Writes and fsync therefore never wait for the host disk, which is why fsync-heavy work can look much faster than runc: it is not durable in the same way. Reads of the image's files go through directfs. Compare the --overlay2=none column, where writes go to the host and fsync costs the same as runc.",
+            _ => "The default rootfs overlay keeps the container's writes inside the sandbox (in memory, backed by a host file), not on the host filesystem.\n\nWrites and fsync therefore never wait for the host disk, which is why fsync-heavy work can look much faster than runc: it is not durable in the same way.\n\nReads of the image's files go through directfs.\n\nCompare the --overlay2=none column, where writes go to the host and fsync costs the same as runc.",
         },
         Workload::Metadata => match flag("directfs") {
             Some("false") => "Without directfs every open, stat and unlink is an RPC to the Gofer process, which is why metadata-heavy work suffers most here.",
@@ -208,7 +213,8 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
                         .sense(Sense::click()),
                 );
                 help::dotted_underline(ui, resp.rect, resp.hovered());
-                let resp = help::explain(resp, hint).on_hover_text("Click to show this run");
+                let hint = format!("{hint}\n\nClick to show this run in the other views.");
+                let resp = help::explain(resp, &hint);
                 if help::clickable(resp).clicked() {
                     nav.goto_run = Some(i);
                 }
@@ -216,7 +222,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
         }
     })
     .body(|body| {
-        body.rows(24.0, state.rows.len(), |mut row| {
+        body.rows(38.0, state.rows.len(), |mut row| {
             let r = &state.rows[row.index()];
             row.col(|ui| {
                 ui.label(RichText::new(r.workload.label()).color(theme::TEXT_DIM));
@@ -231,6 +237,38 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
                         .is_some_and(|(sr, w, n)| *sr == i && w == r.workload.label() && n == &r.name);
                     let rect = ui.max_rect();
                     let resp = ui.interact(rect, ui.id().with(("cell", i)), Sense::click());
+                    ui.add_space(8.0);
+                    ui.vertical(|ui| {
+                        ui.spacing_mut().item_spacing.y = 0.0;
+                        ui.add_space(3.0);
+                        match (r.values[i], r.overhead(baseline, i)) {
+                            (Some(v), Some(p)) if Some(i) != baseline => {
+                                ui.painter().rect_filled(
+                                    rect.shrink(2.0),
+                                    CornerRadius::same(3),
+                                    theme::mix(theme::BG, overhead_color(p), 0.22),
+                                );
+                                ui.label(RichText::new(format_pct(p)).strong().color(overhead_color(p)));
+                                ui.label(
+                                    RichText::new(format_value(v, &r.unit))
+                                        .size(10.5)
+                                        .color(theme::TEXT_DIM),
+                                );
+                            }
+                            (Some(v), _) => {
+                                ui.label(RichText::new("baseline").size(10.5).color(theme::TEXT_FAINT));
+                                ui.label(RichText::new(format_value(v, &r.unit)).color(theme::TEXT));
+                            }
+                            (None, _) => {
+                                let t = if run.config.skipped.is_some() {
+                                    "skipped"
+                                } else {
+                                    ""
+                                };
+                                ui.label(RichText::new(t).color(theme::TEXT_FAINT));
+                            }
+                        }
+                    });
                     if is_sel {
                         ui.painter().rect_stroke(
                             rect.shrink(1.0),
@@ -238,32 +276,6 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
                             egui::Stroke::new(1.5, theme::WHITE),
                             egui::StrokeKind::Inside,
                         );
-                    }
-                    match (r.values[i], r.overhead(baseline, i)) {
-                        (Some(v), Some(p)) if Some(i) != baseline => {
-                            ui.painter().rect_filled(
-                                rect.shrink(2.0),
-                                CornerRadius::same(3),
-                                theme::mix(theme::BG, overhead_color(p), 0.22),
-                            );
-                            ui.label(RichText::new(format_pct(p)).strong().color(overhead_color(p)));
-                            ui.label(
-                                RichText::new(format_value(v, &r.unit))
-                                    .size(10.5)
-                                    .color(theme::TEXT_DIM),
-                            );
-                        }
-                        (Some(v), _) => {
-                            ui.label(RichText::new(format_value(v, &r.unit)).color(theme::TEXT));
-                        }
-                        (None, _) => {
-                            let t = if run.config.skipped.is_some() {
-                                "skipped"
-                            } else {
-                                ""
-                            };
-                            ui.label(RichText::new(t).color(theme::TEXT_FAINT));
-                        }
                     }
                     let hint = if run.config.skipped.is_some() {
                         help::perf::SKIPPED
@@ -275,7 +287,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut PerfState, nav: &mut Nav) 
                     } else {
                         help::perf::OVERHEAD
                     };
-                    let resp = help::clickable(resp).on_hover_text(hint);
+                    let resp = help::clickable(resp).tip(hint);
                     if resp.clicked() {
                         clicked = Some((i, r.workload.label().to_string(), r.name.clone()));
                     }
@@ -395,10 +407,8 @@ fn bars(
     if let Some(i) = explain {
         let cfg = &loaded.bundle.runs[i].config;
         ui.add_space(6.0);
-        ui.horizontal_wrapped(|ui| {
-            ui.label(RichText::new(format!("Why ({}):", loaded.run_label(i))).strong());
-            ui.label(RichText::new(why(r.workload, cfg)).color(theme::TEXT_DIM));
-        });
+        ui.label(RichText::new(format!("Why ({})", loaded.run_label(i))).strong());
+        help::rich(ui, why(r.workload, cfg));
     }
 }
 
@@ -415,6 +425,7 @@ mod tests {
         assert_eq!(format_pct(-75.0), "4.0x better");
         assert_eq!(format_pct(-99.3), "143x better");
         assert_eq!(format_value(1234.6, "MiB/s"), "1235 MiB/s");
+        assert_eq!(format_value(255576.0, "IOPS"), "255,576 IOPS");
         assert_eq!(format_value(4.567, "µs"), "4.57 µs");
         assert_eq!(overhead_color(5.0), theme::OK);
         assert_eq!(overhead_color(50.0), theme::BRIGHT_YELLOW);
@@ -433,5 +444,34 @@ mod tests {
         assert_eq!(r.overhead(Some(0), 1), Some(200.0));
         assert_eq!(r.overhead(Some(0), 2), None);
         assert_eq!(r.overhead(None, 1), None);
+    }
+}
+
+#[cfg(test)]
+mod dump {
+    #[test]
+    #[ignore = "prints the demo's performance matrix"]
+    fn dump_matrix() {
+        let b = crate::demo::bundle().unwrap();
+        let (x, _) = crate::data::build_extras(&b);
+        let l = crate::data::Loaded::with_extras(1, b, x);
+        for r in super::rows(&l) {
+            let cells: Vec<String> = r
+                .values
+                .iter()
+                .enumerate()
+                .map(|(i, v)| match v {
+                    Some(v) => format!(
+                        "{} [{}]",
+                        super::format_value(*v, &r.unit),
+                        r.overhead(l.baseline(), i)
+                            .map(super::format_pct)
+                            .unwrap_or_default()
+                    ),
+                    None => "-".into(),
+                })
+                .collect();
+            println!("{:?} | {} | {}", r.workload, r.name, cells.join(" | "));
+        }
     }
 }

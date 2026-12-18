@@ -358,6 +358,9 @@ mod tests {
             let app = h.state_mut().as_mut().unwrap();
             app.tab = tab;
             app.nav.selected = sel;
+            if tab == Tab::HowItWorks {
+                app.how.selected = Some(how::Component::Platform);
+            }
             h.run();
             h.run();
             h.render().unwrap().save(dir.join(format!("{name}.png"))).unwrap();

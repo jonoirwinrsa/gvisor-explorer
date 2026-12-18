@@ -4,6 +4,7 @@ use gx_bench::Metric;
 
 use crate::data::Loaded;
 use crate::help;
+use crate::help::Tip;
 use crate::nav::{Nav, Selection};
 use crate::theme;
 
@@ -133,7 +134,7 @@ pub fn show(ui: &mut Ui, loaded: &Loaded, state: &mut MetricsState, nav: &mut Na
                 });
                 let resp = help::clickable(row.response());
                 let resp = match explained {
-                    Some(t) => resp.on_hover_text(t),
+                    Some(t) => resp.tip(t),
                     None => resp,
                 };
                 if resp.clicked() {

@@ -1,3 +1,4 @@
+use crate::help::Tip;
 use egui::{Frame, Margin, RichText, Ui};
 
 use crate::data::Loaded;
@@ -26,7 +27,7 @@ fn toggle_button(ui: &mut Ui, open: bool) -> bool {
     ui.push_id(TOGGLE_ID, |ui| {
         ui.add(egui::Button::new(RichText::new(glyph).size(15.0).strong()).small())
             .on_hover_cursor(egui::CursorIcon::PointingHand)
-            .on_hover_text(hint)
+            .tip(hint)
             .clicked()
     })
     .inner
